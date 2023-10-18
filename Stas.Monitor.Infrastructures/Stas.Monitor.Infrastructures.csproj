@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Stas.Monitor.Domains\Stas.Monitor.Domains.csproj" />
+        <AdditionalFiles Include="..\CodeMetricsConfig.txt">
+            <Link>CodeMetricsConfig.txt</Link>
+        </AdditionalFiles>
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Be.HenNi.Analyzers" Version="1.0.2" />
+      <PackageReference Include="NSubstitute" Version="5.1.0" />
+      <PackageReference Include="Serilog" Version="3.1.0-dev-02078" />
+      <PackageReference Include="Serilog.Sinks.Console" Version="5.0.0-dev-00923" />
+    </ItemGroup>
+
+</Project>

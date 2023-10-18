@@ -1,0 +1,12 @@
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\bin\Debug\net6.0\Stas.Monitor.Domains.deps.json
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\bin\Debug\net6.0\Stas.Monitor.Domains.dll
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\bin\Debug\net6.0\Stas.Monitor.Domains.pdb
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.csproj.AssemblyReference.cache
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.GeneratedMSBuildEditorConfig.editorconfig
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.AssemblyInfoInputs.cache
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.AssemblyInfo.cs
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.csproj.CoreCompileInputs.cache
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.dll
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\refint\Stas.Monitor.Domains.dll
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\Stas.Monitor.Domains.pdb
+C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains\obj\Debug\net6.0\ref\Stas.Monitor.Domains.dll

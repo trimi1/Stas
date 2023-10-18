@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "dgSpecHash": "UFUyzF0ZkErLOPB+Dj5sYEdm3NpWInbTO6rK+12Yz8mtbjA0IPocNS9zYZrIwue+elnggMAPsvai7sJrpC2G2g==",
+  "success": true,
+  "projectFilePath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Infrastructures\\Stas.Monitor.Infrastructures.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Darda\\.nuget\\packages\\be.henni.analyzers\\1.0.2\\be.henni.analyzers.1.0.2.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\3.3.4\\microsoft.codeanalysis.analyzers.3.3.4.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\microsoft.codeanalysis.common\\4.7.0\\microsoft.codeanalysis.common.4.7.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\microsoft.codeanalysis.csharp\\4.7.0\\microsoft.codeanalysis.csharp.4.7.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\nsubstitute\\5.1.0\\nsubstitute.5.1.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\serilog\\3.1.0-dev-02078\\serilog.3.1.0-dev-02078.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\serilog.sinks.console\\5.0.0-dev-00923\\serilog.sinks.console.5.0.0-dev-00923.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\system.collections.immutable\\7.0.0\\system.collections.immutable.7.0.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\system.reflection.metadata\\7.0.0\\system.reflection.metadata.7.0.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
