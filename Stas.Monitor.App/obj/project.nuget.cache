@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "MT7zGQtKwQRB2DgpedwBxx3ml+t92Wdb1u4k3QKDcJ1gHIXZyqNjmNqdoMjS2Pz00MIoWgUeCgvtEeCuTOVsZQ==",
+  "dgSpecHash": "kaA3ud19eBBYYedDZq/DNfHEtyKPc22mqvxF2uTqJb65EzRfLyVw3XuP/kdXun7T9kzltcUyQwxGGq5sWAylgQ==",
   "success": true,
   "projectFilePath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.App\\Stas.Monitor.App.csproj",
   "expectedPackageFiles": [
@@ -52,7 +52,8 @@
     "C:\\Users\\Darda\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\system.reflection.metadata\\7.0.0\\system.reflection.metadata.7.0.0.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
-    "C:\\Users\\Darda\\.nuget\\packages\\tmds.dbus.protocol\\0.15.0\\tmds.dbus.protocol.0.15.0.nupkg.sha512"
+    "C:\\Users\\Darda\\.nuget\\packages\\tmds.dbus.protocol\\0.15.0\\tmds.dbus.protocol.0.15.0.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\6.0.24\\microsoft.netcore.app.host.win-x64.6.0.24.nupkg.sha512"
   ],
   "logs": []
 }

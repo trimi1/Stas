@@ -1,9 +1,17 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
+using ClpNet;
+using ClpNet.Extensions;
 using Serilog;
+using Stas.Monitor.Domains;
+using Stas.Monitor.Infrastructures;
+using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
 
 namespace Stas.Monitor.App;
@@ -44,6 +52,28 @@ public partial class App : Application
 
     private void SetupApp(string[] args)
     {
+      try
+      {
+        var cliParser = new CommandLineParser(args);
+        if (!cliParser.HasParameter("config-file"))
+        {
+          throw new MissingArgumentException("monitor: missing configuration file argument");
+        }
+        string path = cliParser.GetParameterValue("config-file");
+
+        //US1 : afficher nom
+        IniConfigurationReader readConfig = new IniConfigurationReader();
+        Configuration config = readConfig.ReadIni(path, new Configuration());
+      
+        MainPresenter presenter = new MainPresenter(_mainWindow);
+        presenter.PresentThermometers(config.Thermometers);
+      }
+      catch ( Exception e )
+      {
+        Console.WriteLine(e);
+        throw;
+      }
+      
     }
-    
+
 }

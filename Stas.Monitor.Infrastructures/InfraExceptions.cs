@@ -1,0 +1,16 @@
+﻿namespace Stas.Monitor.Infrastructures;
+
+public class MissingArgumentException : Exception
+{
+  public MissingArgumentException(string message) : base(message) { }
+}
+
+public class FileNotFoundException : Exception
+{
+  public FileNotFoundException(string message) : base(message) { }
+}
+
+public class MissingSectionException : Exception
+{
+  public MissingSectionException(string message) : base(message) { }
+}
