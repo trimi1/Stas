@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
-using Stas.Monitor.Domains;
+//using Stas.Monitor.Domains;
 using Stas.Monitor.Presentations;
 
 namespace Stas.Monitor.Views;
@@ -31,9 +31,9 @@ public partial class MainWindow : Window, IMainView
       
       ComboBoxItem selectedItem = (ComboBoxItem)ThermometerName.SelectedItem;
       
-      Measurement measurement = new Measurement("chambre", DateTime.Now, "C", 18.50);
-      MesureViewModel mesureViewModel = new MesureViewModel(measurement);
-      MesureUserControl mesure = new MesureUserControl(mesureViewModel);
-      Mesures.Children.Add(mesure);
+      //Measurement measurement = new Measurement("chambre", DateTime.Now, "C", 18.50);
+      //MesureViewModel mesureViewModel = new MesureViewModel(measurement);
+      //MesureUserControl mesure = new MesureUserControl(mesureViewModel);
+      //Mesures.Children.Add(mesure);
     }
 }
