@@ -2,5 +2,5 @@
 
 public interface IMainView
 {
-  void DisplayThermometerNames(ISet<string> thermometerNames);
+  void DisplayThermometer(ISet<string> thermometerNames);
 }

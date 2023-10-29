@@ -22,4 +22,10 @@
       <ProjectReference Include="..\Stas.Monitor.Infrastructures\Stas.Monitor.Infrastructures.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Update="resources\configVirguleTest.ini">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
 </Project>

@@ -17,7 +17,11 @@ public class Configuration
     }
     set
     {
-      _thermometers = value ?? throw new ArgumentException("value");
+      if (value == null || value.Count == 0)
+      {
+        throw new ArgumentException("value");
+      }
+      _thermometers = value;
     }
   }
   
@@ -29,7 +33,23 @@ public class Configuration
     }
     set
     {
-      _paths = value ?? throw new ArgumentException("value");
+      if (value == null || value.Count == 0)
+      {
+        throw new ArgumentException("value");
+      }
+      _paths = value;
     }
+  }
+  
+  public string getPath(string pathReasearched)
+  {
+    foreach (string path in _paths)
+    {
+      if (path.EndsWith(pathReasearched))
+      {
+        return path;
+      }
+    }
+    throw new ArgumentException("value");
   }
 }

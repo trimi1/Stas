@@ -24,3 +24,6 @@ build_property.ProjectDir = C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Views\
 
 [C:/PROJET_AI_2023/Stas.Monitor/Stas.Monitor.Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/PROJET_AI_2023/Stas.Monitor/Stas.Monitor.Views/MesureUserControl.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

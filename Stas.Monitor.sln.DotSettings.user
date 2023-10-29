@@ -11,6 +11,7 @@
       &lt;TestId&gt;NUnit3x::636A3BED-ED0D-4566-A7AE-E4BCB25441EF::net6.0::Stas.Monitor.Infrastructures.Tests.Tests.Should_Throw_Exception_When_File_Is_Missing&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;NUnit3x::636A3BED-ED0D-4566-A7AE-E4BCB25441EF::net6.0::Stas.Monitor.Infrastructures.Tests.Tests&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;NUnit3x::EAFB1E0C-7162-4CD8-A3BE-7C6B20163CE5::net6.0::Stas.Monitor.App.Tests.Tests&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;NUnit3x::84DBCEA1-1667-4E3A-A22F-C42AC87A4A8F::net6.0::Stas.Monitor.Domains.Tests.Tests&lt;/TestId&gt;&#xD;
     &lt;/TestAncestor&gt;&#xD;
   &lt;/Or&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

@@ -1,4 +1,6 @@
-﻿namespace Stas.Monitor.Presentations;
+﻿using Stas.Monitor.Domains;
+
+namespace Stas.Monitor.Presentations;
 
 public class MainPresenter
 {
@@ -9,8 +11,8 @@ public class MainPresenter
     _view = view ?? throw new ArgumentNullException(nameof(view));
   }
 
-  public void PresentThermometers(ISet<string> thermometerNames)
+  public void PresentThermometers(ISet<string> thermometerNames, Queue<Measurement> measurements, Queue<Alert> alerts)
   {
-    _view.DisplayThermometerNames(thermometerNames);
+    _view.DisplayThermometer(thermometerNames);
   }
 }

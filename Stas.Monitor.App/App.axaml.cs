@@ -19,7 +19,7 @@ namespace Stas.Monitor.App;
 public partial class App : Application
 {
     private MainWindow? _mainWindow;
-
+    //TODO : pour mettre à jour les mesures et alestres, pensez à mettre un attribut privé de type MainPresenter (voir comment est ce que je peux l'utiliser dans mon thread (run() ) )
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -63,10 +63,15 @@ public partial class App : Application
 
         //US1 : afficher nom
         IniConfigurationReader readConfig = new IniConfigurationReader();
-        Configuration config = readConfig.ReadIni(path, new Configuration());
-      
+        Configuration config = readConfig.ReadIni(path);
+        
+        //US2 : afficher les thermomètres
+        CsvReader readCsv = new CsvReader();
+        Queue<Measurement> measurements = readCsv.ReadMeasurements(config.getPath("mesures.csv"));
+        Queue<Alert> alerts = readCsv.ReadAlerts(config.getPath("alertes.csv"));
+        
         MainPresenter presenter = new MainPresenter(_mainWindow);
-        presenter.PresentThermometers(config.Thermometers);
+        presenter.PresentThermometers(config.Thermometers,measurements, alerts);
       }
       catch ( Exception e )
       {

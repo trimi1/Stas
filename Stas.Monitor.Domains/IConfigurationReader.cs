@@ -2,5 +2,5 @@
 
 public interface IConfigurationReader
 {
-  public Configuration ReadIni(String filePath, Configuration config);
+  public Configuration ReadIni(String filePath);
 }
