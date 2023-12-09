@@ -1,11 +1,11 @@
 package stas.thermometer.presentations;
 
 import stas.thermometer.domains.*;
+import stas.thermometer.domains.persoExceptions.UnableToInsertDataException;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -25,11 +25,18 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
         this.probes = probes;
     }
 
-    public void displayConfigName(String configName) {
+    public void displayAndSaveThermometer(String configName) {
         view.displayConfigName(configName);
+        try {
+            if (!repositoryMeasurement.isThermometerInDB(configuration.thermometerName())){
+                repositoryMeasurement.saveThermometer(configuration.thermometerName());
+            }
+        } catch (UnableToInsertDataException e) {
+            view.displayOutput(e.getMessage());
+        }
     }
 
-    public void presentAverageTemperature(Measurement measurement, double expectedMeasurement) {
+    public void presentAverageMeasurement(Measurement measurement, double expectedMeasurement) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(configuration.dateTimeFormat());
 
         double averageMeasurement = measurement.temperature();
@@ -49,19 +56,27 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
             double ecartMeasurement = alert.getEcart();
             view.showAlert(expectedMeasurement, ecartMeasurement, categoryAlert, measurement.typeMeasurement().toString());
             MeasurementAlertDTO measurementAlertDTO = new MeasurementAlertDTO(measurement, configuration.thermometerName(), alert);
-            try {
-                repositoryMeasurement.saveMeasurementWithAlert(measurementAlertDTO);
-            } catch (SQLException e) {
-                view.displayOutput(String.valueOf(e));
-            }
+            saveMeasurement(measurementAlertDTO, null);
         } else {
-            repositoryMeasurement.saveMeasurement(measurement, configuration.thermometerName());
+            saveMeasurement(null, measurement);
+        }
+    }
+
+    private void saveMeasurement(MeasurementAlertDTO measurementAlertDTO, Measurement measurement) {
+        try {
+            if (measurementAlertDTO != null) {
+                repositoryMeasurement.saveMeasurementWithAlert(measurementAlertDTO);
+            } else {
+                repositoryMeasurement.saveMeasurement(measurement, configuration.thermometerName());
+            }
+        } catch (UnableToInsertDataException e) {
+            view.displayOutput(e.getMessage());
         }
     }
 
     @Override
     public void onNext(Measurement measurement, Double expectedMeasurement) {
-        presentAverageTemperature(measurement, expectedMeasurement);
+        presentAverageMeasurement(measurement, expectedMeasurement);
     }
 
     public void runMainLoop() throws IOException {
@@ -81,20 +96,22 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
     }
 
     private boolean processCommand(String cmd, boolean changedProbe) {
+        boolean thisChangedProbe = changedProbe;
         switch (cmd) {
+            case "s":
+                thisChangedProbe = !thisChangedProbe;
+                view.displayProbeName(thisChangedProbe ? "Humidité" : "Température");
+                return false;
             case "h":
                 return displayHelp();
             case "q":
                 return true;
             case "r":
-                return changeTemperature('+', changedProbe);
+                return changeProbeMeasurement('+', thisChangedProbe);
             case "m":
-                return changeTemperature('-', changedProbe);
-            case "s":
-                return toggleProbe(changedProbe);
-            default:
-                return handleInvalidCommand();
+                return changeProbeMeasurement('-', thisChangedProbe);
         }
+        return false;
     }
 
     private boolean displayHelp() {
@@ -105,20 +122,12 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
         return false;
     }
 
-    private boolean changeTemperature(char operation, boolean changedProbe) {
-        int probeIndex = changedProbe ? 1 : 0;
-        TypeMeasurement measurementType = changedProbe ? TypeMeasurement.HUMIDITY : TypeMeasurement.TEMPERATURE;
-        probes.get(probeIndex).changeMeasurement(operation, measurementType);
-        return false;
-    }
-
-    private boolean toggleProbe(boolean changedProbe) {
-        view.displayProbeName(!changedProbe ? "Humidité" : "Température");
-        return false;
-    }
-
-    private boolean handleInvalidCommand() {
-        view.displayOutput("Invalid command. Type 'h' for help.");
+    private boolean changeProbeMeasurement(char operation, boolean changedProbe) {
+        if (!changedProbe) {
+            this.probes.get(0).changeMeasurement(operation, TypeMeasurement.TEMPERATURE);
+        } else {
+            this.probes.get(1).changeMeasurement(operation, TypeMeasurement.HUMIDITY);
+        }
         return false;
     }
 

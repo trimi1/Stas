@@ -17,15 +17,15 @@ public class ConsoleThermometerView implements ThermometerView {
     @Override
     public void displayAverageTemperature(double averageTemperature, String firstMeasurement, String formatTemperature){
 <span class="nc" id="L19">        DecimalFormat averageTemperatureFormatted = new DecimalFormat(formatTemperature);</span>
-<span class="nc" id="L20">        System.out.printf(&quot;%.23s |--| La tempÃ©rature moyenne est de %s\n&quot;, firstMeasurement , averageTemperatureFormatted.format(averageTemperature));</span>
+<span class="nc" id="L20">        System.out.printf(&quot;|-------------------------------------------------------------------|\n%.23s |--| La tempÃ©rature moyenne est de %s\n&quot;, firstMeasurement , averageTemperatureFormatted.format(averageTemperature));</span>
 <span class="nc" id="L21">    }</span>
     @Override
     public void showAlert(double expectedMeasurement, double ecartMeasurement, String category, String typeMeasurement) {
 <span class="nc bnc" id="L24" title="All 2 branches missed.">        if (typeMeasurement.equals(&quot;TEMPERATURE&quot;))</span>
-<span class="nc" id="L25">            System.out.printf(&quot;ALERTE : %s |--| TÂ° ecart : %.2f |--| TÂ° attendue : %.2f\n\n&quot;, category, ecartMeasurement, expectedMeasurement);</span>
+<span class="nc" id="L25">            System.out.printf(&quot;ALERTE : %s   |--| TÂ° ecart : %.2f |--| TÂ° attendue : %.2f\n&quot;, category, ecartMeasurement, expectedMeasurement);</span>
 <span class="nc bnc" id="L26" title="All 2 branches missed.">        else if (typeMeasurement.equals(&quot;HUMIDITY&quot;)) {</span>
 <span class="nc" id="L27">            NumberFormat percentFormat = NumberFormat.getPercentInstance();</span>
-<span class="nc" id="L28">            System.out.printf(&quot;ALERTE : %s |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n\n&quot;, category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));</span>
+<span class="nc" id="L28">            System.out.printf(&quot;ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n&quot;, category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));</span>
         }
 <span class="nc" id="L30">    }</span>
 
@@ -43,7 +43,7 @@ public class ConsoleThermometerView implements ThermometerView {
     public void displayAverageHumidity(double averageHumidity, String firstMeasurement, String formatHumidity) {
 <span class="nc" id="L44">        NumberFormat percentFormat = NumberFormat.getPercentInstance();</span>
 //        System.out.printf(&quot;%.23s |--| Le taux d'humiditÃ© moyen est de %.2f\n&quot;, firstMeasurement, percentFormat.format(averageHumidity));
-<span class="nc" id="L46">        System.out.printf(&quot;%.23s |--| Le taux d'humiditÃ© moyen est de %s\n&quot;, firstMeasurement , percentFormat.format(averageHumidity));</span>
+<span class="nc" id="L46">        System.out.printf(&quot;\n%.23s |--| Le taux d'humiditÃ© moyen est de %s\n&quot;, firstMeasurement , percentFormat.format(averageHumidity));</span>
 <span class="nc" id="L47">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

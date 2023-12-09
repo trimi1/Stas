@@ -17,7 +17,7 @@ public class Probe extends AbstractProbePublisher implements Publisher{
 <span class="nc" id="L17">        this.profile = profile;</span>
 <span class="nc" id="L18">    }</span>
 
-    public void changeTemperature(char choix, TypeMeasurement typeMeasurement) {
+    public void changeMeasurement(char choix, TypeMeasurement typeMeasurement) {
 <span class="nc bnc" id="L21" title="All 2 branches missed.">        if (typeMeasurement == TypeMeasurement.TEMPERATURE) {</span>
 <span class="nc bnc" id="L22" title="All 2 branches missed.">            this.valeurAjoutTemp += choix == '+' ? 0.5: -0.5;</span>
         } else {
@@ -30,8 +30,8 @@ public class Probe extends AbstractProbePublisher implements Publisher{
 
 <span class="nc" id="L31">        ComputeMeasurement compute = new ComputeMeasurement(profile.jalons(), profile.typeMeasurement());</span>
 <span class="nc" id="L32">        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);</span>
-<span class="nc" id="L33">        double actualTemperature = expectedMeasurement + valeurAjoutTemp;</span>
-<span class="nc" id="L34">        Measurement measurement = new Measurement(actualTemperature, timeNow, profile.typeMeasurement());</span>
+<span class="nc" id="L33">        double actualMeasurement = expectedMeasurement + valeurAjoutTemp;</span>
+<span class="nc" id="L34">        Measurement measurement = new Measurement(actualMeasurement, timeNow, profile.typeMeasurement());</span>
 
 <span class="nc" id="L36">        BigDecimal roundedValue = new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP);</span>
 <span class="nc" id="L37">        double roundedExpectedMeasurement = roundedValue.doubleValue();</span>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="stas.thermometer.AlertTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2023-12-08T15:34:25" hostname="LAPTOP-2D2M69M5" time="0.095">
+<testsuite name="stas.thermometer.AlertTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2023-12-09T19:08:46" hostname="LAPTOP-2D2M69M5" time="0.073">
   <properties/>
-  <testcase name="Should_ReturnNull_When_TemperatureIs18AndExpectedTemperatureIs18_5()" classname="stas.thermometer.AlertTest" time="0.034"/>
+  <testcase name="Should_ReturnNull_When_TemperatureIs18AndExpectedTemperatureIs18_5()" classname="stas.thermometer.AlertTest" time="0.03"/>
   <testcase name="Should_ReturnNull_When_HumidityIs30AndExpectedHumidityIs39_5()" classname="stas.thermometer.AlertTest" time="0.001"/>
-  <testcase name="Should_ReturnTropHumide_When_HumidityIs40AndExpectedHumidityIs38()" classname="stas.thermometer.AlertTest" time="0.021"/>
-  <testcase name="Should_ReturnTropSec_When_HumidityIs38AndExpectedHumidityIs40()" classname="stas.thermometer.AlertTest" time="0.003"/>
+  <testcase name="Should_ReturnTropHumide_When_HumidityIs40AndExpectedHumidityIs38()" classname="stas.thermometer.AlertTest" time="0.014"/>
+  <testcase name="Should_ReturnTropSec_When_HumidityIs38AndExpectedHumidityIs40()" classname="stas.thermometer.AlertTest" time="0.002"/>
   <testcase name="Should_ReturnSurchauffe_When_TemperatureIs20AndExpectedTemperatureIs18()" classname="stas.thermometer.AlertTest" time="0.003"/>
   <testcase name="Should_ReturnRefroidissement_When_TemperatureIs18AndExpectedTemperatureIs20()" classname="stas.thermometer.AlertTest" time="0.001"/>
   <testcase name="Should_ReturnNull_When_HumidityIs40AndExpectedHumidityIs40()" classname="stas.thermometer.AlertTest" time="0.004"/>
-  <testcase name="Should_ReturnNull_When_TemperatureIs18AndExpectedTemperatureIs18()" classname="stas.thermometer.AlertTest" time="0.008"/>
+  <testcase name="Should_ReturnNull_When_TemperatureIs18AndExpectedTemperatureIs18()" classname="stas.thermometer.AlertTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

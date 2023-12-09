@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.Properties;
 
 <span class="nc" id="L7">public class checkerProperties {</span>
-    public void checkRequiredProperties(Properties properties) {
+    public void checkRequiredProperties(Properties properties) throws IllegalArgumentException{
 <span class="nc" id="L9">        List&lt;String&gt; missingProperties = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L10">        List&lt;String&gt; requiredProperties = List.of(&quot;name&quot;, &quot;temperatureFormat&quot;, &quot;humidityFormat&quot;, &quot;dateTimeFormat&quot;);</span>
 
 <span class="nc bnc" id="L12" title="All 2 branches missed.">        for (String property : requiredProperties) {</span>
 <span class="nc bnc" id="L13" title="All 2 branches missed.">            if (!properties.containsKey(property)) {</span>
-<span class="nc" id="L14">                missingProperties.add(&quot;/!\\ stas: missing required property &quot; + property);</span>
+<span class="nc" id="L14">                missingProperties.add(&quot;Utilisateur : stas: missing required property &quot; + property);</span>
             }
 <span class="nc" id="L16">        }</span>
 

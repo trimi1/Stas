@@ -32,15 +32,10 @@ public class App {
             //BASE DE DONNEES
             ConnectionDB connectionDB = new ConnectionDB(configuration);
             IRepository repositoryMeasurement = new Repository(connectionDB);
-
-            //insérer le nom du thermomètre dans la base de données
-            if (!repositoryMeasurement.isThermometerInDB(configuration.thermometerName())){
-                repositoryMeasurement.saveThermometer(configuration.thermometerName());
-            }
             /*----*/
 
             ThermometerPresenter presenter = setupPresenter(configuration, repositoryMeasurement);
-            presenter.displayConfigName(configuration.thermometerName());
+            presenter.displayAndSaveThermometer(configuration.thermometerName());
 
 
             Profile profileTemperature = new Profile(temperatureJalons, TypeMeasurement.TEMPERATURE);

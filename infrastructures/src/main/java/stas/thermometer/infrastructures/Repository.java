@@ -5,6 +5,7 @@ import stas.thermometer.domains.*;
 import java.sql.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import stas.thermometer.domains.persoExceptions.UnableToInsertDataException;
 
 /*Ma base de données :
 */
@@ -32,133 +33,134 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public void saveThermometer(String thermometerName) throws IllegalArgumentException{
+    public void saveThermometer(String thermometerName) throws UnableToInsertDataException{
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(INSERT_THERMOMETER)) {
                 statement.setString(1, thermometerName);
                 int rowsAffected = statement.executeUpdate();
-                if (rowsAffected > 0) {
-                    connection.commit();
-                } else {
-                    throw new SQLException("stas thermometer : unable to insert data");
+                if (rowsAffected <= 0) {
+                    throw new SQLException("Dev : Insertion du thermomètre échouée, aucune ligne affectée.\n");
                 }
             }
         } catch (SQLException e) {
-            LOG.error("Erreur lors de l'insertion dans la table thermometers.", e);
+            LOG.error("\nDev : Erreur lors de l'insertion dans la table thermometers.\n", e.getMessage());
+            throw new UnableToInsertDataException();
         }
     }
 
     @Override
-    public boolean isThermometerInDB(String thermometerName) throws IllegalArgumentException {
+    public boolean isThermometerInDB(String thermometerName) {
         if (thermometerName == null) {
-            throw new IllegalArgumentException("Le nom du thermomètre ne peut pas être null.");
+            throw new IllegalArgumentException("Dev : Le nom du thermomètre ne peut pas être null.\n");
         }
         try (Connection connection = connectionDB.getConnection()) {
-            String selectThermometer = SELECT_THERMOMETER;
-
-            try (PreparedStatement statement = connection.prepareStatement(selectThermometer)) {
+            try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {
                 statement.setString(1, thermometerName);
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
-                        LOG.info("INFO : Le thermomètre " + thermometerName + " est déjà dans la base de données.");
+                        LOG.info("INFO Dev: Le thermomètre " + thermometerName + " est déjà dans la base de données.\n");
                         return true;
                     }
                 }
             }
-        } catch (SQLException e) {
-            LOG.error("Erreur lors de la recherche du nom du thermomètre dans la table thermometers.", e);
+        }catch (IllegalArgumentException e) {
+            LOG.error(e.getMessage());
+        }
+        catch (SQLException e) {
+            LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
         }
         return false;
     }
 
-    private int getThermometerId(String thermometerName) {
-        try (Connection connection = connectionDB.getConnection()) {
-            String selectThermometer = SELECT_THERMOMETER;
-
-            try (PreparedStatement statement = connection.prepareStatement(selectThermometer)) {
-                statement.setString(1, thermometerName);
-                try (ResultSet resultSet = statement.executeQuery()) {
-                    if (resultSet.next()) {
-                        return resultSet.getInt("id");
-                    }
+    private int getThermometerId(Connection connection, String thermometerName) {
+        try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {
+            statement.setString(1, thermometerName);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("id");
+                }
+                else {
+                    throw new SQLException("Dev : Aucun thermomètre trouvé avec le nom " + thermometerName + ".\n");
                 }
             }
         } catch (SQLException e) {
-            LOG.error("Erreur lors de la recherche du nom du thermomètre dans la table thermometers.", e);
+            LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
         }
-        return 0;
+        return -1;
     }
 
     @Override
-    public void saveMeasurementWithAlert(MeasurementAlertDTO measurementAlertDTO) throws SQLException {
+    public void saveMeasurementWithAlert(MeasurementAlertDTO measurementAlertDTO) throws UnableToInsertDataException{
         try (Connection connection = connectionDB.getConnection()) {
             connection.setAutoCommit(false);
 
             int measurementId = insertMeasurement(connection, measurementAlertDTO);
 
             if (measurementId > 0) {
-                insertAlert(connection, measurementAlertDTO.alert());
+                insertAlert(connection, measurementAlertDTO.alert(), measurementId);
                 connection.commit();
             } else {
                 connection.rollback();
             }
         } catch (SQLException e) {
-            LOG.error("Dev : Erreur lors de l'insertion dans la table measurements et/ou alert.", e.getMessage());
-            throw new SQLException("Utilisateur : Erreur lors de l'insertion dans la table measurements et/ou alert.", e.getMessage());
+            LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());
+            throw new UnableToInsertDataException();
         }
     }
 
-    private int insertMeasurement(Connection connection, MeasurementAlertDTO measurementAlertDTO) throws SQLException {
+    private int insertMeasurement(Connection connection, MeasurementAlertDTO measurementAlertDTO) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT, Statement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, measurementAlertDTO.measurement().typeMeasurement().toString());
             statement.setTimestamp(2, Timestamp.valueOf(measurementAlertDTO.measurement().dateTime()));
             statement.setDouble(3, measurementAlertDTO.measurement().temperature());
-            statement.setInt(4, getThermometerId(measurementAlertDTO.thermometerName()));
+            statement.setInt(4, getThermometerId(connection, measurementAlertDTO.thermometerName()));
 
             int rowsAffectedMeasurement = statement.executeUpdate();
             if (rowsAffectedMeasurement <= 0) {
-                throw new SQLException("SQLException !!");
+                throw new SQLException("Dev : Insertion de la mesure échouée, aucune ligne affectée.\n");
             }
 
             try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
                     return generatedKeys.getInt(1);
                 } else {
-                    throw new SQLException("Aucun ID généré pour measurement.");
+                    throw new SQLException("Dev : Aucun ID généré pour measurement.\n");
                 }
             }
         }
     }
 
-    private void insertAlert(Connection connection, Alert alert) throws SQLException {
+    private void insertAlert(Connection connection, Alert alert, int measurementId) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_ALERT)) {
             statement.setDouble(1, alert.getEcart());
             statement.setDouble(2, alert.getExpectedMeasurement());
             statement.setString(3, alert.checkAlert());
+            statement.setInt(4, measurementId);
 
             int rowsAffected = statement.executeUpdate();
             if (rowsAffected <= 0) {
-                throw new SQLException("Insertion de l'alerte échouée, aucune ligne affectée.");
+                throw new SQLException("Dev : Insertion de l'alerte échouée, aucune ligne affectée.\n");
             }
         }
     }
 
     @Override
-    public void saveMeasurement(Measurement measurement, String thermometerName) {
-        try (Connection connection = connectionDB.getConnection();
-             PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT)) {
-            statement.setString(1, measurement.typeMeasurement().toString());
-            statement.setTimestamp(2, Timestamp.valueOf(measurement.dateTime()));
-            statement.setDouble(3, measurement.temperature());
-            statement.setInt(4, getThermometerId(thermometerName));
+    public void saveMeasurement(Measurement measurement, String thermometerName) throws UnableToInsertDataException{
+        try (Connection connection = connectionDB.getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT)) {
+                statement.setString(1, measurement.typeMeasurement().toString());
+                statement.setTimestamp(2, Timestamp.valueOf(measurement.dateTime()));
+                statement.setDouble(3, measurement.temperature());
+                statement.setInt(4, getThermometerId(connection, thermometerName));
 
-            int rowsAffected = statement.executeUpdate();
-            if (rowsAffected <= 0) {
-                throw new SQLException("stas thermometer : unable to insert data");
+                int rowsAffected = statement.executeUpdate();
+                if (rowsAffected <= 0) {
+                    throw new SQLException("Dev : Insertion de la mesure échouée, aucune ligne affectée.\n");
+                }
             }
-
-            } catch (SQLException ex) {
-            LOG.error("Erreur lors de l'insertion dans la table measurements.", ex);
-            }
+        } catch (SQLException e) {
+            LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements.\n", e.getMessage());
+            throw new UnableToInsertDataException();
         }
     }
+}
