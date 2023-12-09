@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Probe.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.domains</a> &gt; <span class="el_source">Probe.java</span></div><h1>Probe.java</h1><pre class="source lang-java linenums">package stas.thermometer.domains;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Probe extends AbstractProbePublisher implements Publisher{
+    private final Profile profile;
+<span class="nc" id="L12">    private double valeurAjoutTemp = 0.0;</span>
+    /*TEST : Observer la tempÃ©rature Ã  une heure prÃ©cise*///private LocalDateTime simulatedTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(3, 0));
+
+    public Probe(Profile profile) {
+<span class="nc" id="L16">        super(new ArrayList&lt;&gt;());</span>
+<span class="nc" id="L17">        this.profile = profile;</span>
+<span class="nc" id="L18">    }</span>
+
+    public void changeTemperature(char choix, TypeMeasurement typeMeasurement) {
+<span class="nc bnc" id="L21" title="All 2 branches missed.">        if (typeMeasurement == TypeMeasurement.TEMPERATURE) {</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">            this.valeurAjoutTemp += choix == '+' ? 0.5: -0.5;</span>
+        } else {
+<span class="nc bnc" id="L24" title="All 2 branches missed.">            this.valeurAjoutTemp += choix == '+' ? 0.04: -0.04;</span>
+        }
+<span class="nc" id="L26">    }</span>
+
+    public void refresh() {
+<span class="nc" id="L29">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
+
+<span class="nc" id="L31">        ComputeMeasurement compute = new ComputeMeasurement(profile.jalons(), profile.typeMeasurement());</span>
+<span class="nc" id="L32">        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);</span>
+<span class="nc" id="L33">        double actualTemperature = expectedMeasurement + valeurAjoutTemp;</span>
+<span class="nc" id="L34">        Measurement measurement = new Measurement(actualTemperature, timeNow, profile.typeMeasurement());</span>
+
+<span class="nc" id="L36">        BigDecimal roundedValue = new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP);</span>
+<span class="nc" id="L37">        double roundedExpectedMeasurement = roundedValue.doubleValue();</span>
+
+<span class="nc" id="L39">        notifySubscribers(measurement, roundedExpectedMeasurement);</span>
+        /*TEST : faire avancÃ© this.simulatedTime dans le temps*///simulatedTime = simulatedTime.plusMinutes(1);
+<span class="nc" id="L41">    }</span>
+
+    @Override
+    public void subscribe(Subscriber subscriber) {
+<span class="nc" id="L45">        List&lt;Subscriber&gt; probeSubscribers = getProbeSubscribers();</span>
+<span class="nc" id="L46">        probeSubscribers.add(subscriber);</span>
+<span class="nc" id="L47">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

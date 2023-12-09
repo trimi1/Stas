@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Repository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.infrastructures</a> &gt; <span class="el_source">Repository.java</span></div><h1>Repository.java</h1><pre class="source lang-java linenums">package stas.thermometer.infrastructures;
+
+import stas.thermometer.domains.*;
+
+import java.sql.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/*Ma base de donnÃ©es :
+*/
+
+/* Testes d'acceptation :
+â€¢ Si je lance lâ€™application et que la BD devient inaccessible, alors Ã  chaque tentative dâ€™insertion
+dans la BD, lâ€™application affiche un message de la forme Â« stas thermometer : unable to insert data Â».
+*/
+
+public class Repository implements IRepository {
+    private final ConnectionDB connectionDB;
+
+<span class="nc" id="L20">    private static final Logger LOG = LogManager.getLogger(Repository.class.getName());</span>
+
+    private static final String INSERT_THERMOMETER = &quot;INSERT INTO thermometers (name) VALUES (?)&quot;;
+
+    private static final String SELECT_THERMOMETER = &quot;SELECT id FROM thermometers WHERE name = (?)&quot;;
+
+    private static final String INSERT_MEASUREMENT = &quot;INSERT INTO measurements (type_measurement, timestamp, value_measurement, id_thermometer) VALUES (?, ?, ?, ?)&quot;;
+
+    private static final String INSERT_ALERT = &quot;INSERT INTO alerts (gap_measurement, expected_measurement, type_label, id_measurement) VALUES (?, ?, ?, ?)&quot;;
+
+<span class="nc" id="L30">    public Repository(ConnectionDB connectionDB) {</span>
+<span class="nc" id="L31">        this.connectionDB = connectionDB;</span>
+<span class="nc" id="L32">    }</span>
+
+    @Override
+    public void saveThermometer(String thermometerName) throws IllegalArgumentException{
+<span class="nc" id="L36">        try (Connection connection = connectionDB.getConnection()) {</span>
+<span class="nc" id="L37">            try (PreparedStatement statement = connection.prepareStatement(INSERT_THERMOMETER)) {</span>
+<span class="nc" id="L38">                statement.setString(1, thermometerName);</span>
+<span class="nc" id="L39">                int rowsAffected = statement.executeUpdate();</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">                if (rowsAffected &gt; 0) {</span>
+<span class="nc" id="L41">                    connection.commit();</span>
+                } else {
+<span class="nc" id="L43">                    throw new SQLException(&quot;stas thermometer : unable to insert data&quot;);</span>
+                }
+            }
+<span class="nc" id="L46">        } catch (SQLException e) {</span>
+<span class="nc" id="L47">            LOG.error(&quot;Erreur lors de l'insertion dans la table thermometers.&quot;, e);</span>
+<span class="nc" id="L48">        }</span>
+<span class="nc" id="L49">    }</span>
+
+    @Override
+    public boolean isThermometerInDB(String thermometerName) throws IllegalArgumentException {
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        if (thermometerName == null) {</span>
+<span class="nc" id="L54">            throw new IllegalArgumentException(&quot;Le nom du thermomÃ¨tre ne peut pas Ãªtre null.&quot;);</span>
+        }
+<span class="nc" id="L56">        try (Connection connection = connectionDB.getConnection()) {</span>
+<span class="nc" id="L57">            String selectThermometer = SELECT_THERMOMETER;</span>
+
+<span class="nc" id="L59">            try (PreparedStatement statement = connection.prepareStatement(selectThermometer)) {</span>
+<span class="nc" id="L60">                statement.setString(1, thermometerName);</span>
+<span class="nc" id="L61">                try (ResultSet resultSet = statement.executeQuery()) {</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">                    if (resultSet.next()) {</span>
+<span class="nc" id="L63">                        LOG.info(&quot;INFO : Le thermomÃ¨tre &quot; + thermometerName + &quot; est dÃ©jÃ  dans la base de donnÃ©es.&quot;);</span>
+<span class="nc" id="L64">                        return true;</span>
+                    }
+<span class="nc bnc" id="L66" title="All 2 branches missed.">                }</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">            }</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        } catch (SQLException e) {</span>
+<span class="nc" id="L69">            LOG.error(&quot;Erreur lors de la recherche du nom du thermomÃ¨tre dans la table thermometers.&quot;, e);</span>
+<span class="nc" id="L70">        }</span>
+<span class="nc" id="L71">        return false;</span>
+    }
+
+    @Override
+    public int getThermometerId(String thermometerName) {
+<span class="nc" id="L76">        try (Connection connection = connectionDB.getConnection()) {</span>
+<span class="nc" id="L77">            String selectThermometer = SELECT_THERMOMETER;</span>
+
+<span class="nc" id="L79">            try (PreparedStatement statement = connection.prepareStatement(selectThermometer)) {</span>
+<span class="nc" id="L80">                statement.setString(1, thermometerName);</span>
+<span class="nc" id="L81">                try (ResultSet resultSet = statement.executeQuery()) {</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">                    if (resultSet.next()) {</span>
+<span class="nc" id="L83">                        return resultSet.getInt(&quot;id&quot;);</span>
+                    }
+<span class="nc bnc" id="L85" title="All 2 branches missed.">                }</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">            }</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        } catch (SQLException e) {</span>
+<span class="nc" id="L88">            LOG.error(&quot;Erreur lors de la recherche du nom du thermomÃ¨tre dans la table thermometers.&quot;, e);</span>
+<span class="nc" id="L89">        }</span>
+<span class="nc" id="L90">        return 0;</span>
+    }
+
+    @Override
+    public void saveMeasurementWithAlert(MeasurementAlertDTO measurementAlertDTO) throws SQLException {
+<span class="nc" id="L95">        try (Connection connection = connectionDB.getConnection()) {</span>
+<span class="nc" id="L96">            connection.setAutoCommit(false);</span>
+
+<span class="nc" id="L98">            int measurementId = insertMeasurement(connection, measurementAlertDTO);</span>
+
+<span class="nc bnc" id="L100" title="All 2 branches missed.">            if (measurementId &gt; 0) {</span>
+<span class="nc" id="L101">                insertAlert(connection, measurementAlertDTO.alert());</span>
+<span class="nc" id="L102">                connection.commit();</span>
+            } else {
+<span class="nc" id="L104">                connection.rollback();</span>
+            }
+<span class="nc" id="L106">        } catch (SQLException e) {</span>
+<span class="nc" id="L107">            LOG.error(&quot;Dev : Erreur lors de l'insertion dans la table measurements et/ou alert.&quot;, e.getMessage());</span>
+<span class="nc" id="L108">            throw new SQLException(&quot;Utilisateur : Erreur lors de l'insertion dans la table measurements et/ou alert.&quot;, e.getMessage());</span>
+<span class="nc" id="L109">        }</span>
+<span class="nc" id="L110">    }</span>
+
+    private int insertMeasurement(Connection connection, MeasurementAlertDTO measurementAlertDTO) throws SQLException {
+<span class="nc" id="L113">        try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT, Statement.RETURN_GENERATED_KEYS)) {</span>
+<span class="nc" id="L114">            statement.setString(1, measurementAlertDTO.measurement().typeMeasurement().toString());</span>
+<span class="nc" id="L115">            statement.setTimestamp(2, Timestamp.valueOf(measurementAlertDTO.measurement().dateTime()));</span>
+<span class="nc" id="L116">            statement.setDouble(3, measurementAlertDTO.measurement().temperature());</span>
+<span class="nc" id="L117">            statement.setInt(4, measurementAlertDTO.thermometerId());</span>
+
+<span class="nc" id="L119">            int rowsAffectedMeasurement = statement.executeUpdate();</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">            if (rowsAffectedMeasurement &lt;= 0) {</span>
+<span class="nc" id="L121">                throw new SQLException(&quot;SQLException !!&quot;);</span>
+            }
+
+<span class="nc" id="L124">            try (ResultSet generatedKeys = statement.getGeneratedKeys()) {</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">                if (generatedKeys.next()) {</span>
+<span class="nc" id="L126">                    return generatedKeys.getInt(1);</span>
+                } else {
+<span class="nc" id="L128">                    throw new SQLException(&quot;Aucun ID gÃ©nÃ©rÃ© pour measurement.&quot;);</span>
+                }
+            }
+        }
+    }
+
+    private void insertAlert(Connection connection, Alert alert) throws SQLException {
+<span class="nc" id="L135">        try (PreparedStatement statement = connection.prepareStatement(INSERT_ALERT)) {</span>
+<span class="nc" id="L136">            statement.setDouble(1, alert.getEcart());</span>
+<span class="nc" id="L137">            statement.setDouble(2, alert.getExpectedMeasurement());</span>
+<span class="nc" id="L138">            statement.setString(3, alert.checkAlert());</span>
+
+<span class="nc" id="L140">            int rowsAffected = statement.executeUpdate();</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">            if (rowsAffected &lt;= 0) {</span>
+<span class="nc" id="L142">                throw new SQLException(&quot;Insertion de l'alerte Ã©chouÃ©e, aucune ligne affectÃ©e.&quot;);</span>
+            }
+        }
+<span class="nc" id="L145">    }</span>
+
+    @Override
+    public void saveMeasurement(Measurement measurement, int thermometerId) {
+<span class="nc" id="L149">        try (Connection connection = connectionDB.getConnection();</span>
+<span class="nc" id="L150">             PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT)) {</span>
+<span class="nc" id="L151">            statement.setString(1, measurement.typeMeasurement().toString());</span>
+<span class="nc" id="L152">            statement.setTimestamp(2, Timestamp.valueOf(measurement.dateTime()));</span>
+<span class="nc" id="L153">            statement.setDouble(3, measurement.temperature());</span>
+<span class="nc" id="L154">            statement.setInt(4, thermometerId);</span>
+
+<span class="nc" id="L156">            int rowsAffected = statement.executeUpdate();</span>
+<span class="nc bnc" id="L157" title="All 2 branches missed.">            if (rowsAffected &lt;= 0) {</span>
+<span class="nc" id="L158">                throw new SQLException(&quot;stas thermometer : unable to insert data&quot;);</span>
+            }
+
+<span class="nc" id="L161">            } catch (SQLException ex) {</span>
+<span class="nc" id="L162">            LOG.error(&quot;Erreur lors de l'insertion dans la table measurements.&quot;, ex);</span>
+<span class="nc" id="L163">            }</span>
+<span class="nc" id="L164">        }</span>
+    }
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

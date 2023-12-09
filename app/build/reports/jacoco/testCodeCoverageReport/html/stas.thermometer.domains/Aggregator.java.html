@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Aggregator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.domains</a> &gt; <span class="el_source">Aggregator.java</span></div><h1>Aggregator.java</h1><pre class="source lang-java linenums">package stas.thermometer.domains;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Aggregator implements Subscriber&lt;Measurement, Double&gt;, Publisher {
+<span class="fc" id="L10">    final private List&lt;Subscriber&gt; aggregatorSubscribers = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L11">    final private List&lt;Measurement&gt; measurements = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L12">    private int increment = 0;</span>
+
+<span class="fc" id="L14">    public Aggregator(){}</span>
+
+    @Override
+    public void subscribe(Subscriber subscriber) {
+<span class="fc" id="L18">        this.aggregatorSubscribers.add(subscriber);</span>
+<span class="fc" id="L19">    }</span>
+
+    /**
+     * Ajoute la mesure Ã  la liste des mesures et incrÃ©mente le compteur.
+     * Si le compteur atteint 20, calcule la moyenne des mesures et l'envoie aux abonnÃ©s via onNext du Subscriber.
+     * @param measurement : la mesure
+     * @param expectedMeasurement : la tempÃ©rature attendue
+     */
+    @Override
+    public void onNext(Measurement measurement, Double expectedMeasurement) {
+<span class="fc" id="L29">        this.measurements.add(measurement);</span>
+<span class="fc" id="L30">        this.increment++;</span>
+<span class="fc" id="L31">        int maxMeasurements = 20;</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (this.increment==maxMeasurements) {</span>
+<span class="fc" id="L33">            this.aggregatorSubscribers.forEach(subscriber -&gt; subscriber.onNext(calculateAverage(), expectedMeasurement));</span>
+<span class="fc" id="L34">            resetMeasurement();</span>
+        }
+<span class="fc" id="L36">    }</span>
+
+    /**
+     * Calcul la moyenne des mesures
+     * @return la moyenne des mesures
+     */
+    public Measurement calculateAverage() {
+<span class="fc" id="L43">        LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();</span>
+<span class="fc" id="L44">        double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::temperature).average().orElse(0.0);</span>
+<span class="fc" id="L45">        TypeMeasurement typeMeasurement = this.measurements.get(0).typeMeasurement();</span>
+
+        //BigDecimal roundedValue = new BigDecimal(averageMeasurementDouble).setScale(2, RoundingMode.HALF_UP);
+<span class="fc" id="L48">        BigDecimal roundedValue = new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP);</span>
+<span class="fc" id="L49">        double roundedAverageMeasurement = roundedValue.doubleValue();</span>
+
+<span class="fc" id="L51">        Measurement averageMeasurement = new Measurement(roundedAverageMeasurement, firstMeasurement, typeMeasurement);</span>
+<span class="fc" id="L52">        this.increment = 0;</span>
+<span class="fc" id="L53">        return averageMeasurement;</span>
+    }
+
+    private void resetMeasurement() {
+<span class="fc" id="L57">        measurements.clear();</span>
+<span class="fc" id="L58">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

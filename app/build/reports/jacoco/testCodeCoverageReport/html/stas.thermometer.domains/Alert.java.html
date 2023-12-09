@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Alert.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.domains</a> &gt; <span class="el_source">Alert.java</span></div><h1>Alert.java</h1><pre class="source lang-java linenums">package stas.thermometer.domains;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class Alert {
+    private final double expectedMeasurement;
+    private final double ecartMeasurement;
+    private final TypeMeasurement typeMeasurement;
+
+<span class="fc" id="L11">    public Alert(double averageMeasurement, double expectedMeasurement, TypeMeasurement typeMeasurement) {</span>
+<span class="fc" id="L12">        this.typeMeasurement = typeMeasurement;</span>
+<span class="fc" id="L13">        this.expectedMeasurement = expectedMeasurement;</span>
+<span class="fc" id="L14">        this.ecartMeasurement = averageMeasurement - expectedMeasurement;</span>
+<span class="fc" id="L15">    }</span>
+
+    /**
+     * VÃ©rifie si la diffÃ©rence de tempÃ©rature est supÃ©rieur Ã  10% de la tempÃ©rature attendue
+     * @return la catÃ©gorie de l'alerte
+     */
+    public String checkAlert(){
+<span class="fc" id="L22">        String category = null;</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (Math.abs(ecartMeasurement) &gt;= 0.1 * expectedMeasurement) {</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">            if (typeMeasurement == TypeMeasurement.TEMPERATURE){</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">                category = (ecartMeasurement &gt; 0) ? &quot;Surchauffe&quot; : &quot;Refroidissement&quot;;</span>
+            } else {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">                category = (ecartMeasurement &gt; 0) ? &quot;Trop Humide&quot; : &quot;Trop Sec&quot;;</span>
+            }
+
+        }
+<span class="fc" id="L31">        return category;</span>
+    }
+
+    public double getEcart() {
+<span class="nc" id="L35">        BigDecimal roundedValue = BigDecimal.valueOf(Math.abs(ecartMeasurement)).setScale(2, RoundingMode.HALF_UP);</span>
+<span class="nc" id="L36">        return roundedValue.doubleValue();</span>
+    }
+
+    public double getExpectedMeasurement() {
+<span class="nc" id="L40">        return expectedMeasurement;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

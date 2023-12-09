@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Aggregator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">domains</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.domains</a> &gt; <span class="el_source">Aggregator.java</span></div><h1>Aggregator.java</h1><pre class="source lang-java linenums">package stas.thermometer.domains;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Aggregator implements Subscriber, Publisher {
+<span class="nc" id="L8">    final private List&lt;Subscriber&gt; aggregatorSubscribers = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L9">    final private List&lt;Measurement&gt; measurements = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L10">    private int increment = 0;</span>
+<span class="nc" id="L11">    private final int MAX_INCREMENT = 20;</span>
+
+<span class="nc" id="L13">    public Aggregator(){}</span>
+
+//pas d'utilité pr le moment :
+//    public void setMeasurements(List&lt;Measurement&gt; measurements) {
+//        this.measurements = measurements;
+//    }
+
+    @Override
+    public void subscribe(Subscriber subscriber) {
+<span class="nc" id="L22">        this.aggregatorSubscribers.add(subscriber);</span>
+<span class="nc" id="L23">    }</span>
+
+    @Override
+    public void onNext(Measurement measurement) {
+<span class="nc" id="L27">        this.measurements.add(measurement);</span>
+<span class="nc" id="L28">        this.increment++;</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        if (this.increment==MAX_INCREMENT) {</span>
+<span class="nc" id="L30">            Measurement temperatureAverage = calculateAverage();</span>
+//            for (Subscriber subscriber: this.aggregatorSubscriber) {
+//                subscriber.onNext(measurement);
+//            }
+<span class="nc" id="L34">            this.aggregatorSubscribers.stream().forEach(subscriber -&gt; subscriber.onNext(temperatureAverage));</span>
+<span class="nc" id="L35">            resetMeasurement();</span>
+        }
+<span class="nc" id="L37">    }</span>
+
+    //AI-JAVA-02 : La méthode calculateAverage() permet de calculer la moyenne toutes les 2 secondes
+    public Measurement calculateAverage() {
+<span class="nc" id="L41">        LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();</span>
+<span class="nc" id="L42">        Double averageTemperature = this.measurements.stream().mapToDouble(Measurement::temperature).average().orElse(0.0);</span>
+<span class="nc" id="L43">        Measurement averageMeasurement = new Measurement(averageTemperature, firstMeasurement);</span>
+<span class="nc" id="L44">        this.increment = 0;</span>
+<span class="nc" id="L45">        return averageMeasurement;</span>
+    }
+
+    public void resetMeasurement() {
+<span class="nc" id="L49">        measurements.clear();</span>
+<span class="nc" id="L50">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="stas.thermometer.ConfigurationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2023-12-08T15:34:25" hostname="LAPTOP-2D2M69M5" time="0.012">
+  <properties/>
+  <testcase name="testCreateConfiguration()" classname="stas.thermometer.ConfigurationTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
