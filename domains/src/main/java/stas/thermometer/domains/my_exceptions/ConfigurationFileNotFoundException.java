@@ -1,4 +1,4 @@
-package stas.thermometer.domains.perso.exceptions;
+package stas.thermometer.domains.my_exceptions;
 
 public class ConfigurationFileNotFoundException extends Exception {
     public ConfigurationFileNotFoundException() {

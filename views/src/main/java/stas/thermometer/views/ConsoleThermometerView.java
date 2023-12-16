@@ -26,9 +26,9 @@ public class ConsoleThermometerView implements ThermometerView {
     }
 
     @Override
-    public void showAlert(double expectedMeasurement, double ecartMeasurement, String category, String typeMeasurement) {
+    public void showAlert(String expectedMeasurement, String ecartMeasurement, String category, String typeMeasurement) {
         if (typeMeasurement.equals("TEMPERATURE"))
-            System.out.printf("ALERTE : %s   |--| T° ecart : %.2f |--| T° attendue : %.2f\n", category, ecartMeasurement, expectedMeasurement);
+            System.out.printf("ALERTE : %s   |--| T° ecart : %s |--| T° attendue : %s\n", category, ecartMeasurement, expectedMeasurement);
         else if (typeMeasurement.equals("HUMIDITY")) {
             NumberFormat percentFormat = NumberFormat.getPercentInstance();
             System.out.printf("ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n", category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));

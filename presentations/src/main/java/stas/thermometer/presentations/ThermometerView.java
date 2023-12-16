@@ -7,7 +7,7 @@ public interface ThermometerView {
 
     void displayAverageHumidity(String firstMeasurementDate, String averageHumidityString);
 
-    void showAlert(double expectedMeasurement, double ecartMeasurement, String category, String typeMeasurement);
+    void showAlert(String expectedMeasurement, String ecartMeasurement, String category, String typeMeasurement);
 
     void displayOutput(String output);
 

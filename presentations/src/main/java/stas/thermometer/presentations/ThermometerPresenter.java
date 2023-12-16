@@ -1,7 +1,8 @@
 package stas.thermometer.presentations;
 
 import stas.thermometer.domains.*;
-import stas.thermometer.domains.perso.exceptions.UnableToInsertDataException;
+import stas.thermometer.domains.class_for_repository.*;
+import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -11,7 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class ThermometerPresenter implements Subscriber<Measurement, Double> {
+public class ThermometerPresenter<T> implements Subscriber<Measurement, Double>{
     private final ThermometerView view;
     private final Configuration configuration;
     private final List<Probe> probes;
@@ -25,11 +26,11 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
         this.probes = probes;
     }
 
-    private String formatDate(LocalDateTime date, String format) {
+    public String formatDate(LocalDateTime date, String format) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
         return date.format(formatter);
     }
-    private String formatDouble(double value, String format) {
+    public String formatDouble(double value, String format) {
         DecimalFormat formatter = new DecimalFormat(format);
         return formatter.format(value);
     }
@@ -50,6 +51,13 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
                 formatDouble(measurement.measurementValue(), configuration.temperatureFormat()) :
                 formatDouble(measurement.measurementValue(), configuration.humidityFormat());
     }
+
+    private String getAlertFormatted(Double value, TypeMeasurement typeMeasurement) {
+        return (typeMeasurement == TypeMeasurement.TEMPERATURE) ?
+                formatDouble(value, configuration.temperatureFormat()) :
+                formatDouble(value, configuration.humidityFormat());
+    }
+
     private String getDateTimeFormatted(Measurement measurement) {
         return formatDate(measurement.dateTime(), configuration.dateTimeFormat());
     }
@@ -62,36 +70,53 @@ public class ThermometerPresenter implements Subscriber<Measurement, Double> {
         }
     }
 
+    /**
+     * affiche la moyenne de la mesure + check si alerte + sauvegarde la mesure
+     * @param measurement : la mesure moyenne
+     * @param expectedMeasurement : la mesure attendue
+     */
     public void displayAndSaveAverageMeasurement(Measurement measurement, double expectedMeasurement) {
         String measurementFormatted = getMeasurementFormatted(measurement);
         String dateTimeFormatted = getDateTimeFormatted(measurement);
 
         displayMeasurement(measurementFormatted, dateTimeFormatted, measurement.typeMeasurement());
 
-        checkAverageMeasurement(measurement, expectedMeasurement, measurementFormatted);
+        checkAndSaveAlertMeasurement(measurement, expectedMeasurement, measurementFormatted);
     }
 
-    private void checkAverageMeasurement(Measurement measurement, double expectedMeasurement, String measurementFormatted) {
+    /**
+     * check la mesure et genère ou pas une alerte + sauvegarde la mesure avec ou sans alerte
+     * @param measurement : la mesure moyenne
+     * @param expectedMeasurement : la mesure attendue
+     * @param measurementFormatted : la mesure formatée
+     */
+    private void checkAndSaveAlertMeasurement(Measurement measurement, double expectedMeasurement, String measurementFormatted) {
         String[] alertsString = measurement.typeMeasurement() == TypeMeasurement.TEMPERATURE ? probes.get(0).getThermometerData().alertsString() : probes.get(1).getThermometerData().alertsString();
         Alert alert = new Alert(measurement.measurementValue(), expectedMeasurement, alertsString);
 
         String categoryAlert = alert.checkAlert();
+        MeasurementDB measurementDB = new MeasurementDB(measurement.typeMeasurement().toString(), measurement.dateTime(), measurementFormatted, configuration.thermometerName());
         if (categoryAlert!=null){
-            double ecartMeasurement = alert.getEcart();
-            view.showAlert(expectedMeasurement, ecartMeasurement, categoryAlert, measurement.typeMeasurement().toString());
-            MeasurementAlertDTO measurementAlertDTO = new MeasurementAlertDTO(measurement, measurementFormatted, configuration.thermometerName(), alert);
-            saveMeasurement(measurementAlertDTO, measurementFormatted,null);
+            String ecartMeasurement = getAlertFormatted(alert.getEcart(), measurement.typeMeasurement());
+            String expectedMeasurementFormatted = getAlertFormatted(expectedMeasurement, measurement.typeMeasurement());
+            view.showAlert(expectedMeasurementFormatted, ecartMeasurement, categoryAlert, measurement.typeMeasurement().toString());
+            AlertDB alertDB = new AlertDB(ecartMeasurement, expectedMeasurementFormatted, categoryAlert);
+            MeasurementAlertDB measurementAlertDB = new MeasurementAlertDB(measurementDB, alertDB);
+            saveMeasurementProcess((T) measurementAlertDB);
         } else {
-            saveMeasurement(null, measurementFormatted, measurement);
+            saveMeasurementProcess((T) measurementDB);
         }
     }
-
-    private void saveMeasurement(MeasurementAlertDTO measurementAlertDTO, String measurementFormatted, Measurement measurement) {
+    /**
+     * Sauvegarde la mesure dans la BD avec ou sans alerte
+     * @param measurement : la mesure (avec ou sans alerte) à sauvegarder
+     */
+    private void saveMeasurementProcess(T measurement) {
         try {
-            if (measurementAlertDTO != null) {
-                repositoryMeasurement.saveMeasurementWithAlert(measurementAlertDTO);
+            if (measurement instanceof MeasurementAlertDB) {
+                repositoryMeasurement.saveMeasurementWithAlert((MeasurementAlertDB) measurement);
             } else {
-                repositoryMeasurement.saveMeasurement(measurement, measurementFormatted, configuration.thermometerName());
+                repositoryMeasurement.saveMeasurement((MeasurementDB) measurement);
             }
         } catch (UnableToInsertDataException e) {
             view.displayOutput(e.getMessage());

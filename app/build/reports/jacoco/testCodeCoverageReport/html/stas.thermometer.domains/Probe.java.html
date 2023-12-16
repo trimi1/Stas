@@ -9,13 +9,13 @@ import java.util.List;
 
 public class Probe extends AbstractProbePublisher implements Publisher{
     private final ThermometerData thermometerData;
-<span class="nc" id="L12">    private double valeurAjoutTemp = 0.0;</span>
+<span class="fc" id="L12">    private double valeurAjoutTemp = 0.0;</span>
     /*TEST : Observer la tempÃ©rature Ã  une heure prÃ©cise*///private LocalDateTime simulatedTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(3, 0));
 
     public Probe(ThermometerData thermometerData) {
-<span class="nc" id="L16">        super(new ArrayList&lt;&gt;());</span>
-<span class="nc" id="L17">        this.thermometerData = thermometerData;</span>
-<span class="nc" id="L18">    }</span>
+<span class="fc" id="L16">        super(new ArrayList&lt;&gt;());</span>
+<span class="fc" id="L17">        this.thermometerData = thermometerData;</span>
+<span class="fc" id="L18">    }</span>
 
     public ThermometerData getThermometerData() {
 <span class="nc" id="L21">        return thermometerData;</span>
@@ -41,8 +41,8 @@ public class Probe extends AbstractProbePublisher implements Publisher{
 
     @Override
     public void subscribe(Subscriber subscriber) {
-<span class="nc" id="L44">        List&lt;Subscriber&gt; probeSubscribers = getProbeSubscribers();</span>
-<span class="nc" id="L45">        probeSubscribers.add(subscriber);</span>
-<span class="nc" id="L46">    }</span>
+<span class="fc" id="L44">        List&lt;Subscriber&gt; probeSubscribers = getProbeSubscribers();</span>
+<span class="fc" id="L45">        probeSubscribers.add(subscriber);</span>
+<span class="fc" id="L46">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -5,22 +5,22 @@ import java.util.List;
 public abstract class AbstractProbePublisher {
     private final List&lt;Subscriber&gt; probeSubscribers;
 
-<span class="nc" id="L8">    public AbstractProbePublisher(List&lt;Subscriber&gt; probeSubscribers) {</span>
-<span class="nc" id="L9">        this.probeSubscribers = probeSubscribers;</span>
-<span class="nc" id="L10">    }</span>
+<span class="fc" id="L8">    public AbstractProbePublisher(List&lt;Subscriber&gt; probeSubscribers) {</span>
+<span class="fc" id="L9">        this.probeSubscribers = probeSubscribers;</span>
+<span class="fc" id="L10">    }</span>
 
     public void notifySubscribers(Measurement measurement, double expectedMeasurement){
-<span class="nc bnc" id="L13" title="All 2 branches missed.">        if (!this.probeSubscribers.isEmpty()) {</span>
-<span class="nc bnc" id="L14" title="All 2 branches missed.">            for (Subscriber s : this.probeSubscribers) {</span>
-<span class="nc bnc" id="L15" title="All 2 branches missed.">                if (s != null) {</span>
-<span class="nc" id="L16">                    s.onNext(measurement, expectedMeasurement);</span>
+<span class="pc bpc" id="L13" title="1 of 2 branches missed.">        if (!this.probeSubscribers.isEmpty()) {</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">            for (Subscriber s : this.probeSubscribers) {</span>
+<span class="pc bpc" id="L15" title="1 of 2 branches missed.">                if (s != null) {</span>
+<span class="fc" id="L16">                    s.onNext(measurement, expectedMeasurement);</span>
                 }
-<span class="nc" id="L18">            }</span>
+<span class="fc" id="L18">            }</span>
         }
-<span class="nc" id="L20">    }</span>
+<span class="fc" id="L20">    }</span>
 
     public List&lt;Subscriber&gt; getProbeSubscribers() {
-<span class="nc" id="L23">        return probeSubscribers;</span>
+<span class="fc" id="L23">        return probeSubscribers;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

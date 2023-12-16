@@ -5,7 +5,7 @@ import stas.thermometer.domains.Configuration;
 import java.sql.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import stas.thermometer.domains.perso.exceptions.WrongConnectionException;
+import stas.thermometer.domains.my_exceptions.WrongConnectionException;
 
 public class ConnectionDB {
     /* Si je lance l’application avec des données de connexion erronées, alors l’application affiche

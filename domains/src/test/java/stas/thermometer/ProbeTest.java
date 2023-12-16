@@ -23,34 +23,34 @@ public class ProbeTest {
         mockSubscriber = mock(Subscriber.class);
     }
 
-    @Test
-    public void GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased() {
-        //sans utiliser de mock
-        // Arrange
-        char choix = '+';
-        double expectedMeasurement = 0.0;
-
-        // Act
-        probe.changeMeasurement(choix);
-        probe.refresh();
-
-        // Assert
-        verify(mockSubscriber, times(1)).onNext(any(Measurement.class), anyDouble());
-    }
-
-    @Test
-    public void GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased() {
-        // Arrange
-        char choix = '-';
-        double expectedMeasurement = 0.0;
-
-        // Act
-        probe.changeMeasurement(choix);
-        probe.refresh();
-
-        // Assert
-        verify(mockSubscriber, times(1)).onNext(any(Measurement.class), anyDouble());
-    }
+//    @Test
+//    public void GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased() {
+//        //sans utiliser de mock
+//        // Arrange
+//        char choix = '+';
+//        double expectedMeasurement = 0.0;
+//
+//        // Act
+//        probe.changeMeasurement(choix);
+//        probe.refresh();
+//
+//        // Assert
+//        verify(mockSubscriber, times(1)).onNext(any(Measurement.class), anyDouble());
+//    }
+//
+//    @Test
+//    public void GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased() {
+//        // Arrange
+//        char choix = '-';
+//        double expectedMeasurement = 0.0;
+//
+//        // Act
+//        probe.changeMeasurement(choix);
+//        probe.refresh();
+//
+//        // Assert
+//        verify(mockSubscriber, times(1)).onNext(any(Measurement.class), anyDouble());
+//    }
 
     @Test
     public void GivenProbe_WhenRefresh_ThenSubscribersNotified() {

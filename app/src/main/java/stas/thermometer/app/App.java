@@ -3,7 +3,7 @@ package stas.thermometer.app;
 // Dépendances tierces
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import stas.thermometer.domains.perso.exceptions.*;
+import stas.thermometer.domains.my_exceptions.*;
 import stas.thermometer.infrastructures.*;
 import stas.thermometer.domains.*;
 import stas.thermometer.presentations.*;
@@ -47,7 +47,8 @@ public class App {
             scheduledExecutor.shutdown();//**Arrêter le thread
             connectionDB.closeConnection();//**Fermer la connection à la BD
         }
-        catch (WrongConnectionException | ConfigurationFileNotFoundException | MissingPropertyException | MissingConfigFileArgumentException | MissingConfigFilePathArgumentException e) {
+        catch (WrongConnectionException | ConfigurationFileNotFoundException | MissingPropertyException |
+               MissingConfigFileArgumentException | MissingConfigFilePathArgumentException e) {
             view.displayOutput(e.getMessage());
         }
         catch (IOException e) {

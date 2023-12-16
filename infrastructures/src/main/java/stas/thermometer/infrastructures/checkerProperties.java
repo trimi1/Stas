@@ -1,6 +1,6 @@
 package stas.thermometer.infrastructures;
 
-import stas.thermometer.domains.perso.exceptions.MissingPropertyException;
+import stas.thermometer.domains.my_exceptions.MissingPropertyException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;

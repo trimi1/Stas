@@ -1,4 +1,4 @@
-package stas.thermometer.domains;
+package stas.thermometer.presentations;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

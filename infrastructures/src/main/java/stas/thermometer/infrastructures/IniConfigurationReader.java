@@ -1,7 +1,7 @@
 package stas.thermometer.infrastructures;
 
 import stas.thermometer.domains.ConfigurationReader;
-import stas.thermometer.domains.perso.exceptions.*;
+import stas.thermometer.domains.my_exceptions.*;
 
 import java.io.File;
 import java.io.IOException;
