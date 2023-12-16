@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class ThermometerPresenter<T> implements Subscriber<Measurement, Double>{
+public class ThermometerPresenter implements Subscriber<Measurement, Double>{
     private final ThermometerView view;
     private final Configuration configuration;
     private final List<Probe> probes;
