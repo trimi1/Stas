@@ -3,17 +3,11 @@ package stas.thermometer.views;
 import stas.thermometer.presentations.ThermometerView;
 
 import java.io.PrintStream;
-import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 
 public class ConsoleThermometerView implements ThermometerView {
 
     public ConsoleThermometerView() {
-        try {
-            System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8.name()));
-        } catch (UnsupportedEncodingException e) {
-            System.out.println("Dev : UTF-8" + e.getMessage());
-        }
     }
 
     @Override
