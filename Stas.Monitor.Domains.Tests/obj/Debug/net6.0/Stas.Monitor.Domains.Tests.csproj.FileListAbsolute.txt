@@ -103,8 +103,6 @@ C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\obj\Debug\net6.0\ref\S
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\Be.HenNi.Analyzers.dll
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\Microsoft.CodeAnalysis.dll
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\Microsoft.CodeAnalysis.CSharp.dll
-C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\System.Collections.Immutable.dll
-C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\System.Reflection.Metadata.dll
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\cs\Microsoft.CodeAnalysis.resources.dll
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\de\Microsoft.CodeAnalysis.resources.dll
 C:\PROJET_AI_2023\Stas.Monitor\Stas.Monitor.Domains.Tests\bin\Debug\net6.0\es\Microsoft.CodeAnalysis.resources.dll

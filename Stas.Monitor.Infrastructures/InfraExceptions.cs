@@ -24,3 +24,8 @@ public class MissingPathException : Exception
 {
   public FileCorruptedException(string message) : base(message) { }
 }*/
+
+public class WrongConnectionException : Exception
+{
+  public WrongConnectionException(string message) : base(message) { }
+}

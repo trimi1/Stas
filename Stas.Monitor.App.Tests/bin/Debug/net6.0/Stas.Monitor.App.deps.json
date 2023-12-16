@@ -20,7 +20,8 @@
           "Stas.Monitor.Domains": "1.0.0",
           "Stas.Monitor.Infrastructures": "1.0.0",
           "Stas.Monitor.Presentations": "1.0.0",
-          "Stas.Monitor.Views": "1.0.0"
+          "Stas.Monitor.Views": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.507"
         },
         "runtime": {
           "Stas.Monitor.App.dll": {}
@@ -266,14 +267,14 @@
           }
         }
       },
-      "Be.HenNi.Analyzers/1.0.2": {
+      "Be.HenNi.Analyzers/1.0.3": {
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp": "4.7.0"
         },
         "runtime": {
           "lib/netstandard2.0/Be.HenNi.Analyzers.dll": {
-            "assemblyVersion": "1.0.2.0",
-            "fileVersion": "1.0.2.0"
+            "assemblyVersion": "1.0.3.0",
+            "fileVersion": "1.0.3.0"
           }
         }
       },
@@ -702,6 +703,12 @@
           }
         }
       },
+      "StyleCop.Analyzers/1.2.0-beta.507": {
+        "dependencies": {
+          "StyleCop.Analyzers.Unstable": "1.2.0.507"
+        }
+      },
+      "StyleCop.Analyzers.Unstable/1.2.0.507": {},
       "System.Collections.Immutable/7.0.0": {
         "dependencies": {
           "System.Runtime.CompilerServices.Unsafe": "6.0.0"
@@ -795,7 +802,7 @@
       },
       "Stas.Monitor.Domains/1.0.0": {
         "dependencies": {
-          "Be.HenNi.Analyzers": "1.0.2",
+          "Be.HenNi.Analyzers": "1.0.3",
           "NSubstitute": "5.1.0"
         },
         "runtime": {
@@ -804,7 +811,7 @@
       },
       "Stas.Monitor.Infrastructures/1.0.0": {
         "dependencies": {
-          "Be.HenNi.Analyzers": "1.0.2",
+          "Be.HenNi.Analyzers": "1.0.3",
           "NSubstitute": "5.1.0",
           "Serilog": "3.1.0-dev-02078",
           "Serilog.Sinks.Console": "5.0.0-dev-00923",
@@ -816,7 +823,7 @@
       },
       "Stas.Monitor.Presentations/1.0.0": {
         "dependencies": {
-          "Be.HenNi.Analyzers": "1.0.2",
+          "Be.HenNi.Analyzers": "1.0.3",
           "NSubstitute": "5.1.0",
           "Stas.Monitor.Domains": "1.0.0"
         },
@@ -960,12 +967,12 @@
       "path": "avalonia.x11/11.0.2",
       "hashPath": "avalonia.x11.11.0.2.nupkg.sha512"
     },
-    "Be.HenNi.Analyzers/1.0.2": {
+    "Be.HenNi.Analyzers/1.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ZIH9AY+ZhI1+j93rWrul5AYibv9OxhnGDbWFa1mxDoQTqfihKdIy0lCjY9KWC2IubMAITOID3G5GnL2SQ1BDJA==",
-      "path": "be.henni.analyzers/1.0.2",
-      "hashPath": "be.henni.analyzers.1.0.2.nupkg.sha512"
+      "sha512": "sha512-ZRYxXUWuc959AWcBKyGINb7umLINr9pir81Kbfk5Y+BcxMqIEv7h4WNZ5WbxOEDezYjbwCIRidVB0JIvrj4+EQ==",
+      "path": "be.henni.analyzers/1.0.3",
+      "hashPath": "be.henni.analyzers.1.0.3.nupkg.sha512"
     },
     "Castle.Core/5.1.1": {
       "type": "package",
@@ -1127,6 +1134,20 @@
       "sha512": "sha512-MU4ASL8VAbTv5vSw1PoiWjjjpjtGhWtFYuJnrN4sNHFCePb2ohQij9JhSdqLLxk7RpRtWPdV93fbA53Pt+J0yw==",
       "path": "skiasharp.nativeassets.win32/2.88.3",
       "hashPath": "skiasharp.nativeassets.win32.2.88.3.nupkg.sha512"
+    },
+    "StyleCop.Analyzers/1.2.0-beta.507": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/FtugDT66cKJJ+GGH7rNpG6UDrT4iIWz45M6lrXXHobDUFDHw+q5VgkbiR+6ffTO564ge7w6fQh/eoQhVdJO8Q==",
+      "path": "stylecop.analyzers/1.2.0-beta.507",
+      "hashPath": "stylecop.analyzers.1.2.0-beta.507.nupkg.sha512"
+    },
+    "StyleCop.Analyzers.Unstable/1.2.0.507": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gTY3IQdRqDJ4hbhSA3e/R48oE8b/OiKfvwkt1QdNVfrJK2gMHBV8ldaHJ885jxWZfllK66soa/sdcjh9bX49Tw==",
+      "path": "stylecop.analyzers.unstable/1.2.0.507",
+      "hashPath": "stylecop.analyzers.unstable.1.2.0.507.nupkg.sha512"
     },
     "System.Collections.Immutable/7.0.0": {
       "type": "package",

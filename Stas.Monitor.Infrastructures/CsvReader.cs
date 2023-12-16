@@ -38,12 +38,13 @@ public class CsvReader
 
     return measurements;
   }
+
   private Measurement ParseLineMeasurement(string line)
   {
     string[] values = line.Split(",");
-    return new Measurement(values[0], DateTime.Parse(values[1]), values[2], double.Parse(values[3], CultureInfo.InvariantCulture));
+    return new Measurement(values[0], DateTime.Parse(values[1]), values[2]);
   }
-  
+
   public Queue<Alert> ReadAlerts(string path)
   {
     path = Path.GetFullPath(Path.Combine("../../../","resources",path));
@@ -74,10 +75,10 @@ public class CsvReader
 
     return alerts;
   }
-  
+
   private Alert ParseLineAlert(string line)
   {
     string[] values = line.Split(",");
-    return new Alert(values[0], DateTime.Parse(values[1]), double.Parse(values[2], CultureInfo.InvariantCulture), double.Parse(values[3], CultureInfo.InvariantCulture));
+    return new Alert(DateTime.Parse(values[0]), double.Parse(values[1], CultureInfo.InvariantCulture));
   }
 }

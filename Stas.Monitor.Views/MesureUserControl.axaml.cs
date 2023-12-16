@@ -12,6 +12,4 @@ public partial class MesureUserControl : UserControl
     InitializeComponent();
     DataContext = mesureViewModel;
   }
-  
-  
 }

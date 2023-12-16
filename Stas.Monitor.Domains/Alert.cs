@@ -1,3 +1,3 @@
 ﻿namespace Stas.Monitor.Domains;
 
-public record Alert(string Name, DateTime Time, double ExpectedTemperature, double ActualTemperature);
+public record Alert(DateTime timestamp, double gap_measurement);

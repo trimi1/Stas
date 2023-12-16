@@ -1,12 +1,31 @@
-﻿namespace Stas.Monitor.Domains;
+﻿using System.Collections;
+
+namespace Stas.Monitor.Domains;
 
 public class Configuration
 {
+  IList<string> _connexions = new List<string>();
   ISet<string> _thermometers = new SortedSet<string>();
   IList<string> _paths = new List<string>();
-  
+
   public Configuration()
   {
+  }
+
+  public IList<string> DataConnexion
+  {
+    get
+    {
+      return _connexions;
+    }
+    set
+    {
+      if (value == null || value.Count == 0)
+      {
+        throw new ArgumentException("value");
+      }
+      _connexions = value;
+    }
   }
 
   public ISet<string> Thermometers
@@ -24,7 +43,7 @@ public class Configuration
       _thermometers = value;
     }
   }
-  
+
   public IList<string> Paths
   {
     get
@@ -40,7 +59,7 @@ public class Configuration
       _paths = value;
     }
   }
-  
+
   public string getPath(string pathReasearched)
   {
     foreach (string path in _paths)

@@ -40,11 +40,33 @@
           "dependencies": {
             "Be.HenNi.Analyzers": {
               "target": "Package",
-              "version": "[1.0.2, )"
+              "version": "[1.0.3, )"
+            },
+            "IDisposableAnalyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.0.7, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
             },
             "NSubstitute": {
               "target": "Package",
               "version": "[5.1.0, )"
+            },
+            "Roslynator.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.6.4, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
             }
           },
           "imports": [
@@ -108,13 +130,13 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "dependencies": {
-            "Be.HenNi.Analyzers": {
-              "target": "Package",
-              "version": "[1.0.2, )"
-            },
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
               "version": "[17.1.0, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
             },
             "NUnit": {
               "target": "Package",
@@ -127,6 +149,12 @@
             "NUnit3TestAdapter": {
               "target": "Package",
               "version": "[4.2.1, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
             },
             "coverlet.collector": {
               "target": "Package",
@@ -193,11 +221,27 @@
           "dependencies": {
             "Be.HenNi.Analyzers": {
               "target": "Package",
-              "version": "[1.0.2, )"
+              "version": "[1.0.3, )"
+            },
+            "IDisposableAnalyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.0.7, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
             },
             "NSubstitute": {
               "target": "Package",
               "version": "[5.1.0, )"
+            },
+            "Roslynator.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.6.4, )"
             },
             "Serilog": {
               "target": "Package",
@@ -206,6 +250,12 @@
             "Serilog.Sinks.Console": {
               "target": "Package",
               "version": "[5.0.0-dev-00923, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
             }
           },
           "imports": [

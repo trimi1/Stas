@@ -7,6 +7,6 @@
              x:Class="Stas.Monitor.Views.MesureUserControl"
              x:DataType="presentations:MesureViewModel">
     <StackPanel>
-        <TextBlock Name="mesure" Text="{Binding Temperature}"></TextBlock>
+        <TextBlock Name="mesure" Text="{Binding Mesure}"></TextBlock>
     </StackPanel>
 </UserControl>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text;
+using System.Diagnostics.Metrics;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -19,6 +18,9 @@ namespace Stas.Monitor.App;
 public partial class App : Application
 {
     private MainWindow? _mainWindow;
+    private Configuration _config;
+    private MainPresenter _mainPresenter;
+
     //TODO : pour mettre à jour les mesures et alestres, pensez à mettre un attribut privé de type MainPresenter (voir comment est ce que je peux l'utiliser dans mon thread (run() ) )
     public override void Initialize()
     {
@@ -36,49 +38,57 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             _mainWindow = new MainWindow();
-            SetupApp(desktop?.Args ?? Array.Empty<string>());
+            try{
+                string path = SetupApp(desktop?.Args ?? Array.Empty<string>());
+                desktop.MainWindow = _mainWindow;
+                //US1 : afficher nom
+                IniConfigurationReader readConfig = new IniConfigurationReader();
+                _config = readConfig.ReadIni(path);
 
-            desktop.MainWindow = _mainWindow;
-            
-            DispatcherTimer.Run(() =>
+                string connectionString = $"Server={_config.DataConnexion[0]};User={_config.DataConnexion[1]};Password={_config.DataConnexion[2]};Port=3306;";
+
+                _mainPresenter = new MainPresenter(_mainWindow, _config);
+
+                using(DispatcherTimer.Run(() => true,TimeSpan.FromSeconds(5)));
+                {
+                    RefreshData(_config, _mainPresenter);
+                }
+
+            }
+            catch (MissingArgumentException e)
             {
-                Log.Logger.Information("You should starts checking for file updates here");
-                return true;
-            }, TimeSpan.FromSeconds(1));
+                Log.Error(e, "MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
+            }
+            catch ( Exception e )
+            {
+                Log.Error(e,"MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
+            }
         }
 
         base.OnFrameworkInitializationCompleted();
     }
 
-    private void SetupApp(string[] args)
+    private void RefreshData(Configuration config, MainPresenter _mainPresenter)
     {
-      try
-      {
+        // CsvReader readCsv = new CsvReader();
+        // Queue<Measurement> measurements = readCsv.ReadMeasurements(_config.getPath("mesures.csv"));
+        // Queue<Alert> alerts = readCsv.ReadAlerts(_config.getPath("alertes.csv"));
+        _mainPresenter.PresentThermometers(_config.Thermometers, measurements, alerts);
+    }
+
+    private string SetupApp(string[] args)
+    {
         var cliParser = new CommandLineParser(args);
         if (!cliParser.HasParameter("config-file"))
         {
-          throw new MissingArgumentException("monitor: missing configuration file argument");
+            throw new MissingArgumentException("monitor: missing configuration file argument");
         }
-        string path = cliParser.GetParameterValue("config-file");
 
-        //US1 : afficher nom
-        IniConfigurationReader readConfig = new IniConfigurationReader();
-        Configuration config = readConfig.ReadIni(path);
-        
-        //US2 : afficher les thermomètres
-        CsvReader readCsv = new CsvReader();
-        Queue<Measurement> measurements = readCsv.ReadMeasurements(config.getPath("mesures.csv"));
-        Queue<Alert> alerts = readCsv.ReadAlerts(config.getPath("alertes.csv"));
-        
-        MainPresenter presenter = new MainPresenter(_mainWindow);
-        presenter.PresentThermometers(config.Thermometers,measurements, alerts);
-      }
-      catch ( Exception e )
-      {
-        Console.WriteLine(e);
-        throw;
-      }
-      
+        string configFilePath = cliParser.GetParameterValue("config-file");
+        if (string.IsNullOrEmpty(configFilePath))
+        {
+            throw new Exception("monitor: configuration file path is empty");
+        }
+        return configFilePath;
     }
-
 }

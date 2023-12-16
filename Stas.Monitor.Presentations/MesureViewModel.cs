@@ -4,18 +4,16 @@ namespace Stas.Monitor.Presentations;
 
 public class MesureViewModel {
   private string _name;
-  private DateTime _time;
-  private string _unit;
-  private double _temperature;
+  private DateTime _timestamp;
+  private string _value_measurement;
 
   public MesureViewModel(Measurement mesure)
   {
     _name = mesure.Name;
-    _time = mesure.Time;
-    _unit = mesure.Unit;
-    _temperature = mesure.Temperature;
+    _timestamp = mesure.timestamp;
+    _value_measurement = mesure.value_measurement;
   }
 
-  public string Temperature => _temperature + _unit;
-  public string Label => _name + _time.ToString();
+  public string Mesure => _value_measurement;
+  public string Label => _name + _timestamp.ToString();
 }

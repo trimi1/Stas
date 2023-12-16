@@ -19,8 +19,7 @@ public class IniConfigurationReader : IConfigurationReader
     }
     catch ( IOException e )
     {
-      Log.Error(e, "Une erreur inconnue s'est produite.");
-      throw;
+     Log.Error(e, "testtt {ErrorMessage}",e.Message);
     }
     return config;
   }
@@ -30,7 +29,7 @@ public class IniConfigurationReader : IConfigurationReader
     using (StreamReader sr = new StreamReader(new FileStream(filePath, FileMode.Open, FileAccess.Read), Encoding.UTF8))
     {
       string currentSection = "";
-
+      
       while (!sr.EndOfStream)
       {
         string line = sr.ReadLine().Trim();

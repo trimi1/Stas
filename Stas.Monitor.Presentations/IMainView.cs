@@ -1,6 +1,9 @@
-﻿namespace Stas.Monitor.Presentations;
+﻿using Stas.Monitor.Domains;
+
+namespace Stas.Monitor.Presentations;
 
 public interface IMainView
 {
-  void DisplayThermometer(ISet<string> thermometerNames);
+  void DisplayThermometerMeasurements(ISet<string> thermometerNames, Queue<string> measurements, Queue<string> alerts);
+  ISet<string> AvailableChoices { set; }
 }

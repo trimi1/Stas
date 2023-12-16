@@ -5,21 +5,46 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Stas.Monitor.Views.MainWindow"
         Title="Stas.Monitor.Views"
-        Width="400" 
+        Width="800"
         Height="500">
-    <!--<Grid RowDefinitions="*, 48" ColumnDefinitions="128,*">-->
-        <StackPanel Orientation="Vertical" Margin="5" Spacing="2,3">
-            <TextBlock Text="Thermomètre disponibles :" 
-                       FontSize="15"
-                       Width="300"
-                       Padding="3"
-                       HorizontalAlignment="Left"/>
-            <ComboBox Name="ThermometerName"
-                      Width="200"></ComboBox>
-            <ScrollViewer>
-                <StackPanel Name="Mesures" Height="200" Width="300">
+    <Grid RowDefinitions="50,*" ColumnDefinitions="*,*">
+            <StackPanel>
+                 <TextBlock Text="Thermomètre disponibles :"
+                                           FontSize="15"
+                                           Width="300"
+                                           Padding="3"
+                                           HorizontalAlignment="Left"/>
+                 <ComboBox Name="Choices"
+                           Width="200"
+                 ></ComboBox>
+            </StackPanel>
+        
+            <!-- temperatures -->
+            <ScrollViewer Grid.Row="1" Grid.Column="0">
+                <StackPanel Name="TemperatureMeasurements" Height="200" Width="300">
+                    <TextBlock Name="TemperatureMeasurement">fff</TextBlock>
                 </StackPanel>
             </ScrollViewer>
-        </StackPanel>
-    <!--</Grid>-->
+            <!-- humidity -->
+            <ScrollViewer Grid.Row="1" Grid.Column="1" Background="DarkKhaki">
+                <StackPanel Name="HumidityMeasurements" Height="200" Width="300">
+                    <TextBlock Name="HumidityMeasurement">fff</TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+    </Grid>
+    <!-- <Grid RowDefinitions="*, 48" ColumnDefinitions="128,*" -->
+    <!--       Width="{Binding $parent.Width}"> -->
+    <!--     <StackPanel Grid.Row="0" Grid.Column="0" Margin="5" Background="Aqua"> -->
+    <!--         <TextBlock TextWrapping="Wrap">Panneau pour parier</TextBlock> -->
+    <!--     </StackPanel> -->
+    <!--     <ScrollViewer Grid.Row="0" Grid.Column="1" Margin="5"> -->
+    <!--         <StackPanel Background="Aquamarine"> -->
+    <!--             <TextBlock TextWrapping="Wrap">Panneau des rounds</TextBlock> -->
+    <!--         </StackPanel> -->
+    <!--     </ScrollViewer> -->
+    <!--     <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="5" Background="Chartreuse"> -->
+    <!--         <TextBlock TextWrapping="Wrap">Dernier round</TextBlock> -->
+    <!--     </StackPanel> -->
+    <!--     <ComboBox Name="Choices"></ComboBox> -->
+    <!-- </Grid> -->
 </Window>
