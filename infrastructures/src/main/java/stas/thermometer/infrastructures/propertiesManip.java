@@ -15,7 +15,7 @@ public class propertiesManip {
         try (FileReader fileReader = new FileReader(filePath)) {
             properties.load(fileReader);
         } catch (IOException e) {
-            throw new IOException("----- readConfig à rencontré un souci : " + e.getMessage());
+            throw new IOException("Dev : readConfig à rencontré un souci : " + e.getMessage());
         }
         return properties;
     }

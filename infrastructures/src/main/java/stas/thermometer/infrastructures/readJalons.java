@@ -1,23 +1,25 @@
 package stas.thermometer.infrastructures;
 
-import java.util.Map;
-import java.util.Properties;
-import java.util.TreeMap;
+import java.util.*;
 
 public class readJalons {
     /**
-     * readJalons() permet de lire les jalons du fichier de configuration
-     * @param properties : propriétés du fichier de configuration
-     * @return jalons : jalons du fichier de configuration
+     * Lit les propriétés et ajoute les jalons dans une liste
+     * @param properties : propriétés à lire
+     * @param keyStartsWith : clé de début de jalon
+     * @return : liste des jalons
      */
-    public Map<String, Double> readJalonsAddToMap(Properties properties, String keyStartsWith) {
-        Map<String, Double> jalons = new TreeMap<>();
-        for (String key : properties.stringPropertyNames()) {
+    public List<Double> readJalonsAddToList(Properties properties, String keyStartsWith) {
+        List<Double> jalons = new ArrayList<>();
+        List<String> keys = new ArrayList<>(properties.stringPropertyNames());
+        Collections.sort(keys);
+        for (String key : keys) {
             if (key.length()==3&&(key.substring(0, 1).equals(keyStartsWith))) {
-                double temperature = Double.parseDouble(properties.getProperty(key));//*("h".equals(keyStartsWith) ? 100 : 1);
-                jalons.put(key, temperature);
+                double temperature = Double.parseDouble(properties.getProperty(key));
+                jalons.add(temperature);
             }
         }
         return jalons;
     }
+
 }

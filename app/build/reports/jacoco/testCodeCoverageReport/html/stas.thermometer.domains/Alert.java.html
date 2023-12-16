@@ -6,38 +6,32 @@ import java.math.RoundingMode;
 public class Alert {
     private final double expectedMeasurement;
     private final double ecartMeasurement;
-    private final TypeMeasurement typeMeasurement;
+    private final String[] alertsString;
 
-<span class="fc" id="L11">    public Alert(double averageMeasurement, double expectedMeasurement, TypeMeasurement typeMeasurement) {</span>
-<span class="fc" id="L12">        this.typeMeasurement = typeMeasurement;</span>
-<span class="fc" id="L13">        this.expectedMeasurement = expectedMeasurement;</span>
-<span class="fc" id="L14">        this.ecartMeasurement = averageMeasurement - expectedMeasurement;</span>
-<span class="fc" id="L15">    }</span>
+<span class="nc" id="L11">    public Alert(double averageMeasurement, double expectedMeasurement, String[] alertsString) {</span>
+<span class="nc" id="L12">        this.expectedMeasurement = expectedMeasurement;</span>
+<span class="nc" id="L13">        this.ecartMeasurement = averageMeasurement - expectedMeasurement;</span>
+<span class="nc" id="L14">        this.alertsString = alertsString.clone();</span>
+<span class="nc" id="L15">    }</span>
 
     /**
      * VÃ©rifie si la diffÃ©rence de tempÃ©rature est supÃ©rieur Ã  10% de la tempÃ©rature attendue
      * @return la catÃ©gorie de l'alerte
      */
-    public String checkAlert(){
-<span class="fc" id="L22">        String category = null;</span>
-<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (Math.abs(ecartMeasurement) &gt;= 0.1 * expectedMeasurement) {</span>
-<span class="fc bfc" id="L24" title="All 2 branches covered.">            if (typeMeasurement == TypeMeasurement.TEMPERATURE){</span>
-<span class="fc bfc" id="L25" title="All 2 branches covered.">                category = (ecartMeasurement &gt; 0) ? &quot;Surchauffe&quot; : &quot;Refroidissement&quot;;</span>
-            } else {
-<span class="fc bfc" id="L27" title="All 2 branches covered.">                category = (ecartMeasurement &gt; 0) ? &quot;Trop Humide&quot; : &quot;Trop Sec&quot;;</span>
-            }
-
+    public String checkAlert() {
+<span class="nc" id="L22">        String category = null;</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">        if (Math.abs(ecartMeasurement) &gt;= 0.1 * expectedMeasurement) {</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">            category = (ecartMeasurement &gt; 0) ? alertsString[1] : alertsString[0];</span>
         }
-<span class="fc" id="L31">        return category;</span>
+<span class="nc" id="L26">        return category;</span>
     }
 
     public double getEcart() {
-<span class="nc" id="L35">        BigDecimal roundedValue = BigDecimal.valueOf(Math.abs(ecartMeasurement)).setScale(2, RoundingMode.HALF_UP);</span>
-<span class="nc" id="L36">        return roundedValue.doubleValue();</span>
+<span class="nc" id="L30">        return (BigDecimal.valueOf(Math.abs(ecartMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
     }
 
     public double getExpectedMeasurement() {
-<span class="nc" id="L40">        return expectedMeasurement;</span>
+<span class="nc" id="L34">        return expectedMeasurement;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

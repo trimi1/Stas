@@ -3,13 +3,13 @@ package stas.thermometer.app;
 // Dépendances tierces
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import stas.thermometer.domains.perso.exceptions.*;
 import stas.thermometer.infrastructures.*;
 import stas.thermometer.domains.*;
 import stas.thermometer.presentations.*;
 import stas.thermometer.views.*;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Properties;
 
 // Dépendances propres
@@ -20,80 +20,91 @@ public class App {
     private static final Logger LOG = LogManager.getLogger("stas");
 
     public static void main(String[] args) {
+        ThermometerView view = new ConsoleThermometerView();//**Créer la vue initiale
         try {
-            Properties properties = getProperties(args);
-            //**Obtenir propriétés du fichier de configuration -> return object Configuration avec ces propriétés
-            readJalons readJalons = new readJalons();
-            Map<String, Double> temperatureJalons = readJalons.readJalonsAddToMap(properties , "j");
-            Map<String, Double> humidityJalons = readJalons.readJalonsAddToMap(properties, "h");
+            Properties properties = getProperties(args);//**Lire le fichier de configuration
 
-            Configuration configuration = new Configuration(properties.getProperty("name"),properties.getProperty("dateTimeFormat"),properties.getProperty("temperatureFormat"), properties.getProperty("humidityFormat"), properties.getProperty("path"), properties.getProperty("user"), properties.getProperty("password"));
+            Configuration configuration = setupConfiguration(properties);//**Créer Configuration sur base des propriétés
 
-            //BASE DE DONNEES
-            ConnectionDB connectionDB = new ConnectionDB(configuration);
-            IRepository repositoryMeasurement = new Repository(connectionDB);
-            /*----*/
+            ThermometerData temperatureData = setupThermometerData(properties)[0];//**Créer les données des probes
+            ThermometerData humidityData = setupThermometerData(properties)[1];
 
-            ThermometerPresenter presenter = setupPresenter(configuration, repositoryMeasurement);
-            presenter.displayAndSaveThermometer(configuration.thermometerName());
+            ConnectionDB connectionDB = new ConnectionDB(configuration);//**Connection BD
+            IRepository repositoryMeasurement = new Repository(connectionDB);//**Créer Repository
 
-
-            Profile profileTemperature = new Profile(temperatureJalons, TypeMeasurement.TEMPERATURE);
-            Profile profileHumidity = new Profile(humidityJalons, TypeMeasurement.HUMIDITY);
-
-            Probe probeTemperature = new Probe(profileTemperature);
-            Probe probeHumidity = new Probe(profileHumidity);
+            Probe probeTemperature = new Probe(temperatureData);
+            Probe probeHumidity = new Probe(humidityData);
             Aggregator aggregatorTemperature = new Aggregator();
             Aggregator aggregatorHumidity = new Aggregator();
-            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);
+            ThermometerPresenter presenter = new ThermometerPresenter(view, configuration, repositoryMeasurement, List.of(probeTemperature, probeHumidity));
+            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets
 
-            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);
+            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms
 
-            presenter.setProbeToPresenter(List.of(probeTemperature, probeHumidity));
-            presenter.runMainLoop();
+            presenter.displayAndSaveThermometer(configuration.thermometerName());//**Afficher le nom du thermomètre et le sauvegarder dans la BD
+            presenter.runMainLoop();//**Lancer le menu
 
-            scheduledExecutor.shutdown();
-            connectionDB.closeConnection();
-        } catch (IOException e) {
+            scheduledExecutor.shutdown();//**Arrêter le thread
+            connectionDB.closeConnection();//**Fermer la connection à la BD
+        }
+        catch (WrongConnectionException | ConfigurationFileNotFoundException | MissingPropertyException | MissingConfigFileArgumentException | MissingConfigFilePathArgumentException e) {
+            view.displayOutput(e.getMessage());
+        }
+        catch (IOException e) {
             LOG.error("IOException :\n"+e.getMessage());
         }
         catch (Exception e) {
-            LOG.error("Exception :\n"+e.getMessage());
+           LOG.error("Exception :\n"+e.getMessage());
         }
     }
 
-    private static Properties getProperties(String[] args) throws IOException {
+    private static Configuration setupConfiguration(Properties properties) throws MissingPropertyException {
+        return new Configuration(
+                properties.getProperty("name"),
+                properties.getProperty("dateTimeFormat"),
+                properties.getProperty("temperatureFormat"),
+                properties.getProperty("humidityFormat"),
+                properties.getProperty("path"),
+                properties.getProperty("user"),
+                properties.getProperty("password"));
+    }
+
+    private static ThermometerData[] setupThermometerData(Properties properties) throws MissingPropertyException {
+        ThermometerData[] thermometerData = new ThermometerData[2];
+
+        readJalons readJalons = new readJalons();//**Lire les jalons et les ajouter aux listes respectives
+        List<Double> temperatureJalons = readJalons.readJalonsAddToList(properties , "j");
+        List<Double> humidityJalons = readJalons.readJalonsAddToList(properties, "h");
+
+        ThermometerData temperatureData = new ThermometerData(
+                TypeMeasurement.TEMPERATURE,
+                temperatureJalons,
+                new double[] {0.5, 0.5},
+                new String[] {"Trop froid", "Trop chaud"});//**Initialiser les données de la sonde de température
+        ThermometerData humidityData = new ThermometerData(
+                TypeMeasurement.HUMIDITY,
+                humidityJalons,
+                new double[] {0.04, 0.05},
+                new String[] {"Trop sec", "Trop humide"});//**Initialiser les données de la sonde d'humidité
+
+        thermometerData[0] = temperatureData;
+        thermometerData[1] = humidityData;
+        return thermometerData;
+    }
+
+    private static Properties getProperties(String[] args) throws IOException, MissingPropertyException, ConfigurationFileNotFoundException, MissingConfigFileArgumentException, MissingConfigFilePathArgumentException {
         if (!args[0].startsWith("--config-file")) {
-            throw new IllegalArgumentException("/!\\ stas: missing configuration file argument");
+            throw new MissingConfigFileArgumentException();
         }
         if (args.length < 2) {
-            throw new IllegalArgumentException("/!\\ stas: missing second argument for configuration file path");
+            throw new MissingConfigFilePathArgumentException();
         }
         String configFilePath = args[1];
 
-        //**Lire le fichier de configuration
         IniConfigurationReader configReader = new IniConfigurationReader(configFilePath);
-        return configReader.readConfigProperties();
+        return configReader.readConfigProperties();//**Lire le fichier de configuration
     }
 
-    /**
-     * Créer un object ThermometerPresenter
-     * @param configuration : object Configuration
-     * @return object ThermometerPresenter
-     */
-    private static ThermometerPresenter setupPresenter(Configuration configuration, IRepository repositoryMeasurement){
-        ThermometerView view = new ConsoleThermometerView();//**Créer la vue initiale
-        return new ThermometerPresenter(view, configuration, repositoryMeasurement);
-    }
-
-    /**
-     * Souscrire les objets
-     * @param probeTemperature : object Probe
-     * @param probeHumidity : object Probe
-     * @param aggregatorTemperature : object Aggregator
-     * @param aggregatorHumidity : object Aggregator
-     * @param presenter : object ThermometerPresenter
-     */
     private static void subscribeObjects(Probe probeTemperature, Probe probeHumidity, Aggregator aggregatorTemperature, Aggregator aggregatorHumidity, ThermometerPresenter presenter){
         probeTemperature.subscribe(aggregatorTemperature);
         probeHumidity.subscribe(aggregatorHumidity);

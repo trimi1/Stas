@@ -1,6 +1,8 @@
 package stas.thermometer.infrastructures;
 
 import stas.thermometer.domains.ConfigurationReader;
+import stas.thermometer.domains.perso.exceptions.*;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.Properties;
@@ -17,9 +19,9 @@ public class IniConfigurationReader implements ConfigurationReader {
      * @return properties : propriétés du fichier de configuration
      */
     @Override
-    public Properties readConfigProperties() throws IOException {
+    public Properties readConfigProperties() throws IOException, ConfigurationFileNotFoundException, MissingPropertyException {
         if (!this.filePath.exists()) {
-            throw new IOException("/!\\ stas: configuration file not found");
+            throw new ConfigurationFileNotFoundException();
         }
 
         propertiesManip propertiesManip = new propertiesManip();

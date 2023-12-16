@@ -14,36 +14,35 @@ public class ConsoleThermometerView implements ThermometerView {
     public void displayConfigName(String configName){
 <span class="nc" id="L15">        System.out.printf(&quot;\n|||||\n***** Le nom du thermomÃ¨tre est %s\n|||||\n&quot;, configName);</span>
 <span class="nc" id="L16">    }</span>
+
     @Override
-    public void displayAverageTemperature(double averageTemperature, String firstMeasurement, String formatTemperature){
-<span class="nc" id="L19">        DecimalFormat averageTemperatureFormatted = new DecimalFormat(formatTemperature);</span>
-<span class="nc" id="L20">        System.out.printf(&quot;|-------------------------------------------------------------------|\n%.23s |--| La tempÃ©rature moyenne est de %s\n&quot;, firstMeasurement , averageTemperatureFormatted.format(averageTemperature));</span>
+    public void displayAverageTemperature(String firstMeasurementDate, String averageTemperatureString) {
+<span class="nc" id="L20">        System.out.printf(&quot;|-------------------------------------------------------------------|\n%.23s |--| La tempÃ©rature moyenne est de %s\n&quot;, firstMeasurementDate , averageTemperatureString);</span>
 <span class="nc" id="L21">    }</span>
+
+    @Override
+    public void displayAverageHumidity(String firstMeasurementDate, String averageHumidityString) {
+<span class="nc" id="L25">        System.out.printf(&quot;\n%.23s |--| Le taux d'humiditÃ© moyen est de %s\n&quot;, firstMeasurementDate , averageHumidityString);</span>
+<span class="nc" id="L26">    }</span>
+
     @Override
     public void showAlert(double expectedMeasurement, double ecartMeasurement, String category, String typeMeasurement) {
-<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (typeMeasurement.equals(&quot;TEMPERATURE&quot;))</span>
-<span class="nc" id="L25">            System.out.printf(&quot;ALERTE : %s   |--| TÂ° ecart : %.2f |--| TÂ° attendue : %.2f\n&quot;, category, ecartMeasurement, expectedMeasurement);</span>
-<span class="nc bnc" id="L26" title="All 2 branches missed.">        else if (typeMeasurement.equals(&quot;HUMIDITY&quot;)) {</span>
-<span class="nc" id="L27">            NumberFormat percentFormat = NumberFormat.getPercentInstance();</span>
-<span class="nc" id="L28">            System.out.printf(&quot;ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n&quot;, category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));</span>
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        if (typeMeasurement.equals(&quot;TEMPERATURE&quot;))</span>
+<span class="nc" id="L31">            System.out.printf(&quot;ALERTE : %s   |--| TÂ° ecart : %.2f |--| TÂ° attendue : %.2f\n&quot;, category, ecartMeasurement, expectedMeasurement);</span>
+<span class="nc bnc" id="L32" title="All 2 branches missed.">        else if (typeMeasurement.equals(&quot;HUMIDITY&quot;)) {</span>
+<span class="nc" id="L33">            NumberFormat percentFormat = NumberFormat.getPercentInstance();</span>
+<span class="nc" id="L34">            System.out.printf(&quot;ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n&quot;, category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));</span>
         }
-<span class="nc" id="L30">    }</span>
+<span class="nc" id="L36">    }</span>
 
     @Override
     public void displayOutput(String output) {
-<span class="nc" id="L34">        System.out.println(output);</span>
-<span class="nc" id="L35">    }</span>
+<span class="nc" id="L40">        System.out.println(output);</span>
+<span class="nc" id="L41">    }</span>
 
     @Override
     public void displayProbeName(String probeName) {
-<span class="nc" id="L39">        System.out.printf(&quot;SONDE %s RELATIVE SÃ‰LECTIONNÃ‰E\n&quot;, probeName.toUpperCase());</span>
-<span class="nc" id="L40">    }</span>
-
-    @Override
-    public void displayAverageHumidity(double averageHumidity, String firstMeasurement, String formatHumidity) {
-<span class="nc" id="L44">        NumberFormat percentFormat = NumberFormat.getPercentInstance();</span>
-//        System.out.printf(&quot;%.23s |--| Le taux d'humiditÃ© moyen est de %.2f\n&quot;, firstMeasurement, percentFormat.format(averageHumidity));
-<span class="nc" id="L46">        System.out.printf(&quot;\n%.23s |--| Le taux d'humiditÃ© moyen est de %s\n&quot;, firstMeasurement , percentFormat.format(averageHumidity));</span>
-<span class="nc" id="L47">    }</span>
+<span class="nc" id="L45">        System.out.printf(&quot;SONDE %s RELATIVE SÃ‰LECTIONNEE\n&quot;, probeName.toUpperCase());</span>
+<span class="nc" id="L46">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

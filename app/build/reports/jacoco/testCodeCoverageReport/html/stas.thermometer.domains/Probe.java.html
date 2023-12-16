@@ -8,42 +8,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Probe extends AbstractProbePublisher implements Publisher{
-    private final Profile profile;
+    private final ThermometerData thermometerData;
 <span class="nc" id="L12">    private double valeurAjoutTemp = 0.0;</span>
     /*TEST : Observer la tempÃ©rature Ã  une heure prÃ©cise*///private LocalDateTime simulatedTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(3, 0));
 
-    public Probe(Profile profile) {
+    public Probe(ThermometerData thermometerData) {
 <span class="nc" id="L16">        super(new ArrayList&lt;&gt;());</span>
-<span class="nc" id="L17">        this.profile = profile;</span>
+<span class="nc" id="L17">        this.thermometerData = thermometerData;</span>
 <span class="nc" id="L18">    }</span>
 
-    public void changeMeasurement(char choix, TypeMeasurement typeMeasurement) {
-<span class="nc bnc" id="L21" title="All 2 branches missed.">        if (typeMeasurement == TypeMeasurement.TEMPERATURE) {</span>
-<span class="nc bnc" id="L22" title="All 2 branches missed.">            this.valeurAjoutTemp += choix == '+' ? 0.5: -0.5;</span>
-        } else {
-<span class="nc bnc" id="L24" title="All 2 branches missed.">            this.valeurAjoutTemp += choix == '+' ? 0.04: -0.04;</span>
-        }
-<span class="nc" id="L26">    }</span>
+    public ThermometerData getThermometerData() {
+<span class="nc" id="L21">        return thermometerData;</span>
+    }
+
+    public void changeMeasurement(char choix) {
+<span class="nc" id="L25">        double ajoutMeasurement = thermometerData.getValueToChange();</span>
+<span class="nc bnc" id="L26" title="All 2 branches missed.">        this.valeurAjoutTemp += choix == '+' ? ajoutMeasurement : -ajoutMeasurement;</span>
+<span class="nc" id="L27">    }</span>
 
     public void refresh() {
-<span class="nc" id="L29">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
+<span class="nc" id="L30">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
 
-<span class="nc" id="L31">        ComputeMeasurement compute = new ComputeMeasurement(profile.jalons(), profile.typeMeasurement());</span>
-<span class="nc" id="L32">        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);</span>
-<span class="nc" id="L33">        double actualMeasurement = expectedMeasurement + valeurAjoutTemp;</span>
-<span class="nc" id="L34">        Measurement measurement = new Measurement(actualMeasurement, timeNow, profile.typeMeasurement());</span>
+<span class="nc" id="L32">        ComputeMeasurement compute = new ComputeMeasurement(thermometerData);</span>
+<span class="nc" id="L33">        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);</span>
+<span class="nc" id="L34">        double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
+<span class="nc" id="L35">        double actualMeasurement = expectedMeasurement + valeurAjoutTemp;</span>
+<span class="nc" id="L36">        Measurement measurement = new Measurement(actualMeasurement, timeNow, thermometerData.typeMeasurement());</span>
 
-<span class="nc" id="L36">        BigDecimal roundedValue = new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP);</span>
-<span class="nc" id="L37">        double roundedExpectedMeasurement = roundedValue.doubleValue();</span>
-
-<span class="nc" id="L39">        notifySubscribers(measurement, roundedExpectedMeasurement);</span>
+<span class="nc" id="L38">        notifySubscribers(measurement, roundedExpectedMeasurement);</span>
         /*TEST : faire avancÃ© this.simulatedTime dans le temps*///simulatedTime = simulatedTime.plusMinutes(1);
-<span class="nc" id="L41">    }</span>
+<span class="nc" id="L40">    }</span>
 
     @Override
     public void subscribe(Subscriber subscriber) {
-<span class="nc" id="L45">        List&lt;Subscriber&gt; probeSubscribers = getProbeSubscribers();</span>
-<span class="nc" id="L46">        probeSubscribers.add(subscriber);</span>
-<span class="nc" id="L47">    }</span>
+<span class="nc" id="L44">        List&lt;Subscriber&gt; probeSubscribers = getProbeSubscribers();</span>
+<span class="nc" id="L45">        probeSubscribers.add(subscriber);</span>
+<span class="nc" id="L46">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

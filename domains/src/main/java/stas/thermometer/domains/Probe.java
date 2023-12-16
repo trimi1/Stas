@@ -8,33 +8,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Probe extends AbstractProbePublisher implements Publisher{
-    private final Profile profile;
+    private final ThermometerData thermometerData;
     private double valeurAjoutTemp = 0.0;
     /*TEST : Observer la température à une heure précise*///private LocalDateTime simulatedTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(3, 0));
 
-    public Probe(Profile profile) {
+    public Probe(ThermometerData thermometerData) {
         super(new ArrayList<>());
-        this.profile = profile;
+        this.thermometerData = thermometerData;
     }
 
-    public void changeMeasurement(char choix, TypeMeasurement typeMeasurement) {
-        if (typeMeasurement == TypeMeasurement.TEMPERATURE) {
-            this.valeurAjoutTemp += choix == '+' ? 0.5: -0.5;
-        } else {
-            this.valeurAjoutTemp += choix == '+' ? 0.04: -0.04;
-        }
+    public ThermometerData getThermometerData() {
+        return thermometerData;
+    }
+
+    public void changeMeasurement(char choix) {
+        double ajoutMeasurement = thermometerData.getValueToChange();
+        this.valeurAjoutTemp += choix == '+' ? ajoutMeasurement : -ajoutMeasurement;
     }
 
     public void refresh() {
         LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
 
-        ComputeMeasurement compute = new ComputeMeasurement(profile.jalons(), profile.typeMeasurement());
+        ComputeMeasurement compute = new ComputeMeasurement(thermometerData);
         double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);
+        double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
         double actualMeasurement = expectedMeasurement + valeurAjoutTemp;
-        Measurement measurement = new Measurement(actualMeasurement, timeNow, profile.typeMeasurement());
-
-        BigDecimal roundedValue = new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP);
-        double roundedExpectedMeasurement = roundedValue.doubleValue();
+        Measurement measurement = new Measurement(actualMeasurement, timeNow, thermometerData.typeMeasurement());
 
         notifySubscribers(measurement, roundedExpectedMeasurement);
         /*TEST : faire avancé this.simulatedTime dans le temps*///simulatedTime = simulatedTime.plusMinutes(1);

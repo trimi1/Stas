@@ -1,3 +1,3 @@
 package stas.thermometer.domains;
 
-public record MeasurementAlertDTO(Measurement measurement, String thermometerName, Alert alert) {}
+public record MeasurementAlertDTO(Measurement measurement, String measurementFormatted, String thermometerName, Alert alert) {}

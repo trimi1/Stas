@@ -1,8 +1,6 @@
 package stas.thermometer.domains;
 
-import stas.thermometer.domains.persoExceptions.UnableToInsertDataException;
-
-import java.sql.SQLException;
+import stas.thermometer.domains.perso.exceptions.UnableToInsertDataException;
 
 public interface IRepository {
     void saveThermometer(String thermometerName) throws UnableToInsertDataException;
@@ -11,5 +9,5 @@ public interface IRepository {
 
     void saveMeasurementWithAlert(MeasurementAlertDTO measurementAlertDTO) throws UnableToInsertDataException;
 
-    void saveMeasurement(Measurement measurement, String thermometerName) throws UnableToInsertDataException;
+    void saveMeasurement(Measurement measurement, String measurementFormatted, String thermometerName) throws UnableToInsertDataException;
 }

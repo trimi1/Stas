@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="stas.thermometer.AggregatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2023-12-09T19:08:38" hostname="LAPTOP-2D2M69M5" time="7.905">
-  <properties/>
-  <testcase name="Should_CallOnNextWithCorrectAverage_When_TwentyMeasurementsAdded()" classname="stas.thermometer.AggregatorTest" time="7.782"/>
-  <testcase name="Should_ReturnAverage_When_CalculateAverageIsCalled()" classname="stas.thermometer.AggregatorTest" time="0.009"/>
-  <testcase name="Should_ReturnAverage_When_OnNextIsCalled()" classname="stas.thermometer.AggregatorTest" time="0.105"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

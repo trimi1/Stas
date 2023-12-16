@@ -1,6 +1,4 @@
-package stas.thermometer.domains.persoExceptions;
-
-import java.sql.SQLException;
+package stas.thermometer.domains.perso.exceptions;
 
 public class UnableToInsertDataException extends Exception {
     public UnableToInsertDataException() {

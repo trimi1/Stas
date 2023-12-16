@@ -15,7 +15,7 @@ import java.util.Properties;
 <span class="nc" id="L15">        try (FileReader fileReader = new FileReader(filePath)) {</span>
 <span class="nc" id="L16">            properties.load(fileReader);</span>
 <span class="nc" id="L17">        } catch (IOException e) {</span>
-<span class="nc" id="L18">            throw new IOException(&quot;----- readConfig Ã  rencontrÃ© un souci : &quot; + e.getMessage());</span>
+<span class="nc" id="L18">            throw new IOException(&quot;Dev : readConfig Ã  rencontrÃ© un souci : &quot; + e.getMessage());</span>
 <span class="nc" id="L19">        }</span>
 <span class="nc" id="L20">        return properties;</span>
     }

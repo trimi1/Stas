@@ -21,8 +21,8 @@ public class Aggregator implements Subscriber<Measurement, Double>, Publisher {
     /**
      * Ajoute la mesure à la liste des mesures et incrémente le compteur.
      * Si le compteur atteint 20, calcule la moyenne des mesures et l'envoie aux abonnés via onNext du Subscriber.
-     * @param measurement : la mesure
-     * @param expectedMeasurement : la température attendue
+     * @param measurement : la mesure à ajouter à la liste
+     * @param expectedMeasurement : la mesure attendue
      */
     @Override
     public void onNext(Measurement measurement, Double expectedMeasurement) {
@@ -36,17 +36,14 @@ public class Aggregator implements Subscriber<Measurement, Double>, Publisher {
     }
 
     /**
-     * Calcul la moyenne des mesures
+     * Calcule la moyenne des mesures et la retourne.
      * @return la moyenne des mesures
      */
     public Measurement calculateAverage() {
         LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();
-        double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::temperature).average().orElse(0.0);
+        double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::measurementValue).average().orElse(0.0);
+        double roundedAverageMeasurement = (new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
         TypeMeasurement typeMeasurement = this.measurements.get(0).typeMeasurement();
-
-        //BigDecimal roundedValue = new BigDecimal(averageMeasurementDouble).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal roundedValue = new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP);
-        double roundedAverageMeasurement = roundedValue.doubleValue();
 
         Measurement averageMeasurement = new Measurement(roundedAverageMeasurement, firstMeasurement, typeMeasurement);
         this.increment = 0;
