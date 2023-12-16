@@ -2,12 +2,18 @@ package stas.thermometer.views;
 
 import stas.thermometer.presentations.ThermometerView;
 
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
+import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 
 public class ConsoleThermometerView implements ThermometerView {
 
     public ConsoleThermometerView() {
+        try {
+            System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8.name()));
+        } catch (UnsupportedEncodingException e) {
+            System.out.println("Dev : UTF-8" + e.getMessage());
+        }
     }
 
     @Override
@@ -30,8 +36,7 @@ public class ConsoleThermometerView implements ThermometerView {
         if (typeMeasurement.equals("TEMPERATURE"))
             System.out.printf("ALERTE : %s   |--| T° ecart : %s |--| T° attendue : %s\n", category, ecartMeasurement, expectedMeasurement);
         else if (typeMeasurement.equals("HUMIDITY")) {
-            NumberFormat percentFormat = NumberFormat.getPercentInstance();
-            System.out.printf("ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n", category, percentFormat.format(ecartMeasurement), percentFormat.format(expectedMeasurement));
+            System.out.printf("ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n", category, ecartMeasurement, expectedMeasurement);
         }
     }
 
@@ -42,6 +47,6 @@ public class ConsoleThermometerView implements ThermometerView {
 
     @Override
     public void displayProbeName(String probeName) {
-        System.out.printf("SONDE %s RELATIVE SÉLECTIONNEE\n", probeName.toUpperCase());
+        System.out.printf("SONDE %s RELATIVE SÉLECTIONNEE\n", probeName);
     }
 }

@@ -102,16 +102,16 @@ public class ThermometerPresenter<T> implements Subscriber<Measurement, Double>{
             view.showAlert(expectedMeasurementFormatted, ecartMeasurement, categoryAlert, measurement.typeMeasurement().toString());
             AlertDB alertDB = new AlertDB(ecartMeasurement, expectedMeasurementFormatted, categoryAlert);
             MeasurementAlertDB measurementAlertDB = new MeasurementAlertDB(measurementDB, alertDB);
-            saveMeasurementProcess((T) measurementAlertDB);
+            saveMeasurementProcess(measurementAlertDB);
         } else {
-            saveMeasurementProcess((T) measurementDB);
+            saveMeasurementProcess(measurementDB);
         }
     }
     /**
      * Sauvegarde la mesure dans la BD avec ou sans alerte
      * @param measurement : la mesure (avec ou sans alerte) à sauvegarder
      */
-    private void saveMeasurementProcess(T measurement) {
+    private void saveMeasurementProcess(Object measurement) {
         try {
             if (measurement instanceof MeasurementAlertDB) {
                 repositoryMeasurement.saveMeasurementWithAlert((MeasurementAlertDB) measurement);
@@ -168,6 +168,7 @@ public class ThermometerPresenter<T> implements Subscriber<Measurement, Double>{
         view.displayOutput("h - List the commands");
         view.displayOutput("m - Mitigate the generated measurementValue");
         view.displayOutput("r - Raise the generated measurementValue");
+        view.displayOutput("s - Switch the probe");
         view.displayOutput("q - quit the application");
     }
 
