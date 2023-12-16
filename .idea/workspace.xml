@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="a3779476-1a95-45f7-a5d7-4bfa39247387" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Stas.Monitor.App/resources/CSVfile/alertes.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Stas.Monitor.App/resources/CSVfile/mesures.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Stas.Monitor.App/resources/config.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App.Tests/obj/Debug/net6.0/Stas.Monitor.App.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App.Tests/obj/Debug/net6.0/Stas.Monitor.App.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/App.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/App.axaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/Stas.Monitor.App.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/Stas.Monitor.App.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.App.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.App.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.App.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.App.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Infrastructures.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Infrastructures.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Views.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Views.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Views.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/bin/Debug/net6.0/Stas.Monitor.Views.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.ref.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Avalonia/original.ref.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/Stas.Monitor.App.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/ref/Stas.Monitor.App.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/ref/Stas.Monitor.App.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/refint/Stas.Monitor.App.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.App/obj/Debug/net6.0/refint/Stas.Monitor.App.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains.Tests/obj/Debug/net6.0/Stas.Monitor.Domains.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains.Tests/obj/Debug/net6.0/Stas.Monitor.Domains.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/Class1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/ThermometerFactory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/Configuration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/Configuration.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/IConfigurationReader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/IConfigurationReader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/bin/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/bin/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/ref/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/ref/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/refint/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Domains/obj/Debug/net6.0/refint/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures.Tests/obj/Debug/net6.0/Stas.Monitor.Infrastructures.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures.Tests/obj/Debug/net6.0/Stas.Monitor.Infrastructures.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/IniConfigurationReader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/IniConfigurationReader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Infrastructures.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Infrastructures.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/bin/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/Stas.Monitor.Infrastructures.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/ref/Stas.Monitor.Infrastructures.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/ref/Stas.Monitor.Infrastructures.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/refint/Stas.Monitor.Infrastructures.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Infrastructures/obj/Debug/net6.0/refint/Stas.Monitor.Infrastructures.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations.Tests/obj/Debug/net6.0/Stas.Monitor.Presentations.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations.Tests/obj/Debug/net6.0/Stas.Monitor.Presentations.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/IMainView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/IMainView.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/Stas.Monitor.Presentations.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/ref/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/ref/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/refint/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Presentations/obj/Debug/net6.0/refint/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/MainWindow.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/MainWindow.axaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/MainWindow.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/MainWindow.axaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Domains.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Domains.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Domains.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Presentations.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Presentations.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Views.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Views.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Views.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/bin/Debug/net6.0/Stas.Monitor.Views.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.ref.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/original.ref.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/resources" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Avalonia/resources" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/Stas.Monitor.Views.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/ref/Stas.Monitor.Views.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/ref/Stas.Monitor.Views.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/refint/Stas.Monitor.Views.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.Views/obj/Debug/net6.0/refint/Stas.Monitor.Views.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Stas.Monitor.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Stas.Monitor.sln.DotSettings.user" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="2XAFJLtlXABXEXamHBa49u8FxqK" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/PROJET_AI_2023/Stas.Monitor",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a3779476-1a95-45f7-a5d7-4bfa39247387" name="Changes" comment="" />
+      <created>1698063904689</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1698063904689</updated>
+      <workItem from="1698063905687" duration="13000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
