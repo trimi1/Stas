@@ -5,7 +5,7 @@ namespace Stas.Monitor.Infrastructures;
 
 using MySql.Data.MySqlClient;
 
-public class Repository
+public class Repository : IRepository
 {
     private string _connectionString;
 
@@ -48,38 +48,25 @@ create table alerts
 
     private static string SELECT_THERMOMETER_NAMES = "SELECT *" +
                                                      "FROM Thermometer";
-    //selectionné toutes les mesures d'un thermomètre en particulier
-    private static string SELECT_MEASUREMENTS_FROM_THERMOMETER = "SELECT *" +
-                                                                  "FROM Measurement " +
-                                                                  "WHERE id_thermometer = (SELECT id " +
-                                                                                          "FROM Thermometer " +
-                                                                                          "WHERE name = @thermometerName)";
-    //selectionné toutes les alertes d'un thermomètre en particulier
-    private static string SELECT_ALERTS_FROM_THERMOMETER = "SELECT *" +
-                                                            "FROM Alert " +
-                                                            "WHERE id_measurement IN (SELECT id " +
-                                                                                     "FROM Measurement " +
-                                                                                     "WHERE id_thermometer = (SELECT id " +
-                                                                                                             "FROM Thermometer " +
-                                                                                                             "WHERE name = @thermometerName))";
 
-    //mesures d'un thermo sans alertes
-    private static string SELECT_MEASUREMENTS_WITHOUT_ALERTS_FROM_THERMO =
-        "SELECT * FROM measurements WHERE id NOT IN (SELECT id_measurement FROM alerts) AND id_thermometer = (SELECT id FROM thermometers WHERE name = @thermometerName)";
-
-    //mesures d'un thermo avec alertes
-    private static string SELECT_MEASUREMENTS_WITH_ALERTS_FROM_THERMO =
-        "SELECT * FROM measurements WHERE id IN (SELECT id_measurement FROM alerts) AND id_thermometer = (SELECT id FROM thermometers WHERE name = @thermometerName)";
+    //Séléctionner les mesures d'un thermomètre. Si une mesure n'a pas d'alerte, dans le record Measurement, gapMeasurement = null
+    private static string SELECT_MEASUREMENTS = "SELECT m.id as MeasurementId," +
+                                                "m.type_measurement as TypeMeasurement," +
+                                                "m.value_measurement as ValueMeasurement," +
+                                                "m.timestamp as Timestamp," +
+                                                "a.gap_measurement as GapMeasurement" +
+                                                "FROM measurements m LEFT JOIN alerts a ON m.id = a.id_measurement" +
+                                                "WHERE m.id_thermometer = ?";
 
     public Repository(string connectionString)
     {
         _connectionString = connectionString;
     }
 
-    public ICollection<T> FilterMeasurementsByType<T>(ICollection<T> measurements, TypeMeasurement type) where T : Measurement
-    {
-        return measurements.Where(measurement => measurement.TypeMeasurement == type.ToString()).ToList();
-    }
+    // public ICollection<Measurement> FilterMeasurementsByType(ICollection<Measurement> measurements, string TypeMeasurementArg)
+    // {
+    //     return measurements.Where(m => m.TypeMeasurement == TypeMeasurementArg).ToList();
+    // }
 
     public ISet<string> GetThermometerNames()
     {
@@ -95,57 +82,23 @@ create table alerts
         return thermometerNames;
     }
 
-    // public Queue<Measurement> GetMeasurementsFromThermometer(string thermometerName)
-    // {
-    //     using MySqlConnection connection = new MySqlConnection(_connectionString);
-    //     connection.Open();
-    //     MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS_FROM_THERMOMETER, connection);
-    //     command.Parameters.AddWithValue("@thermometerName", thermometerName);
-    //     MySqlDataReader reader = command.ExecuteReader();
-    //     Queue<Measurement> measurements = new Queue<Measurement>();
-    //     while (reader.Read())
-    //     {
-    //         measurements.Enqueue(new Measurement(reader.GetString(1), reader.GetDateTime(2), reader.GetString(3), reader.GetDouble(4)));
-    //     }
-    //     return measurements;
-    // }
-
-
-    public List<Measurement> GetMeasurementsWithoutAlerts()
+    public List<Measurement> GetMeasurementsByThermometerId(string thermometerName, string TypeMeasurementArg)
     {
-        List<Measurement> measurements = new List<Measurement>();
-
+        var measurements = new List<Measurement>();
         using (MySqlConnection connection = new MySqlConnection(_connectionString))
         {
             connection.Open();
-            MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS_WITHOUT_ALERTS_FROM_THERMO, connection);
-            MySqlDataReader reader = command.ExecuteReader();
+            MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS, connection);
+            command.Parameters.AddWithValue("id_thermometer", thermometerName);
 
+            MySqlDataReader reader = command.ExecuteReader();
             while (reader.Read())
             {
-                measurements.Add(new Measurement(reader.GetString(1), reader.GetDateTime(2), reader.GetString(3), reader.GetDouble(4)));
+                measurements.Add(new Measurement(reader.GetString(1), reader.GetString(2), reader.GetDateTime(3), reader.GetString(4)));
             }
         }
 
-        return measurements;
+        return measurements.Where(m => m.TypeMeasurement == TypeMeasurementArg).ToList();
     }
 
-    public List<Measurement> GetMeasurementsWithAlerts()
-    {
-        List<Measurement> measurements = new List<Measurement>();
-
-        using (MySqlConnection connection = new MySqlConnection(_connectionString))
-        {
-            connection.Open();
-            MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS_WITH_ALERTS, connection);
-            MySqlDataReader reader = command.ExecuteReader();
-
-            while (reader.Read())
-            {
-                measurements.Add(new Measurement(reader.GetString(1), reader.GetDateTime(2), reader.GetString(3), reader.GetDouble(4)));
-            }
-        }
-
-        return measurements;
-    }
 }
