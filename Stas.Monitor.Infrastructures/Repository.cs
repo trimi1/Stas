@@ -9,47 +9,9 @@ public class Repository : IRepository
 {
     private string _connectionString;
 
-    /*BASE DE DONNEES :
-     create table thermometers
-(
-    id   int auto_increment
-        primary key,
-    name varchar(40) not null,
-    constraint thermometers_name_unique
-        unique (name)
-);
-
-create table measurements
-(
-    id             int auto_increment
-        primary key,
-    type_measurement    varchar(40) not null,
-    timestamp           datetime    not null,
-    value_measurement   varchar(10)      not null,
-    id_thermometer      int         not null,
-    constraint measurements_thermometers_id_fk
-        foreign key (id_thermometer) references thermometers (id)
-            on update cascade on delete cascade
-);
-
-create table alerts
-(
-    id            int auto_increment
-        primary key,
-    gap_measurement           varchar(10)        not null,
-    expected_measurement      varchar(10)        not null,
-    type_label                varchar(40)   not null,
-    id_measurement            int           not null,
-    constraint alerts_measurement_id_fk
-        foreign key (id_measurement) references measurements (id)
-            on update cascade on delete cascade
-);
-    */
-
     private static string SELECT_THERMOMETER_NAMES = "SELECT *" +
                                                      "FROM Thermometer";
 
-    //Séléctionner les mesures d'un thermomètre. Si une mesure n'a pas d'alerte, dans le record Measurement, gapMeasurement = null
     private static string SELECT_MEASUREMENTS_BY_THERMO = "SELECT m.id as MeasurementId," +
                                                 "m.type_measurement as TypeMeasurement," +
                                                 "m.value_measurement as ValueMeasurement," +

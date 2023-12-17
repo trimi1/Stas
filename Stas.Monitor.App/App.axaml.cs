@@ -20,7 +20,6 @@ public partial class App : Application
     private Configuration _config;
     private MainPresenter _mainPresenter;
 
-    //TODO : pour mettre à jour les mesures et alestres, pensez à mettre un attribut privé de type MainPresenter (voir comment est ce que je peux l'utiliser dans mon thread (run() ) )
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);

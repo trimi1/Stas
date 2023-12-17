@@ -19,23 +19,18 @@ public partial class MainWindow : Window, IMainView
 
     public void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements)
     {
-        // Check if a ScrollViewer for this measurement type already exists
         ScrollViewer scrollViewer = MeasurementsPanel.Children.OfType<ScrollViewer>().FirstOrDefault(sv => sv.Name == measurementType);
         if (scrollViewer == null)
         {
-            // Create a new ScrollViewer and a new StackPanel for this measurement type
             scrollViewer = new ScrollViewer { Name = measurementType };
             scrollViewer.Content = new StackPanel();
             MeasurementsPanel.Children.Add(scrollViewer);
         }
 
-        // Get the StackPanel inside the ScrollViewer
         StackPanel stackPanel = (StackPanel)scrollViewer.Content;
 
-        // Clear the existing controls in the StackPanel
         stackPanel.Children.Clear();
 
-        // Create a MesureUserControl for each MeasurementViewModel and add it to the StackPanel
         foreach (var measurement in measurements)
         {
             var control = new MesureUserControl { Mesure = measurement };

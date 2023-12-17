@@ -7,6 +7,8 @@
              x:Class="Stas.Monitor.Views.MeasurementUserControl"
              x:DataType="presentations:MeasurementViewModel">
     <StackPanel>
-        <TextBlock Name="mesure" Text="{Binding Mesure}"></TextBlock>
+        <TextBlock Text="{Binding ValueMeasurement}"></TextBlock>
+        <TextBlock Text="{Binding Timestamp}"></TextBlock>
+        <TextBlock Text="Erreur : {Binding GapMeasurement}"></TextBlock>
     </StackPanel>
 </UserControl>
