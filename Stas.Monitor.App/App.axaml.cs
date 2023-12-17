@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -46,12 +45,13 @@ public partial class App : Application
                 _config = readConfig.ReadIni(path);
 
                 string connectionString = $"Server={_config.DataConnexion[0]};User={_config.DataConnexion[1]};Password={_config.DataConnexion[2]};Port=3306;";
+                IRepository repository = new Repository(connectionString);
 
-                _mainPresenter = new MainPresenter(_mainWindow, _config);
+                _mainPresenter = new MainPresenter(_mainWindow, _config, repository);
 
                 using(DispatcherTimer.Run(() => true,TimeSpan.FromSeconds(5)));
                 {
-                    RefreshData(_config, _mainPresenter);
+                    RefreshData(_config, _mainPresenter, repository);
                 }
 
             }
@@ -68,12 +68,15 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private void RefreshData(Configuration config, MainPresenter _mainPresenter)
+    private void RefreshData(Configuration config, MainPresenter _mainPresenter, IRepository repository)
     {
         // CsvReader readCsv = new CsvReader();
         // Queue<Measurement> measurements = readCsv.ReadMeasurements(_config.getPath("mesures.csv"));
         // Queue<Alert> alerts = readCsv.ReadAlerts(_config.getPath("alertes.csv"));
-        _mainPresenter.PresentThermometers(_config.Thermometers, measurements, alerts);
+
+        string selectedThermometer = _mainWindow.SelectedThermometer();
+
+        _mainPresenter.PresentMeasurementsForThermometer(_config.Thermometers);
     }
 
     private string SetupApp(string[] args)

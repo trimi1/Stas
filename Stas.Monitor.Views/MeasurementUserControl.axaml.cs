@@ -5,11 +5,11 @@ using Stas.Monitor.Presentations;
 
 namespace Stas.Monitor.Views;
 
-public partial class MesureUserControl : UserControl
+public partial class MeasurementUserControl : UserControl
 {
-  public MesureUserControl(MesureViewModel mesureViewModel)
+  public MeasurementUserControl(MeasurementViewModel measurementViewModel)
   {
     InitializeComponent();
-    DataContext = mesureViewModel;
+    DataContext = measurementViewModel;
   }
 }

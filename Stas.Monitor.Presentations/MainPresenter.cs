@@ -6,16 +6,30 @@ public class MainPresenter
 {
     private readonly Configuration _configuration;
     private IMainView _view;
-    public MainPresenter(IMainView view, Configuration configuration)
+    private IRepository _repository;
+    public MainPresenter(IMainView view, Configuration configuration, IRepository repository)
     {
         _view = view ?? throw new ArgumentNullException(nameof(view));
         _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
+        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         _view.AvailableChoices = _configuration.Thermometers; //Le présentateur communique à la vue les choix possibles
     }
-    public void PresentThermometers(ISet<string> thermometerNames, Queue<Measurement> measurements, Queue<Alert> alerts)
+    public void PresentMeasurementsForThermometer(string thermometerName)
     {
-        Queue<string> measurementsString = new Queue<string>(measurements.Select(m => m.ToString()));
-        Queue<string> alertsString = new Queue<string>(alerts.Select(a => a.ToString()));
-        _view.DisplayThermometerMeasurements(thermometerNames, measurementsString, alertsString);
+        List<Measurement> measurements = _repository.GetMeasurementsByThermometerName(thermometerName);
+        foreach (var measurementType in measurements.Select(m => m.TypeMeasurement).Distinct())
+        {
+            List<MeasurementViewModel> measurementsOfType = measurements
+                .Where(m => m.TypeMeasurement == measurementType)
+                .Select(m => new MeasurementViewModel
+                {
+                    TypeMeasurement = m.TypeMeasurement,
+                    ValueMeasurement = m.ValueMeasurement,
+                    Timestamp = m.Timestamp,
+                    GapMeasurement = m.GapMeasurement
+                })
+                .ToList();
+            _view.DisplayMeasurements(measurementType, measurementsOfType);
+        }
     }
 }

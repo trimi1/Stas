@@ -1,13 +1,6 @@
-/*using System;
-using System.Collections.Generic;
-using Avalonia.Controls;
-using Stas.Monitor.Domains;
-//using Stas.Monitor.Domains;*/
-
 using System.Collections.Generic;
 using Stas.Monitor.Presentations;
 
-/*lecon4-test*/
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -16,38 +9,44 @@ namespace Stas.Monitor.Views;
 
 public partial class MainWindow : Window, IMainView
 {
-    public MainWindow()
+    private MainPresenter _presenter;
+    public MainWindow(MainPresenter presenter)
     {
         InitializeComponent();
+        _presenter = presenter;
+        DataContext = this;
     }
 
-    /*public void DisplayThermometer(ISet<string> thermometerNames)
+    public void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements)
     {
-      ThermometerName.SelectionChanged += (sender, args) => UpdateSelectedThermometer();
-      foreach (string name in thermometerNames)
-      {
-        ComboBoxItem item = new ComboBoxItem();
-        item.Content = name;
-        ThermometerName.Items.Add(item);
-      }
-      ThermometerName.SelectedIndex = 0;
+        // Check if a ScrollViewer for this measurement type already exists
+        ScrollViewer scrollViewer = MeasurementsPanel.Children.OfType<ScrollViewer>().FirstOrDefault(sv => sv.Name == measurementType);
+        if (scrollViewer == null)
+        {
+            // Create a new ScrollViewer and a new StackPanel for this measurement type
+            scrollViewer = new ScrollViewer { Name = measurementType };
+            scrollViewer.Content = new StackPanel();
+            MeasurementsPanel.Children.Add(scrollViewer);
+        }
+
+        // Get the StackPanel inside the ScrollViewer
+        StackPanel stackPanel = (StackPanel)scrollViewer.Content;
+
+        // Clear the existing controls in the StackPanel
+        stackPanel.Children.Clear();
+
+        // Create a MesureUserControl for each MeasurementViewModel and add it to the StackPanel
+        foreach (var measurement in measurements)
+        {
+            var control = new MesureUserControl { Mesure = measurement };
+            stackPanel.Children.Add(control);
+        }
     }
-    private void UpdateSelectedThermometer()
+
+    private void Choices_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-      /*ComboBoxItem selectedItem = (ComboBoxItem)ThermometerName.SelectedItem;
-      ThermometerNameSelectionner.Text = selectedItem.Content.ToString() + " sélectionné";#1#
-
-      ComboBoxItem selectedItem = (ComboBoxItem)ThermometerName.SelectedItem;
-
-      Measurement measurement = new Measurement("chambre", DateTime.Now, "C", 18.50);
-      MesureViewModel mesureViewModel = new MesureViewModel(measurement);
-      MesureUserControl mesure = new MesureUserControl(mesureViewModel);
-      Mesures.Children.Add(mesure);
-    }*/
-
-    public void DisplayThermometerMeasurements(ISet<string> thermometerNames, Queue<string> measurements, Queue<string> alerts)
-    {
-
+        string selectedThermometer = Choices.SelectedItem.ToString();
+        _presenter.PresentMeasurementsForThermometer(selectedThermometer);
     }
 
     public ISet<string> AvailableChoices
@@ -67,13 +66,8 @@ public partial class MainWindow : Window, IMainView
         }
     }
 
-    private void UpdateSelectedThermometer()
+    public string SelectedThermometer()
     {
-        ComboBoxItem selectedItem = (ComboBoxItem)Choices.SelectedItem;
-
-        //foreach
-        // MesureViewModel mesureViewModel = new MesureViewModel(measurement);
-        // MesureUserControl mesure = new MesureUserControl(mesureViewModel);
-        // Mesures.Children.Add(mesure);
+        return Choices.SelectedItem.ToString();
     }
 }

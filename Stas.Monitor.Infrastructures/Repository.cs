@@ -50,7 +50,7 @@ create table alerts
                                                      "FROM Thermometer";
 
     //Séléctionner les mesures d'un thermomètre. Si une mesure n'a pas d'alerte, dans le record Measurement, gapMeasurement = null
-    private static string SELECT_MEASUREMENTS = "SELECT m.id as MeasurementId," +
+    private static string SELECT_MEASUREMENTS_BY_THERMO = "SELECT m.id as MeasurementId," +
                                                 "m.type_measurement as TypeMeasurement," +
                                                 "m.value_measurement as ValueMeasurement," +
                                                 "m.timestamp as Timestamp," +
@@ -82,13 +82,14 @@ create table alerts
         return thermometerNames;
     }
 
-    public List<Measurement> GetMeasurementsByThermometerId(string thermometerName, string TypeMeasurementArg)
+    // Methode qui retourne une liste de mesures d'un thermomètre. Si une mesure n'a pas d'alerte, dans le record Measurement, gapMeasurement = null
+    public List<Measurement> GetMeasurementsByThermometerName(string thermometerName)
     {
         var measurements = new List<Measurement>();
         using (MySqlConnection connection = new MySqlConnection(_connectionString))
         {
             connection.Open();
-            MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS, connection);
+            MySqlCommand command = new MySqlCommand(SELECT_MEASUREMENTS_BY_THERMO, connection);
             command.Parameters.AddWithValue("id_thermometer", thermometerName);
 
             MySqlDataReader reader = command.ExecuteReader();
@@ -98,7 +99,6 @@ create table alerts
             }
         }
 
-        return measurements.Where(m => m.TypeMeasurement == TypeMeasurementArg).ToList();
+        return measurements;
     }
-
 }
