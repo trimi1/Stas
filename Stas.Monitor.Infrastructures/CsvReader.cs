@@ -41,8 +41,10 @@ public class CsvReader
 
   private Measurement ParseLineMeasurement(string line)
   {
-    string[] values = line.Split(",");
-    return new Measurement(values[0], DateTime.Parse(values[1]), values[2]);
+      //A READAPTER DEPUIS LES CHANGEMENTS DU 17/12
+    // string[] values = line.Split(",");
+    // return new Measurement(values[0], DateTime.Parse(values[1]), values[2]);
+    return null;
   }
 
   public Queue<Alert> ReadAlerts(string path)

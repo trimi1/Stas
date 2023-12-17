@@ -35,7 +35,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            _mainWindow = new MainWindow();
+            _mainWindow = new MainWindow(_mainPresenter);
             try{
                 string path = SetupApp(desktop?.Args ?? Array.Empty<string>());
                 desktop.MainWindow = _mainWindow;
@@ -75,7 +75,7 @@ public partial class App : Application
 
         string selectedThermometer = _mainWindow.SelectedThermometer();
 
-        _mainPresenter.PresentMeasurementsForThermometer(_config.Thermometers);
+        _mainPresenter.PresentMeasurementsForThermometer(selectedThermometer);
     }
 
     private string SetupApp(string[] args)
