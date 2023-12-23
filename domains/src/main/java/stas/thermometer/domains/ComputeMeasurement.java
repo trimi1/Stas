@@ -15,7 +15,7 @@ public class ComputeMeasurement {
      */
     public double computeRandomMeasuremement(LocalDateTime timeNow) {
         double error; Random random = new Random();
-        error = (random.nextDouble() - 0.5) * 2 * thermometerData.getValueToError();
+        error = (random.nextDouble() - 0.5) * 2 * thermometerData.getErrorValue();
         return computeExpectedMeasurement(timeNow) + error;
     }
     /**

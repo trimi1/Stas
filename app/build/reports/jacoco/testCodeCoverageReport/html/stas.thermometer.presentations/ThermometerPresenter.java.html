@@ -1,187 +1,162 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ThermometerPresenter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.presentations</a> &gt; <span class="el_source">ThermometerPresenter.java</span></div><h1>ThermometerPresenter.java</h1><pre class="source lang-java linenums">package stas.thermometer.presentations;
 
 import stas.thermometer.domains.*;
-import stas.thermometer.domains.class_for_repository.*;
 import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.text.DecimalFormat;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-public class ThermometerPresenter&lt;T&gt; implements Subscriber&lt;Measurement, Double&gt;{
+public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&gt;{
     private final ThermometerView view;
-    private final Configuration configuration;
+    private final Formater formater;
     private final List&lt;Probe&gt; probes;
-    private final IRepository repositoryMeasurement;
-<span class="nc" id="L20">    private boolean currentProbeBoolean = false;</span>
+    private final IRepository repository;
+<span class="nc" id="L17">    private int currentProbeIndex = 0;</span>
 
-<span class="nc" id="L22">    public ThermometerPresenter(ThermometerView view, Configuration configuration, IRepository repositoryMeasurement, List&lt;Probe&gt; probes) {</span>
-<span class="nc" id="L23">        this.view = view;</span>
-<span class="nc" id="L24">        this.configuration = configuration;</span>
-<span class="nc" id="L25">        this.repositoryMeasurement = repositoryMeasurement;</span>
-<span class="nc" id="L26">        this.probes = probes;</span>
-<span class="nc" id="L27">    }</span>
+<span class="nc" id="L19">    public ThermometerPresenter(ThermometerView view, Formater formater, IRepository repository, List&lt;Probe&gt; probes) {</span>
+<span class="nc" id="L20">        this.view = view;</span>
+<span class="nc" id="L21">        this.formater = formater;</span>
+<span class="nc" id="L22">        this.repository = repository;</span>
+<span class="nc" id="L23">        this.probes = probes;</span>
+<span class="nc" id="L24">    }</span>
 
-    public String formatDate(LocalDateTime date, String format) {
-<span class="nc" id="L30">        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);</span>
-<span class="nc" id="L31">        return date.format(formatter);</span>
-    }
-    public String formatDouble(double value, String format) {
-<span class="nc" id="L34">        DecimalFormat formatter = new DecimalFormat(format);</span>
-<span class="nc" id="L35">        return formatter.format(value);</span>
+    private Probe getCurrentProbe() {
+<span class="nc" id="L27">        return probes.get(currentProbeIndex);</span>
     }
 
-    public void displayAndSaveThermometer(String configName) {
-<span class="nc" id="L39">        view.displayConfigName(configName);</span>
+    public void displayAndSaveThermometer() {
+<span class="nc" id="L31">        view.displayConfigName(repository.getThermometerName());</span>
         try {
-<span class="nc bnc" id="L41" title="All 2 branches missed.">            if (!repositoryMeasurement.isThermometerInDB(configuration.thermometerName())){</span>
-<span class="nc" id="L42">                repositoryMeasurement.saveThermometer(configuration.thermometerName());</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">            if (!repository.isThermometerInDB()){</span>
+<span class="nc" id="L34">                repository.saveThermometer();</span>
             }
-<span class="nc" id="L44">        } catch (UnableToInsertDataException e) {</span>
-<span class="nc" id="L45">            view.displayOutput(e.getMessage());</span>
-<span class="nc" id="L46">        }</span>
-<span class="nc" id="L47">    }</span>
+<span class="nc" id="L36">        } catch (UnableToInsertDataException e) {</span>
+<span class="nc" id="L37">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L38">        }</span>
+<span class="nc" id="L39">    }</span>
 
-    private String getMeasurementFormatted(Measurement measurement) {
-<span class="nc bnc" id="L50" title="All 2 branches missed.">        return (measurement.typeMeasurement() == TypeMeasurement.TEMPERATURE) ?</span>
-<span class="nc" id="L51">                formatDouble(measurement.measurementValue(), configuration.temperatureFormat()) :</span>
-<span class="nc" id="L52">                formatDouble(measurement.measurementValue(), configuration.humidityFormat());</span>
+    private String getMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
+<span class="nc" id="L42">        return formater.getFormatter(Double.class).format(getCurrentProbe().getThermometerData().getMeasurementFormat(), measurementAndAlert.measurement().measurementValue());</span>
+    }
+    private String getDateTimeFormatted(MeasurementAndAlert measurementAndAlert){
+<span class="nc" id="L45">        return formater.getFormatter(LocalDateTime.class).format(getCurrentProbe().getThermometerData().getDateTimeFormat(), measurementAndAlert.measurement().dateTime());</span>
+    }
+    private String getExpectedMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
+<span class="nc" id="L48">        return formater.getFormatter(Double.class).format(getCurrentProbe().getThermometerData().getMeasurementFormat(), measurementAndAlert.getExpectedMeasurement());</span>
+    }
+    private String getGapMeasurementFormatted(double gapMeasurement){
+<span class="nc" id="L51">        return formater.getFormatter(Double.class).format(getCurrentProbe().getThermometerData().getMeasurementFormat(), gapMeasurement);</span>
     }
 
-    private String getAlertFormatted(Double value, TypeMeasurement typeMeasurement) {
-<span class="nc bnc" id="L56" title="All 2 branches missed.">        return (typeMeasurement == TypeMeasurement.TEMPERATURE) ?</span>
-<span class="nc" id="L57">                formatDouble(value, configuration.temperatureFormat()) :</span>
-<span class="nc" id="L58">                formatDouble(value, configuration.humidityFormat());</span>
-    }
+    private void displayMeasurement(MeasurementAndAlert measurementAndAlert) {
+<span class="nc" id="L55">        String measurementFormatted = getMeasurementFormatted(measurementAndAlert);</span>
+<span class="nc" id="L56">        String dateTimeFormatted = getDateTimeFormatted(measurementAndAlert);</span>
+<span class="nc" id="L57">        String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();</span>
 
-    private String getDateTimeFormatted(Measurement measurement) {
-<span class="nc" id="L62">        return formatDate(measurement.dateTime(), configuration.dateTimeFormat());</span>
-    }
+<span class="nc" id="L59">        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">        view.displayAverageMeasurement(measurementViewModel); if (currentProbeIndex == probes.size()) {view.displayOutput(&quot;|-------------------------------------------------------------------|&quot;);}</span>
+<span class="nc" id="L61">    }</span>
 
-    private void displayMeasurement(String measurementFormatted, String dateTimeFormatted, TypeMeasurement typeMeasurement) {
-<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (typeMeasurement == TypeMeasurement.TEMPERATURE) {</span>
-<span class="nc" id="L67">            view.displayAverageTemperature(dateTimeFormatted, measurementFormatted);</span>
-        } else {
-<span class="nc" id="L69">            view.displayAverageHumidity(dateTimeFormatted, measurementFormatted);</span>
-        }
-<span class="nc" id="L71">    }</span>
+    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
+<span class="nc" id="L64">        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);</span>
+<span class="nc" id="L65">        view.showAlert(alertViewModel);</span>
+<span class="nc" id="L66">    }</span>
 
-    /**
-     * affiche la moyenne de la mesure + check si alerte + sauvegarde la mesure
-     * @param measurement : la mesure moyenne
-     * @param expectedMeasurement : la mesure attendue
-     */
-    public void displayAndSaveAverageMeasurement(Measurement measurement, double expectedMeasurement) {
-<span class="nc" id="L79">        String measurementFormatted = getMeasurementFormatted(measurement);</span>
-<span class="nc" id="L80">        String dateTimeFormatted = getDateTimeFormatted(measurement);</span>
-
-<span class="nc" id="L82">        displayMeasurement(measurementFormatted, dateTimeFormatted, measurement.typeMeasurement());</span>
-
-<span class="nc" id="L84">        checkAndSaveAlertMeasurement(measurement, expectedMeasurement, measurementFormatted);</span>
-<span class="nc" id="L85">    }</span>
-
-    /**
-     * check la mesure et genÃ¨re ou pas une alerte + sauvegarde la mesure avec ou sans alerte
-     * @param measurement : la mesure moyenne
-     * @param expectedMeasurement : la mesure attendue
-     * @param measurementFormatted : la mesure formatÃ©e
-     */
-    private void checkAndSaveAlertMeasurement(Measurement measurement, double expectedMeasurement, String measurementFormatted) {
-<span class="nc bnc" id="L94" title="All 2 branches missed.">        String[] alertsString = measurement.typeMeasurement() == TypeMeasurement.TEMPERATURE ? probes.get(0).getThermometerData().alertsString() : probes.get(1).getThermometerData().alertsString();</span>
-<span class="nc" id="L95">        Alert alert = new Alert(measurement.measurementValue(), expectedMeasurement, alertsString);</span>
-
-<span class="nc" id="L97">        String categoryAlert = alert.checkAlert();</span>
-<span class="nc" id="L98">        MeasurementDB measurementDB = new MeasurementDB(measurement.typeMeasurement().toString(), measurement.dateTime(), measurementFormatted, configuration.thermometerName());</span>
-<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (categoryAlert!=null){</span>
-<span class="nc" id="L100">            String ecartMeasurement = getAlertFormatted(alert.getEcart(), measurement.typeMeasurement());</span>
-<span class="nc" id="L101">            String expectedMeasurementFormatted = getAlertFormatted(expectedMeasurement, measurement.typeMeasurement());</span>
-<span class="nc" id="L102">            view.showAlert(expectedMeasurementFormatted, ecartMeasurement, categoryAlert, measurement.typeMeasurement().toString());</span>
-<span class="nc" id="L103">            AlertDB alertDB = new AlertDB(ecartMeasurement, expectedMeasurementFormatted, categoryAlert);</span>
-<span class="nc" id="L104">            MeasurementAlertDB measurementAlertDB = new MeasurementAlertDB(measurementDB, alertDB);</span>
-<span class="nc" id="L105">            saveMeasurementProcess((T) measurementAlertDB);</span>
-<span class="nc" id="L106">        } else {</span>
-<span class="nc" id="L107">            saveMeasurementProcess((T) measurementDB);</span>
-        }
-<span class="nc" id="L109">    }</span>
-    /**
-     * Sauvegarde la mesure dans la BD avec ou sans alerte
-     * @param measurement : la mesure (avec ou sans alerte) Ã  sauvegarder
-     */
-    private void saveMeasurementProcess(T measurement) {
+    private void saveMeasurement(MeasurementAndAlert measurementAndAlert) {
         try {
-<span class="nc bnc" id="L116" title="All 2 branches missed.">            if (measurement instanceof MeasurementAlertDB) {</span>
-<span class="nc" id="L117">                repositoryMeasurement.saveMeasurementWithAlert((MeasurementAlertDB) measurement);</span>
-            } else {
-<span class="nc" id="L119">                repositoryMeasurement.saveMeasurement((MeasurementDB) measurement);</span>
+<span class="nc" id="L70">            String measurementFormatted = getMeasurementFormatted(measurementAndAlert);</span>
+<span class="nc" id="L71">            String dateTimeFormatted = getDateTimeFormatted(measurementAndAlert);</span>
+<span class="nc" id="L72">            String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();</span>
+<span class="nc" id="L73">            double gapMeasurement = measurementAndAlert.gapMeasurement();</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">            if (gapMeasurement != 0) {</span>
+<span class="nc" id="L75">                String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurementAndAlert);</span>
+<span class="nc" id="L76">                String[] measurementsTab = {measurementFormatted, dateTimeFormatted, typeMeasurement, expectedMeasurementFormatted};</span>
+<span class="nc" id="L77">                saveMeasurementWithAlert(measurementsTab, gapMeasurement);</span>
+<span class="nc" id="L78">            } else {</span>
+<span class="nc" id="L79">                repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTimeFormatted);</span>
             }
-<span class="nc" id="L121">        } catch (UnableToInsertDataException e) {</span>
-<span class="nc" id="L122">            view.displayOutput(e.getMessage());</span>
-<span class="nc" id="L123">        }</span>
-<span class="nc" id="L124">    }</span>
+<span class="nc" id="L81">        } catch (UnableToInsertDataException e) {</span>
+<span class="nc" id="L82">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L83">        }</span>
+<span class="nc" id="L84">    }</span>
+
+    private void saveMeasurementWithAlert(String[] measurementAndAlertList, double gapMeasurement) throws UnableToInsertDataException {
+<span class="nc" id="L87">        String measurementFormatted = measurementAndAlertList[0];</span>
+<span class="nc" id="L88">        String dateTimeFormatted = measurementAndAlertList[1];</span>
+<span class="nc" id="L89">        String typeMeasurement = measurementAndAlertList[2];</span>
+<span class="nc" id="L90">        String expectedMeasurementFormatted = measurementAndAlertList[3];</span>
+<span class="nc" id="L91">        String[] alertsString = getCurrentProbe().getThermometerData().alertsString();</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        String categoryAlert = gapMeasurement &gt; 0 ? alertsString[0] : alertsString[1];</span>
+<span class="nc" id="L93">        String ecartMeasurementFormatted = getGapMeasurementFormatted(gapMeasurement);</span>
+<span class="nc" id="L94">        displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);</span>
+<span class="nc" id="L95">        String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, dateTimeFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};</span>
+<span class="nc" id="L96">        repository.saveMeasurementWithAlert(measurementsAndAlertTab);</span>
+<span class="nc" id="L97">    }</span>
 
     @Override
-    public void onNext(Measurement measurement, Double expectedMeasurement) {
-<span class="nc" id="L128">        displayAndSaveAverageMeasurement(measurement, expectedMeasurement);</span>
-<span class="nc" id="L129">    }</span>
+    public void onNext(MeasurementAndAlert measurementAndAlert) {
+<span class="nc" id="L101">        displayMeasurement(measurementAndAlert);</span>
+<span class="nc" id="L102">        saveMeasurement(measurementAndAlert);</span>
+<span class="nc" id="L103">    }</span>
 
     public void runMainLoop() throws IOException {
-<span class="nc" id="L132">        try (var input = new BufferedReader(new InputStreamReader(System.in))) {</span>
-<span class="nc" id="L133">            boolean quitRequested = false;</span>
+<span class="nc" id="L106">        try (var input = new BufferedReader(new InputStreamReader(System.in))) {</span>
+            boolean quitRequested;
             do {
-<span class="nc" id="L135">                view.displayOutput(&quot;&gt; &quot;);</span>
-<span class="nc" id="L136">                String cmd = input.readLine();</span>
-<span class="nc" id="L137">                quitRequested = processCommand(cmd.strip());</span>
-<span class="nc bnc" id="L138" title="All 2 branches missed.">            } while (!quitRequested);</span>
-<span class="nc" id="L139">        } catch (IOException e) {</span>
-<span class="nc" id="L140">            throw new IOException(&quot;Error while getting the standard input stream&quot;);</span>
-<span class="nc" id="L141">        }</span>
-<span class="nc" id="L142">    }</span>
+<span class="nc" id="L109">                view.displayOutput(&quot;&gt; &quot;);</span>
+<span class="nc" id="L110">                String cmd = input.readLine();</span>
+<span class="nc" id="L111">                quitRequested = processCommand(cmd.strip());</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">            } while (!quitRequested);</span>
+<span class="nc" id="L113">        } catch (IOException e) {</span>
+<span class="nc" id="L114">            throw new IOException(&quot;Error while getting the standard input stream&quot;);</span>
+<span class="nc" id="L115">        }</span>
+<span class="nc" id="L116">    }</span>
 
     private boolean processCommand(String cmd) {
-<span class="nc bnc" id="L145" title="All 6 branches missed.">        return switch (cmd) {</span>
+<span class="nc bnc" id="L119" title="All 6 branches missed.">        return switch (cmd) {</span>
             case &quot;h&quot; -&gt; {
-<span class="nc" id="L147">                displayHelp();</span>
-<span class="nc" id="L148">                yield false;</span>
+<span class="nc" id="L121">                displayHelp();</span>
+<span class="nc" id="L122">                yield false;</span>
             }
-<span class="nc" id="L150">            case &quot;q&quot; -&gt; true;</span>
+<span class="nc" id="L124">            case &quot;q&quot; -&gt; true;</span>
             case &quot;r&quot; -&gt; {
-<span class="nc" id="L152">                raiseMeasurement();</span>
-<span class="nc" id="L153">                yield false;</span>
+<span class="nc" id="L126">                raiseMeasurement();</span>
+<span class="nc" id="L127">                yield false;</span>
             }
             case &quot;m&quot; -&gt; {
-<span class="nc" id="L156">                mitigateMeasurement();</span>
-<span class="nc" id="L157">                yield false;</span>
+<span class="nc" id="L130">                mitigateMeasurement();</span>
+<span class="nc" id="L131">                yield false;</span>
             }
             case &quot;s&quot; -&gt; {
-<span class="nc" id="L160">                switchProbe();</span>
-<span class="nc" id="L161">                yield false;</span>
+<span class="nc" id="L134">                switchProbe();</span>
+<span class="nc" id="L135">                yield false;</span>
             }
-<span class="nc" id="L163">            default -&gt; false;</span>
+<span class="nc" id="L137">            default -&gt; false;</span>
         };
     }
 
     private void displayHelp() {
-<span class="nc" id="L168">        view.displayOutput(&quot;h - List the commands&quot;);</span>
-<span class="nc" id="L169">        view.displayOutput(&quot;m - Mitigate the generated measurementValue&quot;);</span>
-<span class="nc" id="L170">        view.displayOutput(&quot;r - Raise the generated measurementValue&quot;);</span>
-<span class="nc" id="L171">        view.displayOutput(&quot;q - quit the application&quot;);</span>
-<span class="nc" id="L172">    }</span>
+<span class="nc" id="L142">        view.displayOutput(&quot;h - List the commands&quot;);</span>
+<span class="nc" id="L143">        view.displayOutput(&quot;m - Mitigate the generated measurementValue&quot;);</span>
+<span class="nc" id="L144">        view.displayOutput(&quot;r - Raise the generated measurementValue&quot;);</span>
+<span class="nc" id="L145">        view.displayOutput(&quot;s - Switch the probe&quot;);</span>
+<span class="nc" id="L146">        view.displayOutput(&quot;q - quit the application&quot;);</span>
+<span class="nc" id="L147">    }</span>
 
     private void raiseMeasurement() {
-<span class="nc bnc" id="L175" title="All 2 branches missed.">        this.probes.get(!currentProbeBoolean ? 0 : 1).changeMeasurement('+');</span>
-<span class="nc" id="L176">    }</span>
+<span class="nc" id="L150">        getCurrentProbe().changeMeasurement('+');</span>
+<span class="nc" id="L151">    }</span>
 
     private void mitigateMeasurement() {
-<span class="nc bnc" id="L179" title="All 2 branches missed.">        this.probes.get(!currentProbeBoolean ? 0 : 1).changeMeasurement('-');</span>
-<span class="nc" id="L180">    }</span>
+<span class="nc" id="L154">        getCurrentProbe().changeMeasurement('-');</span>
+<span class="nc" id="L155">    }</span>
 
     private void switchProbe() {
-<span class="nc bnc" id="L183" title="All 2 branches missed.">        view.displayProbeName(!currentProbeBoolean ? &quot;HumiditÃ©&quot; : &quot;TempÃ©rature&quot;);</span>
-<span class="nc bnc" id="L184" title="All 2 branches missed.">        currentProbeBoolean = !currentProbeBoolean;</span>
-<span class="nc" id="L185">    }</span>
+<span class="nc" id="L158">        view.displayProbeName(probes.get(currentProbeIndex).getThermometerData().typeMeasurement());</span>
+<span class="nc" id="L159">        currentProbeIndex = (currentProbeIndex + 1) % probes.size();</span>
+<span class="nc" id="L160">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

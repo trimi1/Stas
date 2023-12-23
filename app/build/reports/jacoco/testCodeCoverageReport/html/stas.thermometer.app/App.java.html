@@ -20,7 +20,7 @@ import java.util.concurrent.*;
 <span class="nc" id="L20">    private static final Logger LOG = LogManager.getLogger(&quot;stas&quot;);</span>
 
     public static void main(String[] args) {
-<span class="nc" id="L23">        ThermometerView view = new ConsoleThermometerView();//**CrÃ©er la vue initiale</span>
+<span class="nc" id="L23">        ThermometerView view = new ConsoleThermometerView();//**CrÃ©er ConsoleThermometerView</span>
         try {
 <span class="nc" id="L25">            Properties properties = getProperties(args);//**Lire le fichier de configuration</span>
 
@@ -30,107 +30,110 @@ import java.util.concurrent.*;
 <span class="nc" id="L30">            ThermometerData humidityData = setupThermometerData(properties)[1];</span>
 
 <span class="nc" id="L32">            ConnectionDB connectionDB = new ConnectionDB(configuration);//**Connection BD</span>
-<span class="nc" id="L33">            IRepository repositoryMeasurement = new Repository(connectionDB);//**CrÃ©er Repository</span>
+<span class="nc" id="L33">            IRepository repository = new Repository(connectionDB, configuration.thermometerName());//**CrÃ©er Repository</span>
 
 <span class="nc" id="L35">            Probe probeTemperature = new Probe(temperatureData);</span>
 <span class="nc" id="L36">            Probe probeHumidity = new Probe(humidityData);</span>
 <span class="nc" id="L37">            Aggregator aggregatorTemperature = new Aggregator();</span>
 <span class="nc" id="L38">            Aggregator aggregatorHumidity = new Aggregator();</span>
-<span class="nc" id="L39">            ThermometerPresenter presenter = new ThermometerPresenter(view, configuration, repositoryMeasurement, List.of(probeTemperature, probeHumidity));</span>
-<span class="nc" id="L40">            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets</span>
+<span class="nc" id="L39">            Formater formater = new Formater();</span>
+<span class="nc" id="L40">            ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));</span>
+<span class="nc" id="L41">            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets</span>
 
-<span class="nc" id="L42">            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms</span>
+<span class="nc" id="L43">            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms</span>
 
-<span class="nc" id="L44">            presenter.displayAndSaveThermometer(configuration.thermometerName());//**Afficher le nom du thermomÃ¨tre et le sauvegarder dans la BD</span>
-<span class="nc" id="L45">            presenter.runMainLoop();//**Lancer le menu</span>
+<span class="nc" id="L45">            presenter.displayAndSaveThermometer();//**Afficher le nom du thermomÃ¨tre et le sauvegarder dans la BD</span>
+<span class="nc" id="L46">            presenter.runMainLoop();//**Lancer le menu</span>
 
-<span class="nc" id="L47">            scheduledExecutor.shutdown();//**ArrÃªter le thread</span>
-<span class="nc" id="L48">            connectionDB.closeConnection();//**Fermer la connection Ã  la BD</span>
+<span class="nc" id="L48">            scheduledExecutor.shutdown();//**ArrÃªter le thread</span>
+<span class="nc" id="L49">            connectionDB.closeConnection();//**Fermer la connection Ã  la BD</span>
         }
-<span class="nc" id="L50">        catch (WrongConnectionException | ConfigurationFileNotFoundException | MissingPropertyException |</span>
+<span class="nc" id="L51">        catch (WrongConnectionException | ConfigurationFileNotFoundException | MissingPropertyException |</span>
                MissingConfigFileArgumentException | MissingConfigFilePathArgumentException e) {
-<span class="nc" id="L52">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L53">            view.displayOutput(e.getMessage());</span>
         }
-<span class="nc" id="L54">        catch (IOException e) {</span>
-<span class="nc" id="L55">            LOG.error(&quot;IOException :\n&quot;+e.getMessage());</span>
+<span class="nc" id="L55">        catch (IOException e) {</span>
+<span class="nc" id="L56">            LOG.error(&quot;IOException :\n&quot;+e.getMessage());</span>
         }
-<span class="nc" id="L57">        catch (Exception e) {</span>
-<span class="nc" id="L58">           LOG.error(&quot;Exception :\n&quot;+e.getMessage());</span>
-<span class="nc" id="L59">        }</span>
-<span class="nc" id="L60">    }</span>
+<span class="nc" id="L58">        catch (Exception e) {</span>
+<span class="nc" id="L59">           LOG.error(&quot;Exception :\n&quot;+e.getMessage());</span>
+<span class="nc" id="L60">        }</span>
+<span class="nc" id="L61">    }</span>
 
     private static Configuration setupConfiguration(Properties properties) throws MissingPropertyException {
-<span class="nc" id="L63">        return new Configuration(</span>
-<span class="nc" id="L64">                properties.getProperty(&quot;name&quot;),</span>
-<span class="nc" id="L65">                properties.getProperty(&quot;dateTimeFormat&quot;),</span>
-<span class="nc" id="L66">                properties.getProperty(&quot;temperatureFormat&quot;),</span>
-<span class="nc" id="L67">                properties.getProperty(&quot;humidityFormat&quot;),</span>
-<span class="nc" id="L68">                properties.getProperty(&quot;path&quot;),</span>
-<span class="nc" id="L69">                properties.getProperty(&quot;user&quot;),</span>
-<span class="nc" id="L70">                properties.getProperty(&quot;password&quot;));</span>
+<span class="nc" id="L64">        return new Configuration(</span>
+<span class="nc" id="L65">                properties.getProperty(&quot;name&quot;),</span>
+<span class="nc" id="L66">                properties.getProperty(&quot;path&quot;),</span>
+<span class="nc" id="L67">                properties.getProperty(&quot;user&quot;),</span>
+<span class="nc" id="L68">                properties.getProperty(&quot;password&quot;));</span>
     }
 
     private static ThermometerData[] setupThermometerData(Properties properties) throws MissingPropertyException {
-<span class="nc" id="L74">        ThermometerData[] thermometerData = new ThermometerData[2];</span>
+<span class="nc" id="L72">        ThermometerData[] thermometerData = new ThermometerData[2];</span>
 
-<span class="nc" id="L76">        readJalons readJalons = new readJalons();//**Lire les jalons et les ajouter aux listes respectives</span>
-<span class="nc" id="L77">        List&lt;Double&gt; temperatureJalons = readJalons.readJalonsAddToList(properties , &quot;j&quot;);</span>
-<span class="nc" id="L78">        List&lt;Double&gt; humidityJalons = readJalons.readJalonsAddToList(properties, &quot;h&quot;);</span>
+<span class="nc" id="L74">        readJalons readJalons = new readJalons();//**Lire les jalons et les ajouter aux listes respectives</span>
+<span class="nc" id="L75">        List&lt;Double&gt; temperatureJalons = readJalons.readJalonsAddToList(properties , &quot;j&quot;);</span>
+<span class="nc" id="L76">        List&lt;Double&gt; humidityJalons = readJalons.readJalonsAddToList(properties, &quot;h&quot;);</span>
 
-<span class="nc" id="L80">        ThermometerData temperatureData = new ThermometerData(</span>
-                TypeMeasurement.TEMPERATURE,
+<span class="nc" id="L78">        String[] temperatureFormats = {properties.getProperty(&quot;dateTimeFormat&quot;), properties.getProperty(&quot;temperatureFormat&quot;)};</span>
+<span class="nc" id="L79">        String[] humidityFormats = {properties.getProperty(&quot;dateTimeFormat&quot;), properties.getProperty(&quot;humidityFormat&quot;)};</span>
+
+<span class="nc" id="L81">        ThermometerData temperatureData = new ThermometerData(</span>
+                &quot;temperature&quot;,
                 temperatureJalons,
+                temperatureFormats,
                 new double[] {0.5, 0.5},
                 new String[] {&quot;Trop froid&quot;, &quot;Trop chaud&quot;});//**Initialiser les donnÃ©es de la sonde de tempÃ©rature
-<span class="nc" id="L85">        ThermometerData humidityData = new ThermometerData(</span>
-                TypeMeasurement.HUMIDITY,
+<span class="nc" id="L87">        ThermometerData humidityData = new ThermometerData(</span>
+                &quot;humiditÃ©&quot;,
                 humidityJalons,
+                humidityFormats,
                 new double[] {0.04, 0.05},
                 new String[] {&quot;Trop sec&quot;, &quot;Trop humide&quot;});//**Initialiser les donnÃ©es de la sonde d'humiditÃ©
 
-<span class="nc" id="L91">        thermometerData[0] = temperatureData;</span>
-<span class="nc" id="L92">        thermometerData[1] = humidityData;</span>
-<span class="nc" id="L93">        return thermometerData;</span>
+<span class="nc" id="L94">        thermometerData[0] = temperatureData;</span>
+<span class="nc" id="L95">        thermometerData[1] = humidityData;</span>
+<span class="nc" id="L96">        return thermometerData;</span>
     }
 
     private static Properties getProperties(String[] args) throws IOException, MissingPropertyException, ConfigurationFileNotFoundException, MissingConfigFileArgumentException, MissingConfigFilePathArgumentException {
-<span class="nc bnc" id="L97" title="All 2 branches missed.">        if (!args[0].startsWith(&quot;--config-file&quot;)) {</span>
-<span class="nc" id="L98">            throw new MissingConfigFileArgumentException();</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        if (!args[0].startsWith(&quot;--config-file&quot;)) {</span>
+<span class="nc" id="L101">            throw new MissingConfigFileArgumentException();</span>
         }
-<span class="nc bnc" id="L100" title="All 2 branches missed.">        if (args.length &lt; 2) {</span>
-<span class="nc" id="L101">            throw new MissingConfigFilePathArgumentException();</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">        if (args.length &lt; 2) {</span>
+<span class="nc" id="L104">            throw new MissingConfigFilePathArgumentException();</span>
         }
-<span class="nc" id="L103">        String configFilePath = args[1];</span>
+<span class="nc" id="L106">        String configFilePath = args[1];</span>
 
-<span class="nc" id="L105">        IniConfigurationReader configReader = new IniConfigurationReader(configFilePath);</span>
-<span class="nc" id="L106">        return configReader.readConfigProperties();//**Lire le fichier de configuration</span>
+<span class="nc" id="L108">        IniConfigurationReader configReader = new IniConfigurationReader(configFilePath);</span>
+<span class="nc" id="L109">        return configReader.readConfigProperties();//**Lire le fichier de configuration</span>
     }
 
     private static void subscribeObjects(Probe probeTemperature, Probe probeHumidity, Aggregator aggregatorTemperature, Aggregator aggregatorHumidity, ThermometerPresenter presenter){
-<span class="nc" id="L110">        probeTemperature.subscribe(aggregatorTemperature);</span>
-<span class="nc" id="L111">        probeHumidity.subscribe(aggregatorHumidity);</span>
-<span class="nc" id="L112">        aggregatorTemperature.subscribe(presenter);</span>
-<span class="nc" id="L113">        aggregatorHumidity.subscribe(presenter);</span>
-<span class="nc" id="L114">    }</span>
+<span class="nc" id="L113">        probeTemperature.subscribe(aggregatorTemperature);</span>
+<span class="nc" id="L114">        probeHumidity.subscribe(aggregatorHumidity);</span>
+<span class="nc" id="L115">        aggregatorTemperature.subscribe(presenter);</span>
+<span class="nc" id="L116">        aggregatorHumidity.subscribe(presenter);</span>
+<span class="nc" id="L117">    }</span>
 
     private static ScheduledExecutorService setupThread(Probe probeTemperature, Probe probeHumidity) {
-<span class="nc" id="L117">        var task = new RefreshProbeTask(probeTemperature, probeHumidity);</span>
-<span class="nc" id="L118">        var scheduledExecutor = Executors.newSingleThreadScheduledExecutor();</span>
-<span class="nc" id="L119">        scheduledExecutor.scheduleAtFixedRate(task, 0, 100, TimeUnit.MILLISECONDS);</span>
-<span class="nc" id="L120">        return scheduledExecutor;</span>
+<span class="nc" id="L120">        var task = new RefreshProbeTask(probeTemperature, probeHumidity);</span>
+<span class="nc" id="L121">        var scheduledExecutor = Executors.newSingleThreadScheduledExecutor();</span>
+<span class="nc" id="L122">        scheduledExecutor.scheduleAtFixedRate(task, 0, 100, TimeUnit.MILLISECONDS);</span>
+<span class="nc" id="L123">        return scheduledExecutor;</span>
     }
 }
 class RefreshProbeTask implements Runnable {
     private final Probe probeTemperature;
     private final Probe probeHumidity;
-<span class="nc" id="L126">    public RefreshProbeTask(Probe probeTemperature, Probe probeHumidity) {</span>
-<span class="nc" id="L127">        this.probeTemperature = probeTemperature;</span>
-<span class="nc" id="L128">        this.probeHumidity = probeHumidity;</span>
-<span class="nc" id="L129">    }</span>
+<span class="nc" id="L129">    public RefreshProbeTask(Probe probeTemperature, Probe probeHumidity) {</span>
+<span class="nc" id="L130">        this.probeTemperature = probeTemperature;</span>
+<span class="nc" id="L131">        this.probeHumidity = probeHumidity;</span>
+<span class="nc" id="L132">    }</span>
     @Override
     public void run() {
-<span class="nc" id="L132">        probeTemperature.refresh();</span>
-<span class="nc" id="L133">        probeHumidity.refresh();</span>
-<span class="nc" id="L134">    }</span>
+<span class="nc" id="L135">        probeTemperature.refresh();</span>
+<span class="nc" id="L136">        probeHumidity.refresh();</span>
+<span class="nc" id="L137">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

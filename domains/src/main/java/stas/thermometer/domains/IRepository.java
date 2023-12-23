@@ -1,14 +1,15 @@
 package stas.thermometer.domains;
 
-import stas.thermometer.domains.class_for_repository.*;
 import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
 
 public interface IRepository {
-    void saveThermometer(String thermometerName) throws UnableToInsertDataException;
+    String getThermometerName();
 
-    boolean isThermometerInDB(String thermometerName);
+    void saveThermometer() throws UnableToInsertDataException;
 
-    void saveMeasurementWithAlert(MeasurementAlertDB measurementAlertDB) throws UnableToInsertDataException;
+    boolean isThermometerInDB();
 
-    void saveMeasurement(MeasurementDB measurementDB) throws UnableToInsertDataException;
+    void saveMeasurementWithAlert(String[] measurementsAndAlertTab) throws UnableToInsertDataException;
+
+    void saveMeasurement(String typeMeasurement, String measurement, String dateTime) throws UnableToInsertDataException;
 }

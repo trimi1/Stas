@@ -19,7 +19,7 @@ un message « stas thermometer : unable to connect to the database »*/
     public ConnectionDB(Configuration configuration) throws WrongConnectionException {
         this.configuration = configuration;
         try {
-            this.conn = DriverManager.getConnection(configuration.urlDB(), configuration.userDB(), configuration.passwordDB());
+            this.conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());
             throwExceptionWrongConnection();
         }
         catch (SQLException ex) {
@@ -31,7 +31,7 @@ un message « stas thermometer : unable to connect to the database »*/
     public Connection getConnection() {
         try {
             if (conn == null || conn.isClosed() || !conn.isValid(1)) {
-                conn = DriverManager.getConnection(configuration.urlDB(), configuration.userDB(), configuration.passwordDB());
+                conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());
             }
         } catch (SQLException ex) {
             LOG.error("Dev : SQLException: \n" + ex.getMessage());

@@ -1,9 +1,8 @@
 package stas.thermometer.views;
 
 import stas.thermometer.presentations.ThermometerView;
-
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
+import stas.thermometer.presentations.AlertViewModel;
+import stas.thermometer.presentations.MeasurementViewModel;
 
 public class ConsoleThermometerView implements ThermometerView {
 
@@ -12,26 +11,18 @@ public class ConsoleThermometerView implements ThermometerView {
 
     @Override
     public void displayConfigName(String configName){
-        System.out.printf("\n|||||\n***** Le nom du thermomètre est %s\n|||||\n", configName);
+        System.out.printf("\n|||||\n***** Le nom du thermometre est %s\n|||||\n", configName);
     }
 
     @Override
-    public void displayAverageTemperature(String firstMeasurementDate, String averageTemperatureString) {
-        System.out.printf("|-------------------------------------------------------------------|\n%.23s |--| La température moyenne est de %s\n", firstMeasurementDate , averageTemperatureString);
+    public void displayAverageMeasurement(MeasurementViewModel measurementViewModel) {
+        String typeMesureUpperLowerCase = measurementViewModel.typeMeasurement().substring(0, 1).toUpperCase() + measurementViewModel.typeMeasurement().substring(1).toLowerCase();
+        System.out.printf("\n%.23s |--| %s moyenne: %s\n", measurementViewModel.dateTime(), typeMesureUpperLowerCase, measurementViewModel.measurementValue());
     }
 
     @Override
-    public void displayAverageHumidity(String firstMeasurementDate, String averageHumidityString) {
-        System.out.printf("\n%.23s |--| Le taux d'humidité moyen est de %s\n", firstMeasurementDate , averageHumidityString);
-    }
-
-    @Override
-    public void showAlert(String expectedMeasurement, String ecartMeasurement, String category, String typeMeasurement) {
-        if (typeMeasurement.equals("TEMPERATURE"))
-            System.out.printf("ALERTE : %s   |--| T° ecart : %s |--| T° attendue : %s\n", category, ecartMeasurement, expectedMeasurement);
-        else if (typeMeasurement.equals("HUMIDITY")) {
-            System.out.printf("ALERTE : %s  |--| H(%%) ecart : %s |--| H(%%) attendue : %s\n", category, ecartMeasurement, expectedMeasurement);
-        }
+    public void showAlert(AlertViewModel alertViewModel) {
+        System.out.printf("ALERTE %s : %s   |--| Ecart : %s |--| Attendue : %s\n", alertViewModel.typeMeasurement(), alertViewModel.categoryAlert(), alertViewModel.ecartMeasurement(), alertViewModel.expectedMeasurement());
     }
 
     @Override
@@ -41,6 +32,6 @@ public class ConsoleThermometerView implements ThermometerView {
 
     @Override
     public void displayProbeName(String probeName) {
-        System.out.printf("SONDE %s RELATIVE SÉLECTIONNEE\n", probeName);
+        System.out.printf("SONDE %s RELATIVE SELECTIONNEE\n", probeName);
     }
 }

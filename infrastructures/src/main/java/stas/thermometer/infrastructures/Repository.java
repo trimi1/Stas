@@ -3,16 +3,16 @@ package stas.thermometer.infrastructures;
 import stas.thermometer.domains.*;
 
 import java.sql.*;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import stas.thermometer.domains.class_for_repository.*;
 import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
-
-/*Ma base de données :
-*/
+import stas.thermometer.infrastructures.dto.AlertDTO;
+import stas.thermometer.infrastructures.dto.MeasurementDTO;
 
 public class Repository implements IRepository {
     private final ConnectionDB connectionDB;
+    private final String thermometerName;
 
     private static final Logger LOG = LogManager.getLogger(Repository.class.getName());
 
@@ -24,12 +24,17 @@ public class Repository implements IRepository {
 
     private static final String INSERT_ALERT = "INSERT INTO alerts (gap_measurement, expected_measurement, type_label, id_measurement) VALUES (?, ?, ?, ?)";
 
-    public Repository(ConnectionDB connectionDB) {
+    public Repository(ConnectionDB connectionDB, String thermometerName) {
         this.connectionDB = connectionDB;
+        this.thermometerName = thermometerName;
+    }
+    @Override
+    public String getThermometerName() {
+        return thermometerName;
     }
 
     @Override
-    public void saveThermometer(String thermometerName) throws UnableToInsertDataException{
+    public void saveThermometer() throws UnableToInsertDataException{
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(INSERT_THERMOMETER)) {
                 statement.setString(1, thermometerName);
@@ -45,7 +50,7 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public boolean isThermometerInDB(String thermometerName) {
+    public boolean isThermometerInDB() {
         if (thermometerName == null) {
             throw new IllegalArgumentException("Dev : Le nom du thermomètre ne peut pas être null.\n");
         }
@@ -67,14 +72,8 @@ public class Repository implements IRepository {
         }
         return false;
     }
-    /**
-     * Recherche l'id du thermomètre dans la BD
-     * @param connection : la connection à la BD
-     * @param thermometerName : le nom du thermomètre
-     * @return : l'id du thermomètre
-     * @throws SQLException : si la recherche échoue
-     */
-    private int getThermometerId(Connection connection, String thermometerName) {
+
+    private int getThermometerId(Connection connection) {
         try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {
             statement.setString(1, thermometerName);
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -90,20 +89,18 @@ public class Repository implements IRepository {
         }
         return -1;
     }
-    /**
-     * Sauvegarde la mesure et l'alerte qui lui est liée dans la BD
-     * @param measurementAlertDB : la mesure et l'alerte à sauvegarder
-     * @throws UnableToInsertDataException : si l'insertion échoue
-     */
+
     @Override
-    public void saveMeasurementWithAlert(MeasurementAlertDB measurementAlertDB) throws UnableToInsertDataException{
+    public void saveMeasurementWithAlert(String[] measurementsAndAlertTab) throws UnableToInsertDataException{
+        MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(measurementsAndAlertTab[2]));
+        AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[3], measurementsAndAlertTab[4], measurementsAndAlertTab[5]);
         try (Connection connection = connectionDB.getConnection()) {
             connection.setAutoCommit(false);
 
-            int measurementId = insertMeasurement(connection, measurementAlertDB);
+            int measurementId = insertMeasurement(connection, measurementDTO);
 
             if (measurementId > 0) {
-                insertAlert(connection, measurementAlertDB.alertDB(), measurementId);
+                insertAlert(connection, alertDTO, measurementId);
                 connection.commit();
             } else {
                 connection.rollback();
@@ -113,19 +110,13 @@ public class Repository implements IRepository {
             throw new UnableToInsertDataException();
         }
     }
-    /**
-     * Sauvegarde la mesure dans la BD
-     * @param connection : la connection à la BD
-     * @param measurementAlertDB : la mesure et l'alerte à sauvegarder
-     * @return : l'id de la mesure
-     * @throws SQLException : si l'insertion échoue
-     */
-    private int insertMeasurement(Connection connection, MeasurementAlertDB measurementAlertDB) throws SQLException{
+
+    private int insertMeasurement(Connection connection, MeasurementDTO measurementDTO) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT, Statement.RETURN_GENERATED_KEYS)) {
-            statement.setString(1, measurementAlertDB.measurementDB().typeMeasurement());
-            statement.setTimestamp(2, Timestamp.valueOf(measurementAlertDB.measurementDB().dateTime()));
-            statement.setString(3, measurementAlertDB.measurementDB().measurementValue());
-            statement.setInt(4, getThermometerId(connection, measurementAlertDB.measurementDB().thermometerName()));
+            statement.setString(1, measurementDTO.typeMeasurement());
+            statement.setTimestamp(2, measurementDTO.dateTime());
+            statement.setString(3, measurementDTO.measurementValue());
+            statement.setInt(4, getThermometerId(connection));
 
             int rowsAffectedMeasurement = statement.executeUpdate();
             if (rowsAffectedMeasurement <= 0) {
@@ -141,14 +132,8 @@ public class Repository implements IRepository {
             }
         }
     }
-    /**
-     * Sauvegarde l'alerte dans la BD liée à la mesure
-     * @param connection : la connection à la BD
-     * @param alert : l'alerte à sauvegarder
-     * @param measurementId : l'id de la mesure
-     * @throws SQLException : si l'insertion échoue
-     */
-    private void insertAlert(Connection connection, AlertDB alert, int measurementId) throws SQLException{
+
+    private void insertAlert(Connection connection, AlertDTO alert, int measurementId) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_ALERT)) {
             statement.setString(1, alert.gapMeasurement());
             statement.setString(2, alert.expectedMeasurement());
@@ -161,19 +146,16 @@ public class Repository implements IRepository {
             }
         }
     }
-    /**
-     * Sauvegarde la mesure dans la BD
-     * @param measurementDB : la mesure à sauvegarder
-     * @throws UnableToInsertDataException : si l'insertion échoue
-     */
+
     @Override
-    public void saveMeasurement(MeasurementDB measurementDB) throws UnableToInsertDataException{
+    public void saveMeasurement(String typeMeasurement, String measurement, String dateTime ) throws UnableToInsertDataException{
+        MeasurementDTO measurementDTO = new MeasurementDTO(typeMeasurement, measurement, Timestamp.valueOf(dateTime));
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT)) {
-                statement.setString(1, measurementDB.typeMeasurement());
-                statement.setTimestamp(2, Timestamp.valueOf(measurementDB.dateTime()));
-                statement.setString(3, measurementDB.measurementValue());
-                statement.setInt(4, getThermometerId(connection, measurementDB.thermometerName()));
+                statement.setString(1, measurementDTO.typeMeasurement());
+                statement.setTimestamp(2, measurementDTO.dateTime());
+                statement.setString(3, measurementDTO.measurementValue());
+                statement.setInt(4, getThermometerId(connection));
 
                 int rowsAffected = statement.executeUpdate();
                 if (rowsAffected <= 0) {

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="stas.thermometer.ArchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2023-12-16T19:41:53" hostname="LAPTOP-2D2M69M5" time="8.682">
+<testsuite name="stas.thermometer.ArchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2023-12-23T23:01:52" hostname="LAPTOP-2D2M69M5" time="4.559">
   <properties/>
-  <testcase name="infrastructures_should_depend_on_domains()" classname="stas.thermometer.ArchTest" time="5.688"/>
-  <testcase name="should_respects_architecture()" classname="stas.thermometer.ArchTest" time="1.185"/>
-  <testcase name="views_should_depend_on_presentations()" classname="stas.thermometer.ArchTest" time="0.666"/>
-  <testcase name="domains_should_not_depend_on_third_parties()" classname="stas.thermometer.ArchTest" time="0.571"/>
-  <testcase name="presentations_should_on_domains()" classname="stas.thermometer.ArchTest" time="0.563"/>
+  <testcase name="infrastructures_should_depend_on_domains()" classname="stas.thermometer.ArchTest" time="3.321"/>
+  <testcase name="should_respects_architecture()" classname="stas.thermometer.ArchTest" time="0.535"/>
+  <testcase name="views_should_depend_on_presentations()" classname="stas.thermometer.ArchTest" time="0.265"/>
+  <testcase name="domains_should_not_depend_on_third_parties()" classname="stas.thermometer.ArchTest" time="0.222"/>
+  <testcase name="presentations_should_on_domains()" classname="stas.thermometer.ArchTest" time="0.211"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[SLF4J: No SLF4J providers were found.
 SLF4J: Defaulting to no-operation (NOP) logger implementation

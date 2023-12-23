@@ -1,5 +1,5 @@
 package stas.thermometer.domains;
 
-public interface Subscriber<T, U> {
-    void onNext(T measurement, U expectedMeasurement);
+public interface Subscriber<T> {
+    void onNext(T item);
 }

@@ -19,7 +19,7 @@ un message Â« stas thermometer : unable to connect to the database Â»*/
 <span class="nc" id="L19">    public ConnectionDB(Configuration configuration) throws WrongConnectionException {</span>
 <span class="nc" id="L20">        this.configuration = configuration;</span>
         try {
-<span class="nc" id="L22">            this.conn = DriverManager.getConnection(configuration.urlDB(), configuration.userDB(), configuration.passwordDB());</span>
+<span class="nc" id="L22">            this.conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
 <span class="nc" id="L23">            throwExceptionWrongConnection();</span>
         }
 <span class="nc" id="L25">        catch (SQLException ex) {</span>
@@ -31,7 +31,7 @@ un message Â« stas thermometer : unable to connect to the database Â»*/
     public Connection getConnection() {
         try {
 <span class="nc bnc" id="L33" title="All 6 branches missed.">            if (conn == null || conn.isClosed() || !conn.isValid(1)) {</span>
-<span class="nc" id="L34">                conn = DriverManager.getConnection(configuration.urlDB(), configuration.userDB(), configuration.passwordDB());</span>
+<span class="nc" id="L34">                conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
             }
 <span class="nc" id="L36">        } catch (SQLException ex) {</span>
 <span class="nc" id="L37">            LOG.error(&quot;Dev : SQLException: \n&quot; + ex.getMessage());</span>

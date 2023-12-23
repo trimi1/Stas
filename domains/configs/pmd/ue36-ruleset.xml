@@ -80,7 +80,7 @@
     </rule>
     <rule ref="category/java/design.xml/DataClass">
         <properties>
-            <property name="violationSuppressRegex" value=".*'.*(Dto|DTO).*'.*"/>
+            <property name="violationSuppressRegex" value=".*'.*(Dto|dto).*'.*"/>
         </properties>
     </rule>
     <rule ref="category/java/design.xml/ExcessiveParameterList">

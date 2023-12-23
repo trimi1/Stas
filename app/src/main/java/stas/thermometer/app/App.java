@@ -20,7 +20,7 @@ public class App {
     private static final Logger LOG = LogManager.getLogger("stas");
 
     public static void main(String[] args) {
-        ThermometerView view = new ConsoleThermometerView();//**Créer la vue initiale
+        ThermometerView view = new ConsoleThermometerView();//**Créer ConsoleThermometerView
         try {
             Properties properties = getProperties(args);//**Lire le fichier de configuration
 
@@ -30,18 +30,19 @@ public class App {
             ThermometerData humidityData = setupThermometerData(properties)[1];
 
             ConnectionDB connectionDB = new ConnectionDB(configuration);//**Connection BD
-            IRepository repositoryMeasurement = new Repository(connectionDB);//**Créer Repository
+            IRepository repository = new Repository(connectionDB, configuration.thermometerName());//**Créer Repository
 
             Probe probeTemperature = new Probe(temperatureData);
             Probe probeHumidity = new Probe(humidityData);
             Aggregator aggregatorTemperature = new Aggregator();
             Aggregator aggregatorHumidity = new Aggregator();
-            ThermometerPresenter presenter = new ThermometerPresenter(view, configuration, repositoryMeasurement, List.of(probeTemperature, probeHumidity));
+            Formater formater = new Formater();
+            ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));
             subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets
 
             ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms
 
-            presenter.displayAndSaveThermometer(configuration.thermometerName());//**Afficher le nom du thermomètre et le sauvegarder dans la BD
+            presenter.displayAndSaveThermometer();//**Afficher le nom du thermomètre et le sauvegarder dans la BD
             presenter.runMainLoop();//**Lancer le menu
 
             scheduledExecutor.shutdown();//**Arrêter le thread
@@ -62,9 +63,6 @@ public class App {
     private static Configuration setupConfiguration(Properties properties) throws MissingPropertyException {
         return new Configuration(
                 properties.getProperty("name"),
-                properties.getProperty("dateTimeFormat"),
-                properties.getProperty("temperatureFormat"),
-                properties.getProperty("humidityFormat"),
                 properties.getProperty("path"),
                 properties.getProperty("user"),
                 properties.getProperty("password"));
@@ -77,14 +75,19 @@ public class App {
         List<Double> temperatureJalons = readJalons.readJalonsAddToList(properties , "j");
         List<Double> humidityJalons = readJalons.readJalonsAddToList(properties, "h");
 
+        String[] temperatureFormats = {properties.getProperty("dateTimeFormat"), properties.getProperty("temperatureFormat")};
+        String[] humidityFormats = {properties.getProperty("dateTimeFormat"), properties.getProperty("humidityFormat")};
+
         ThermometerData temperatureData = new ThermometerData(
-                TypeMeasurement.TEMPERATURE,
+                "temperature",
                 temperatureJalons,
+                temperatureFormats,
                 new double[] {0.5, 0.5},
                 new String[] {"Trop froid", "Trop chaud"});//**Initialiser les données de la sonde de température
         ThermometerData humidityData = new ThermometerData(
-                TypeMeasurement.HUMIDITY,
+                "humidité",
                 humidityJalons,
+                humidityFormats,
                 new double[] {0.04, 0.05},
                 new String[] {"Trop sec", "Trop humide"});//**Initialiser les données de la sonde d'humidité
 
