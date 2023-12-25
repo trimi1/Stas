@@ -3,6 +3,7 @@ package stas.thermometer.infrastructures;
 import stas.thermometer.domains.*;
 
 import java.sql.*;
+import java.time.LocalDateTime;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -91,9 +92,10 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public void saveMeasurementWithAlert(String[] measurementsAndAlertTab) throws UnableToInsertDataException{
-        MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(measurementsAndAlertTab[2]));
-        AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[3], measurementsAndAlertTab[4], measurementsAndAlertTab[5]);
+    public void saveMeasurementWithAlert(String[] measurementsAndAlertTab, LocalDateTime dateTime) throws UnableToInsertDataException{
+        //String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
+        MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(dateTime));
+        AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[2], measurementsAndAlertTab[3], measurementsAndAlertTab[4]);
         try (Connection connection = connectionDB.getConnection()) {
             connection.setAutoCommit(false);
 
@@ -148,7 +150,7 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public void saveMeasurement(String typeMeasurement, String measurement, String dateTime ) throws UnableToInsertDataException{
+    public void saveMeasurement(String typeMeasurement, String measurement, LocalDateTime dateTime) throws UnableToInsertDataException{
         MeasurementDTO measurementDTO = new MeasurementDTO(typeMeasurement, measurement, Timestamp.valueOf(dateTime));
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT)) {

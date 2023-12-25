@@ -5,15 +5,21 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Formater {
-    private final FunctionalFormater<LocalDateTime> dateFormatter = (typeFormat, date) -> {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(typeFormat);
+    //private String[] formats;
+
+    private final FunctionalFormater<LocalDateTime> dateFormatter = (format,date) -> {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
         return formatter.format(date);
     };
 
-    private final FunctionalFormater<Double> doubleFormatter = (typeFormat, value) -> {
-        DecimalFormat formatter = new DecimalFormat(typeFormat);
+    private final FunctionalFormater<Double> doubleFormatter = (format,value) -> {
+        DecimalFormat formatter = new DecimalFormat(format);
         return formatter.format(value);
     };
+
+//    public Formater(String[] formats) {
+//        this.formats = formats;
+//    }
 
     public <T> FunctionalFormater<T> getFormatter(Class<T> type) {
         if (type == Double.class) {

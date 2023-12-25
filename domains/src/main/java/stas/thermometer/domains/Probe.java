@@ -27,9 +27,9 @@ public class Probe extends AbstractPublisher<Measurement>{
         LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
 
         ComputeMeasurement compute = new ComputeMeasurement(thermometerData);
-        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);
+        double expectedMeasurement = compute.computeRandomMeasurement(timeNow);
         double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
-        double actualMeasurement = expectedMeasurement + valeurAjoutTemp;
+        double actualMeasurement = roundedExpectedMeasurement + valeurAjoutTemp;
         Measurement measurement = new Measurement(actualMeasurement, timeNow, roundedExpectedMeasurement, thermometerData.typeMeasurement());
 
         super.notifySubscribers(measurement);

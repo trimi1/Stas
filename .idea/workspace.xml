@@ -4,23 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9e946491-7157-4384-a961-e50dbb9bb62a" name="Changes" comment="it3_final_v2_no_unit_tests">
-      <change afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/MeasurementAndAlert.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/AlertDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/MeasurementAlertDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/MeasurementDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/AlertViewModel.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/Formater.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/FunctionalFormater.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/MeasurementViewModel.java" afterDir="false" />
+    <list default="true" id="9e946491-7157-4384-a961-e50dbb9bb62a" name="Changes" comment="it3_final_no_unit_tests">
+      <change afterPath="$PROJECT_DIR$/infrastructures/src/test/resources/config.ini" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/infrastructures/src/test/resources/salon.ini" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/App.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/RefreshProbeTask.class" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/RefreshProbeTask.class" afterDir="false" />
@@ -32,30 +26,10 @@
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/RefreshProbeTask.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/RefreshProbeTask.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.source.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Aggregator.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Aggregator.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Aggregator.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Aggregator.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/ComputeMeasurement.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/ComputeMeasurement.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Configuration.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Configuration.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Configuration.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Configuration.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Measurement.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Measurement.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Measurement.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Measurement.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Probe.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Probe.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Probe.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/Probe.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.source.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.source.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.java.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.source.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/ConsoleThermometerView.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/ConsoleThermometerView.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/ConsoleThermometerView.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/ConsoleThermometerView.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.views/index.source.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/pmd/agregatedPmdViolations.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/pmd/agregatedPmdViolations.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build/reports/tests/test/classes/stas.thermometer.ArchTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/tests/test/classes/stas.thermometer.ArchTest.html" afterDir="false" />
@@ -72,66 +46,29 @@
       <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/AbstractProbePublisher.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Aggregator.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Aggregator.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/ComputeMeasurement.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/ComputeMeasurement.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Configuration.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Configuration.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/IRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/IRepository.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Measurement.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Measurement.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Probe.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Probe.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Publisher.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Publisher.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Subscriber.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/Subscriber.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/TypeMeasurement.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/test/stas/thermometer/ConfigurationTest.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/jacoco/test.exec" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/libs/domains.jar" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/libs/domains.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/pmd/main.html" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/reports/pmd/main.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/reports/pmd/main.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/reports/pmd/test.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/tests/test/css/base-style.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/tests/test/css/style.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/tests/test/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/tests/test/js/report.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/reports/tests/test/packages/stas.thermometer.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/test-results/test/binary/output.bin" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/test-results/test/binary/output.bin.idx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/test-results/test/binary/results.bin" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/tmp/pmdMain/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/tmp/pmdMain/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/build/tmp/pmdTest/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/tmp/pmdTest/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/configs/pmd/ue36-ruleset.xml" beforeDir="false" afterPath="$PROJECT_DIR$/domains/configs/pmd/ue36-ruleset.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AbstractProbePublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AbstractPublisher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AbstractPublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AbstractPublisher.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/ComputeMeasurement.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/ComputeMeasurement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Configuration.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Configuration.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/IRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/IRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Measurement.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Measurement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Probe.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Probe.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Publisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Publisher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Subscriber.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Subscriber.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/ThermometerData.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/ThermometerData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/TypeMeasurement.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/class_for_repository/AlertDB.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/class_for_repository/MeasurementAlertDB.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/class_for_repository/MeasurementDB.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ConfigurationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ConfigurationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ProbeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ProbeTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/ConnectionDB.class" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/ConnectionDB.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/AggregatorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/AggregatorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/AlertTest.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/Repository.class" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/Repository.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/jacoco/test.exec" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/jacoco/test.exec" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/libs/infrastructures.jar" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/libs/infrastructures.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/pmd/main.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/pmd/test.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/tests/test/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/build/tmp/pmdMain/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/tmp/pmdMain/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/build/tmp/pmdTest/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/tmp/pmdTest/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/configs/pmd/ue36-ruleset.xml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/configs/pmd/ue36-ruleset.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/ConnectionDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/ConnectionDB.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/MeasurementAlertDTO.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerPresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerPresenter.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerView.class" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerView.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/jacoco/test.exec" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/jacoco/test.exec" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/libs/presentations.jar" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/libs/presentations.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/reports/pmd/main.html" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/reports/pmd/main.html" afterDir="false" />
@@ -139,18 +76,12 @@
       <change beforePath="$PROJECT_DIR$/presentations/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/reports/pmd/test.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/reports/tests/test/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/build/tmp/pmdMain/incremental.cache" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/build/tmp/pmdTest/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/tmp/pmdTest/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/configs/pmd/ue36-ruleset.xml" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/configs/pmd/ue36-ruleset.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/Alert.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/Formater.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/Formater.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/FunctionalFormater.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/FunctionalFormater.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/views/build/classes/java/main/stas/thermometer/views/ConsoleThermometerView.class" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/classes/java/main/stas/thermometer/views/ConsoleThermometerView.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/views/build/libs/views.jar" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/libs/views.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/views/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/reports/pmd/main.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/views/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/views/build/tmp/pmdMain/incremental.cache" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/tmp/pmdMain/incremental.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/views/src/main/java/stas/thermometer/views/ConsoleThermometerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/views/src/main/java/stas/thermometer/views/ConsoleThermometerView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -223,46 +154,61 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ProbeTest.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.stas.thermometer CONFIG.INI.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.stas.thermometer SALON.INI.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.stas.thermometer:app [check].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/PROJET_AI_2023/stas.thermometer&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.AggregatorTest.Should_CalculateAverageCorrectly_When_CalculateAverageIsCalled.executor": "Run",
+    "Gradle.AggregatorTest.Should_CallOnNextWithCorrectAverage_When_TwentyMeasurementsAdded.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnAverage_When_OnNextIsCalled.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_OnNextIsCalled.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedAverage_When_TwentyMeasurementsAreAdded.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedHumidity_When_OneJalonIsProvided.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedHumidity_When_SixJalonsAreProvided.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedTemperature_When_FourJalonsAreProvided.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnExpectedTemperature_When_OneJalonIsProvided.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnZeroGap_When_MeasurementIsEqualToExpected.executor": "Run",
+    "Gradle.AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement.executor": "Run",
+    "Gradle.AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled.executor": "Run",
+    "Gradle.AggregatorTest.executor": "Run",
+    "Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased.executor": "Run",
+    "Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased.executor": "Run",
+    "Gradle.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified.executor": "Run",
+    "Gradle.ProbeTest.executor": "Run",
+    "Gradle.stas.thermometer CONFIG.INI.executor": "Run",
+    "Gradle.stas.thermometer SALON.INI.executor": "Debug",
+    "Gradle.stas.thermometer:app [check].executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/PROJET_AI_2023/stas.thermometer/infrastructures/src/test",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src\test" />
       <recent name="C:\PROJET_AI_2023\stas.thermometer\views\src" />
       <recent name="C:\PROJET_AI_2023\stas.thermometer\presentations\src" />
       <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src" />
       <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src\main" />
-      <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\src\test\java\stas\thermometer" />
@@ -297,7 +243,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ProbeTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -310,7 +256,7 @@
           <list>
             <option value=":domains:test" />
             <option value="--tests" />
-            <option value="&quot;stas.thermometer.ProbeTest&quot;" />
+            <option value="&quot;stas.thermometer.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -321,7 +267,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -334,7 +280,7 @@
           <list>
             <option value=":domains:test" />
             <option value="--tests" />
-            <option value="&quot;stas.thermometer.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased&quot;" />
+            <option value="&quot;stas.thermometer.AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -345,7 +291,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -358,7 +304,7 @@
           <list>
             <option value=":domains:test" />
             <option value="--tests" />
-            <option value="&quot;stas.thermometer.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased&quot;" />
+            <option value="&quot;stas.thermometer.AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -369,7 +315,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -382,7 +328,7 @@
           <list>
             <option value=":domains:test" />
             <option value="--tests" />
-            <option value="&quot;stas.thermometer.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified&quot;" />
+            <option value="&quot;stas.thermometer.AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -465,19 +411,19 @@
       <item itemvalue="Gradle.stas.thermometer:app [check]" />
       <item itemvalue="Gradle.stas.thermometer CONFIG.INI" />
       <item itemvalue="Gradle.stas.thermometer SALON.INI" />
-      <item itemvalue="Gradle.ProbeTest" />
-      <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased" />
-      <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased" />
-      <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified" />
       <item itemvalue="Gradle.AggregatorTest" />
+      <item itemvalue="Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled" />
+      <item itemvalue="Gradle.AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement" />
+      <item itemvalue="Gradle.AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement" />
+      <item itemvalue="Gradle.AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased" />
-        <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased" />
-        <item itemvalue="Gradle.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified" />
-        <item itemvalue="Gradle.ProbeTest" />
         <item itemvalue="Gradle.AggregatorTest" />
+        <item itemvalue="Gradle.AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled" />
+        <item itemvalue="Gradle.AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement" />
+        <item itemvalue="Gradle.AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement" />
+        <item itemvalue="Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled" />
       </list>
     </recent_temporary>
   </component>
@@ -639,7 +585,9 @@
       <workItem from="1703356423889" duration="3411000" />
       <workItem from="1703368114168" duration="55000" />
       <workItem from="1703368190032" duration="499000" />
-      <workItem from="1703368710125" duration="3902000" />
+      <workItem from="1703368710125" duration="7184000" />
+      <workItem from="1703418263301" duration="20386000" />
+      <workItem from="1703504823640" duration="24139000" />
     </task>
     <task id="LOCAL-00001" summary="YEAAAAAAH !!!!!">
       <option name="closed" value="true" />
@@ -921,7 +869,15 @@
       <option name="project" value="LOCAL" />
       <updated>1702761770472</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="it3_final_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1703372638203</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1703372638203</updated>
+    </task>
+    <option name="localTasksCounter" value="37" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -964,48 +920,21 @@
     <MESSAGE value="it3_correction_V1" />
     <MESSAGE value="it3_final_v1_no_unit_tests" />
     <MESSAGE value="it3_final_v2_no_unit_tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="it3_final_v2_no_unit_tests" />
+    <MESSAGE value="it3_final_no_unit_tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="it3_final_no_unit_tests" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java</url>
-          <line>141</line>
-          <option name="timeStamp" value="28" />
+          <url>file://$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java</url>
+          <line>96</line>
+          <option name="timeStamp" value="83" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>48</line>
-          <option name="timeStamp" value="29" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>31</line>
-          <properties>
-            <option name="lambda-ordinal" value="-1" />
-          </properties>
-          <option name="timeStamp" value="30" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>57</line>
-          <option name="timeStamp" value="31" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>58</line>
-          <option name="timeStamp" value="32" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>56</line>
-          <option name="timeStamp" value="33" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java</url>
-          <line>60</line>
-          <option name="timeStamp" value="35" />
+          <url>file://$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java</url>
+          <line>97</line>
+          <option name="timeStamp" value="84" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

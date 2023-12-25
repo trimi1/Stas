@@ -54,14 +54,15 @@ public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implement
      * @return la différence de température si elle est supérieur à 10% de la température attendue, 0 sinon
      */
     public double getGapMeasurement(Measurement measurement) {
-        double gapMeasurement = measurement.measurementValue() - measurement.expectedMeasurement();//gapMeasurement = (BigDecimal.valueOf(Math.abs(gapMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
+        double gapMeasurement = measurement.measurementValue() - measurement.expectedMeasurement();
+        gapMeasurement = (BigDecimal.valueOf(gapMeasurement).setScale(2, RoundingMode.HALF_UP)).doubleValue();
         if (!(Math.abs(gapMeasurement) > (0.1 * measurement.expectedMeasurement()))) {
             gapMeasurement = 0;
         }
         return gapMeasurement;
     }
 
-    private void resetMeasurement() {
+    public void resetMeasurement() {
         measurements.clear();
     }
 }

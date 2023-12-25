@@ -16,8 +16,4 @@ public abstract class AbstractPublisher<T> implements Publisher<T> {
             s.onNext(item);
         }
     }
-
-    public List<Subscriber<T>> getProbeSubscribers() {
-        return subscribers;
-    }
 }

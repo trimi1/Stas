@@ -1,5 +1,6 @@
 package stas.thermometer.domains;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
@@ -13,7 +14,7 @@ public class ComputeMeasurement {
      * @param timeNow : heure actuelle
      * @return : une mesure aléatoire
      */
-    public double computeRandomMeasuremement(LocalDateTime timeNow) {
+    public double computeRandomMeasurement(LocalDateTime timeNow) {
         double error; Random random = new Random();
         error = (random.nextDouble() - 0.5) * 2 * thermometerData.getErrorValue();
         return computeExpectedMeasurement(timeNow) + error;

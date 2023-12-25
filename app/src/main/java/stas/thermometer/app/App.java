@@ -36,7 +36,8 @@ public class App {
             Probe probeHumidity = new Probe(humidityData);
             Aggregator aggregatorTemperature = new Aggregator();
             Aggregator aggregatorHumidity = new Aggregator();
-            Formater formater = new Formater();
+
+            Formater formater = new Formater(/*new String[] {properties.getProperty("dateTimeFormat"), properties.getProperty("temperatureFormat"), properties.getProperty("humidityFormat")}*/);
             ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));
             subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets
 
