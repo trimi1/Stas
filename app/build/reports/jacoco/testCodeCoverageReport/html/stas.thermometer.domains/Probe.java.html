@@ -7,33 +7,33 @@ import java.time.temporal.ChronoUnit;
 
 public class Probe extends AbstractPublisher&lt;Measurement&gt;{
     private final ThermometerData thermometerData;
-<span class="nc" id="L10">    private double valeurAjoutTemp = 0.0;</span>
+<span class="fc" id="L10">    private double valeurAjoutTemp = 0.0;</span>
     /*TEST : Observer la tempÃ©rature Ã  une heure prÃ©cise*///private LocalDateTime simulatedTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(3, 0));
 
-<span class="nc" id="L13">    public Probe(ThermometerData thermometerData) {</span>
-<span class="nc" id="L14">        this.thermometerData = thermometerData;</span>
-<span class="nc" id="L15">    }</span>
+<span class="fc" id="L13">    public Probe(ThermometerData thermometerData) {</span>
+<span class="fc" id="L14">        this.thermometerData = thermometerData;</span>
+<span class="fc" id="L15">    }</span>
 
     public ThermometerData getThermometerData() {
-<span class="nc" id="L18">        return thermometerData;</span>
+<span class="fc" id="L18">        return thermometerData;</span>
     }
 
     public void changeMeasurement(char choix) {
-<span class="nc" id="L22">        double ajoutMeasurement = thermometerData.getIncrementValue();</span>
-<span class="nc bnc" id="L23" title="All 2 branches missed.">        this.valeurAjoutTemp += choix == '+' ? ajoutMeasurement : -ajoutMeasurement;</span>
-<span class="nc" id="L24">    }</span>
+<span class="fc" id="L22">        double ajoutMeasurement = thermometerData.getIncrementValue();</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        this.valeurAjoutTemp += choix == '+' ? ajoutMeasurement : -ajoutMeasurement;</span>
+<span class="fc" id="L24">    }</span>
 
     public void refresh() {
-<span class="nc" id="L27">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
+<span class="fc" id="L27">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
 
-<span class="nc" id="L29">        ComputeMeasurement compute = new ComputeMeasurement(thermometerData);</span>
-<span class="nc" id="L30">        double expectedMeasurement = compute.computeRandomMeasuremement(timeNow);</span>
-<span class="nc" id="L31">        double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
-<span class="nc" id="L32">        double actualMeasurement = expectedMeasurement + valeurAjoutTemp;</span>
-<span class="nc" id="L33">        Measurement measurement = new Measurement(actualMeasurement, timeNow, roundedExpectedMeasurement, thermometerData.typeMeasurement());</span>
+<span class="fc" id="L29">        ComputeMeasurement compute = new ComputeMeasurement(thermometerData);</span>
+<span class="fc" id="L30">        double expectedMeasurement = compute.computeRandomMeasurement(timeNow);</span>
+<span class="fc" id="L31">        double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
+<span class="fc" id="L32">        double actualMeasurement = roundedExpectedMeasurement + valeurAjoutTemp;</span>
+<span class="fc" id="L33">        Measurement measurement = new Measurement(actualMeasurement, timeNow, roundedExpectedMeasurement, thermometerData.typeMeasurement());</span>
 
-<span class="nc" id="L35">        super.notifySubscribers(measurement);</span>
+<span class="fc" id="L35">        super.notifySubscribers(measurement);</span>
         /*TEST : faire avancÃ© this.simulatedTime dans le temps*///simulatedTime = simulatedTime.plusMinutes(1);
-<span class="nc" id="L37">    }</span>
+<span class="fc" id="L37">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

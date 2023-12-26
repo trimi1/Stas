@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2023-12-23T23:36:06.325">
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2023-12-25T23:07:37.365">
+<file name="C:\PROJET_AI_2023\stas.thermometer\domains\src\main\java\stas\thermometer\domains\AbstractPublisher.java">
+<violation beginline="6" endline="19" begincolumn="17" endcolumn="1" rule="ClassLackingOfCohesion" ruleset="Custom Rules" package="stas.thermometer.domains" class="AbstractPublisher" priority="3">
+This class members does not seem to form a cohesive set.
+</violation>
+</file>
 </pmd>

@@ -84,7 +84,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AggregatorTest {
+public class AggregatorTests {
     //--simulation de 20 mesures comprises entre 19.5 et 20.5 qui donne une moyenne de 19.80
     private final double expectedAverageTemperatures = 19.86;
     //replace expectedAverageTemperatures by the measurementValue of each measurement
@@ -269,8 +269,4 @@ public class AggregatorTest {
         List<Measurement> measurements = (List<Measurement>) field.get(aggregator);
         assertEquals(0, measurements.size());
     }
-
-    //\\------------------*******CAS DÉGRADÉ*********------------------//\\
-
-
 }

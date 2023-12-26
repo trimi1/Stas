@@ -6,33 +6,33 @@ import java.util.Random;
 
 public class ComputeMeasurement {
     private final ThermometerData thermometerData;
-<span class="nc" id="L9">    public ComputeMeasurement(ThermometerData thermometerData) {</span>
-<span class="nc" id="L10">        this.thermometerData = thermometerData;</span>
-<span class="nc" id="L11">    }</span>
+<span class="fc" id="L9">    public ComputeMeasurement(ThermometerData thermometerData) {</span>
+<span class="fc" id="L10">        this.thermometerData = thermometerData;</span>
+<span class="fc" id="L11">    }</span>
     /**
      * @param timeNow : heure actuelle
      * @return : une mesure alÃ©atoire
      */
-    public double computeRandomMeasuremement(LocalDateTime timeNow) {
-<span class="nc" id="L17">        double error; Random random = new Random();</span>
-<span class="nc" id="L18">        error = (random.nextDouble() - 0.5) * 2 * thermometerData.getErrorValue();</span>
-<span class="nc" id="L19">        return computeExpectedMeasurement(timeNow) + error;</span>
+    public double computeRandomMeasurement(LocalDateTime timeNow) {
+<span class="fc" id="L17">        double error; Random random = new Random();</span>
+<span class="fc" id="L18">        error = (random.nextDouble() - 0.5) * 2 * thermometerData.getErrorValue();</span>
+<span class="fc" id="L19">        return computeExpectedMeasurement(timeNow) + error;</span>
     }
     /**
      * @param t : heure actuelle
      * @return : une mesure attendue Ã  l'heure actuelle (t) en fonction des jalons
      */
     public double computeExpectedMeasurement(LocalDateTime t) {
-<span class="nc" id="L26">        List&lt;Double&gt; jalons = thermometerData.jalons();</span>
-<span class="nc" id="L27">        int N = jalons.size();</span>
-<span class="nc" id="L28">        double intervalle = 24.0 / N;</span>
-<span class="nc" id="L29">        double heureActuelle = t.getHour() + t.getMinute() / 60.0 + t.getSecond() / 3600.0;</span>
-<span class="nc" id="L30">        int indiceJalon = (int) Math.floor(heureActuelle / intervalle);</span>
-<span class="nc" id="L31">        double jalonDebut = jalons.get(indiceJalon % N);</span>
-<span class="nc" id="L32">        double jalonFin = jalons.get((indiceJalon + 1) % N);</span>
-<span class="nc" id="L33">        double positionRelative = (heureActuelle % intervalle) / intervalle;</span>
-<span class="nc" id="L34">        double pente = jalonFin - jalonDebut;</span>
-<span class="nc" id="L35">        return jalonDebut + pente * positionRelative;</span>
+<span class="fc" id="L26">        List&lt;Double&gt; jalons = thermometerData.jalons();</span>
+<span class="fc" id="L27">        int N = jalons.size();</span>
+<span class="fc" id="L28">        double intervalle = 24.0 / N;</span>
+<span class="fc" id="L29">        double heureActuelle = t.getHour() + t.getMinute() / 60.0 + t.getSecond() / 3600.0;</span>
+<span class="fc" id="L30">        int indiceJalon = (int) Math.floor(heureActuelle / intervalle);</span>
+<span class="fc" id="L31">        double jalonDebut = jalons.get(indiceJalon % N);</span>
+<span class="fc" id="L32">        double jalonFin = jalons.get((indiceJalon + 1) % N);</span>
+<span class="fc" id="L33">        double positionRelative = (heureActuelle % intervalle) / intervalle;</span>
+<span class="fc" id="L34">        double pente = jalonFin - jalonDebut;</span>
+<span class="fc" id="L35">        return jalonDebut + pente * positionRelative;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

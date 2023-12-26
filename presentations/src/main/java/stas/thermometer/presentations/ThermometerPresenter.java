@@ -42,24 +42,24 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
         }
     }
 
-    private String getMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
+    public String getMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
         String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().measurementValue());
     }
-    private String getDateTimeFormatted(MeasurementAndAlert measurementAndAlert){
+    public String getDateTimeFormatted(MeasurementAndAlert measurementAndAlert){
         String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getDateTimeFormat();
         return formater.getFormatter(LocalDateTime.class).format(format, measurementAndAlert.measurement().dateTime());
     }
-    private String getExpectedMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
+    public String getExpectedMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
         String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().expectedMeasurement());
     }
-    private String getGapMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
+    public String getGapMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
         String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.gapMeasurement());
     }
 
-    private void displayMeasurement(MeasurementAndAlert measurementAndAlert) {
+    public void displayMeasurement(MeasurementAndAlert measurementAndAlert) {
         String measurementFormatted = getMeasurementFormatted(measurementAndAlert);
         String dateTimeFormatted = getDateTimeFormatted(measurementAndAlert);
         String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();
@@ -74,13 +74,13 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
         view.showAlert(alertViewModel);
     }
 
-    private void saveMeasurement(MeasurementAndAlert measurementAndAlert) {
+    public void saveMeasurement(MeasurementAndAlert measurementAndAlert) {
         try {
             String measurementFormatted = getMeasurementFormatted(measurementAndAlert);
             String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();
             LocalDateTime dateTime = measurementAndAlert.measurement().dateTime();
             double gapMeasurement = measurementAndAlert.gapMeasurement();
-            if (gapMeasurement != 0) {
+            if (gapMeasurement != 0.0) {
                 String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurementAndAlert);
                 String ecartMeasurementFormatted = getGapMeasurementFormatted(measurementAndAlert);
                 String[] measurementsTab = {measurementFormatted, typeMeasurement, expectedMeasurementFormatted, ecartMeasurementFormatted};

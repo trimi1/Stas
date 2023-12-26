@@ -5,4 +5,5 @@ plugins {
 
 dependencies {
     implementation project(':domains')
+    testImplementation 'org.mockito:mockito-core:5.5.0'
 }

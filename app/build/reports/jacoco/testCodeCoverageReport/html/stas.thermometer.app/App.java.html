@@ -37,7 +37,7 @@ import java.util.concurrent.*;
 <span class="nc" id="L37">            Aggregator aggregatorTemperature = new Aggregator();</span>
 <span class="nc" id="L38">            Aggregator aggregatorHumidity = new Aggregator();</span>
 
-<span class="nc" id="L40">            Formater formater = new Formater(/*new String[] {properties.getProperty(&quot;dateTimeFormat&quot;), properties.getProperty(&quot;temperatureFormat&quot;), properties.getProperty(&quot;humidityFormat&quot;)}*/);</span>
+<span class="nc" id="L40">            Formater formater = new Formater();//**CrÃ©er Formater (pr formatter les donnÃ©es)</span>
 <span class="nc" id="L41">            ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));</span>
 <span class="nc" id="L42">            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets</span>
 

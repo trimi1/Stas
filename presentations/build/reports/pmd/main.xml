@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2023-12-25T20:53:16.029">
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2023-12-26T19:52:40.637">
+<file name="C:\PROJET_AI_2023\stas.thermometer\presentations\src\main\java\stas\thermometer\presentations\ThermometerPresenter.java">
+<violation beginline="83" endline="83" begincolumn="35" endcolumn="37" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="stas.thermometer.presentations" class="ThermometerPresenter" method="saveMeasurement" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using Literals in Conditional Statements
+</violation>
+</file>
 </pmd>
