@@ -7,7 +7,7 @@ import stas.thermometer.domains.*;
 
 public class ConfigurationTests {
     @Test
-    public void testCreateConfiguration() {
+    public void Given_ThermometerNamePathBDUserDBPasswordDB_When_CreateConfiguration_Then_ReturnConfigurationWithExpectedValues() {
         Configuration configuration = new Configuration("thermometerName", "pathBD", "userDB", "passwordDB");
         assertNotNull(configuration);
         assertAll("configuration",

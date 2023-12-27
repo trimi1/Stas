@@ -244,7 +244,6 @@ public class AggregatorTests {
         Field field = aggregator.getClass().getDeclaredField("measurements");
         field.setAccessible(true);
 
-        // Créez une liste de mesures simulées initiales
         List<Measurement> initialMeasurements = new ArrayList<>(ramdomMeasurementsSimulated);
 
         //--On remplace la liste de mesures par la liste de mesures simulées initiales
