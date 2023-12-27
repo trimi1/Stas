@@ -22,6 +22,7 @@
     <PkgStyleCop_Analyzers_Unstable Condition=" '$(PkgStyleCop_Analyzers_Unstable)' == '' ">C:\Users\Darda\.nuget\packages\stylecop.analyzers.unstable\1.2.0.507</PkgStyleCop_Analyzers_Unstable>
     <PkgRoslynator_Analyzers Condition=" '$(PkgRoslynator_Analyzers)' == '' ">C:\Users\Darda\.nuget\packages\roslynator.analyzers\4.6.4</PkgRoslynator_Analyzers>
     <PkgMicrosoft_CodeAnalysis_Analyzers Condition=" '$(PkgMicrosoft_CodeAnalysis_Analyzers)' == '' ">C:\Users\Darda\.nuget\packages\microsoft.codeanalysis.analyzers\3.3.4</PkgMicrosoft_CodeAnalysis_Analyzers>
+    <PkgIDisposableAnalyzers Condition=" '$(PkgIDisposableAnalyzers)' == '' ">C:\Users\Darda\.nuget\packages\idisposableanalyzers\4.0.7</PkgIDisposableAnalyzers>
     <PkgBe_HenNi_Analyzers Condition=" '$(PkgBe_HenNi_Analyzers)' == '' ">C:\Users\Darda\.nuget\packages\be.henni.analyzers\1.0.3</PkgBe_HenNi_Analyzers>
     <PkgAvalonia_BuildServices Condition=" '$(PkgAvalonia_BuildServices)' == '' ">C:\Users\Darda\.nuget\packages\avalonia.buildservices\0.0.28</PkgAvalonia_BuildServices>
     <PkgAvalonia Condition=" '$(PkgAvalonia)' == '' ">C:\Users\Darda\.nuget\packages\avalonia\11.0.2</PkgAvalonia>

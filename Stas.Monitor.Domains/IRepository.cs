@@ -3,5 +3,6 @@
 public interface IRepository
 {
     ISet<string> GetThermometerNames();
-    List<Measurement> GetMeasurementsByThermometerName(string thermometerName);
+
+    IList<Measurement>  GetMeasurementsByThermometerName(string thermometerName);
 }

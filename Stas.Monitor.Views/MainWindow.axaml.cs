@@ -19,7 +19,19 @@ public partial class MainWindow : Window, IMainView
 
     public void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements)
     {
+        MeasurementsControl.Items.Clear();
 
+        foreach (var measurement in measurements)
+        {
+            MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
+            MeasurementsControl.Items.Add(measurement);
+        }
+    }
+
+    private void Choices_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        string selectedThermometer = Choices.SelectedItem.ToString();
+        _presenter.PresentMeasurementsForThermometer(selectedThermometer);
     }
 
     public ISet<string> AvailableChoices

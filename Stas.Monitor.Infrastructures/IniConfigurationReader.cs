@@ -29,7 +29,7 @@ public class IniConfigurationReader : IConfigurationReader
     using (StreamReader sr = new StreamReader(new FileStream(filePath, FileMode.Open, FileAccess.Read), Encoding.UTF8))
     {
       string currentSection = "";
-      
+
       while (!sr.EndOfStream)
       {
         string line = sr.ReadLine().Trim();
@@ -45,6 +45,10 @@ public class IniConfigurationReader : IConfigurationReader
         else if (currentSection == "paths")
         {
           ParsePathsSection(line, config.Paths);
+        }
+        else if (currentSection == "dataConnexion")
+        {
+          ParseDataConnexionSection(line, config.DataConnexion);
         }
       }
     }
@@ -71,5 +75,14 @@ public class IniConfigurationReader : IConfigurationReader
       throw new MissingPathException("monitor: missing required properties measurements file path");
     }
     paths.Add(line.Split('=')[1].Trim());
+  }
+
+  private void ParseDataConnexionSection(string line, IList<string> dataConnexion)
+  {
+    if (!line.Contains("="))
+    {
+      throw new MissingPathException("monitor: missing required properties measurements file path");
+    }
+    dataConnexion.Add(line.Split('=')[1].Trim());
   }
 }

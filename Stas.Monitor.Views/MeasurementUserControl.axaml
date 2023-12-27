@@ -9,6 +9,6 @@
     <StackPanel>
         <TextBlock Text="{Binding ValueMeasurement}"></TextBlock>
         <TextBlock Text="{Binding Timestamp}"></TextBlock>
-        <TextBlock Text="Erreur : {Binding GapMeasurement}"></TextBlock>
+        <TextBlock Text="{Binding GapMeasurement, FallbackValue=''}"></TextBlock>
     </StackPanel>
 </UserControl>

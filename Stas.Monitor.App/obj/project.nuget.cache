@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "YrfyoGjg2NsPh2hHvd2nUuGDbdcS8gJA9N6M1Bh+wmL03ZwmLASEeWI+qgifecu+aau+K+j/lhNWWz1ljXr+wg==",
+  "dgSpecHash": "TNjGQDcN3ynJSe0InwSDJdYcc001egWEHfQbaCH825uPgb8oZiLwD/uzTr7EpZRGb0pJt6jdoqWyn2wupjSuXg==",
   "success": true,
   "projectFilePath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.App\\Stas.Monitor.App.csproj",
   "expectedPackageFiles": [
@@ -30,6 +30,7 @@
     "C:\\Users\\Darda\\.nuget\\packages\\harfbuzzsharp.nativeassets.macos\\2.8.2.3\\harfbuzzsharp.nativeassets.macos.2.8.2.3.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\harfbuzzsharp.nativeassets.webassembly\\2.8.2.3\\harfbuzzsharp.nativeassets.webassembly.2.8.2.3.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\harfbuzzsharp.nativeassets.win32\\2.8.2.3\\harfbuzzsharp.nativeassets.win32.2.8.2.3.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\idisposableanalyzers\\4.0.7\\idisposableanalyzers.4.0.7.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.compression.lz4\\1.3.5\\k4os.compression.lz4.1.3.5.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.compression.lz4.streams\\1.3.5\\k4os.compression.lz4.streams.1.3.5.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.hash.xxhash\\1.0.8\\k4os.hash.xxhash.1.0.8.nupkg.sha512",

@@ -7,9 +7,14 @@ namespace Stas.Monitor.Views;
 
 public partial class MeasurementUserControl : UserControl
 {
-  public MeasurementUserControl(MeasurementViewModel measurementViewModel)
-  {
-    InitializeComponent();
-    DataContext = measurementViewModel;
-  }
+    public MeasurementUserControl()
+    {
+        InitializeComponent();
+    }
+
+    public MeasurementUserControl(MeasurementViewModel measurementViewModel)
+    {
+        InitializeComponent();
+        DataContext = measurementViewModel;
+    }
 }

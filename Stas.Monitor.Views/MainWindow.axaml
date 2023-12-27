@@ -1,50 +1,67 @@
+<!-- <Window xmlns="https://github.com/avaloniaui" -->
+<!--         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" -->
+<!--         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" -->
+<!--         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" -->
+<!--         xmlns:views="clr-namespace:Stas.Monitor.Views" -->
+<!--         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450" -->
+<!--         x:Class="Stas.Monitor.Views.MainWindow" -->
+<!--         Title="Stas.Monitor.Views" -->
+<!--         Width="800" -->
+<!--         Height="500"> -->
+<!--     <Grid RowDefinitions="50,*"> -->
+<!--         <StackPanel> -->
+<!--             <TextBlock Text="Thermomètre disponibles :" -->
+<!--                        FontSize="15" -->
+<!--                        Width="300" -->
+<!--                        Padding="3" -->
+<!--                        HorizontalAlignment="Left"/> -->
+<!--             <ComboBox Name="Choices" -->
+<!--                       Width="200" -->
+<!--             ></ComboBox> -->
+<!--         </StackPanel> -->
+<!-- -->
+<!--         <ScrollViewer Grid.Row="1"> -->
+<!--             <ItemsControl Name="MeasurementsControl"> -->
+<!--                 <ItemsControl.ItemTemplate> -->
+<!--                     <DataTemplate> -->
+<!--                         <views:MeasurementUserControl DataContext="{Binding}" /> -->
+<!--                     </DataTemplate> -->
+<!--                 </ItemsControl.ItemTemplate> -->
+<!--             </ItemsControl> -->
+<!--         </ScrollViewer> -->
+<!--     </Grid> -->
+<!-- </Window> -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Stas.Monitor.Views"
+        xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Stas.Monitor.Views.MainWindow"
         Title="Stas.Monitor.Views"
         Width="800"
         Height="500">
-    <Grid RowDefinitions="50,*" ColumnDefinitions="*,*">
-            <StackPanel>
-                 <TextBlock Text="Thermomètre disponibles :"
-                                           FontSize="15"
-                                           Width="300"
-                                           Padding="3"
-                                           HorizontalAlignment="Left"/>
-                 <ComboBox Name="Choices"
-                           Width="200"
-                 ></ComboBox>
-            </StackPanel>
-        
-            <!-- temperatures -->
-            <ScrollViewer Grid.Row="1" Grid.Column="0">
-                <StackPanel Name="TemperatureMeasurements" Height="200" Width="300">
-                    <TextBlock Name="TemperatureMeasurement">fff</TextBlock>
-                </StackPanel>
-            </ScrollViewer>
-            <!-- humidity -->
-            <ScrollViewer Grid.Row="1" Grid.Column="1" Background="DarkKhaki">
-                <StackPanel Name="HumidityMeasurements" Height="200" Width="300">
-                    <TextBlock Name="HumidityMeasurement">fff</TextBlock>
-                </StackPanel>
-            </ScrollViewer>
+    <Grid RowDefinitions="50,*">
+        <StackPanel>
+            <TextBlock Text="Thermomètre disponibles :"
+                       FontSize="15"
+                       Width="300"
+                       Padding="3"
+                       HorizontalAlignment="Left"/>
+            <ComboBox Name="Choices"
+                      Width="200"
+            ></ComboBox>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl Name="MeasurementsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="presentations:MeasurementViewModel">
+                        <views:MeasurementUserControl DataContext="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
-    <!-- <Grid RowDefinitions="*, 48" ColumnDefinitions="128,*" -->
-    <!--       Width="{Binding $parent.Width}"> -->
-    <!--     <StackPanel Grid.Row="0" Grid.Column="0" Margin="5" Background="Aqua"> -->
-    <!--         <TextBlock TextWrapping="Wrap">Panneau pour parier</TextBlock> -->
-    <!--     </StackPanel> -->
-    <!--     <ScrollViewer Grid.Row="0" Grid.Column="1" Margin="5"> -->
-    <!--         <StackPanel Background="Aquamarine"> -->
-    <!--             <TextBlock TextWrapping="Wrap">Panneau des rounds</TextBlock> -->
-    <!--         </StackPanel> -->
-    <!--     </ScrollViewer> -->
-    <!--     <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="5" Background="Chartreuse"> -->
-    <!--         <TextBlock TextWrapping="Wrap">Dernier round</TextBlock> -->
-    <!--     </StackPanel> -->
-    <!--     <ComboBox Name="Choices"></ComboBox> -->
-    <!-- </Grid> -->
 </Window>

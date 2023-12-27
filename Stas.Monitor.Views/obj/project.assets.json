@@ -488,6 +488,9 @@
           }
         }
       },
+      "IDisposableAnalyzers/4.0.7": {
+        "type": "package"
+      },
       "K4os.Compression.LZ4/1.3.5": {
         "type": "package",
         "compile": {
@@ -2233,6 +2236,21 @@
         "runtimes/win-arm64/native/libHarfBuzzSharp.dll",
         "runtimes/win-x64/native/libHarfBuzzSharp.dll",
         "runtimes/win-x86/native/libHarfBuzzSharp.dll"
+      ]
+    },
+    "IDisposableAnalyzers/4.0.7": {
+      "sha512": "Xrn/VABG/JhulJOmHOeOAY4/qafbEyRj3Z6gMeSABT1XCqMe8HnqOvid8gEVJt47VUZ6eD7XpTFLZ1KLyTZgdw==",
+      "type": "package",
+      "path": "idisposableanalyzers/4.0.7",
+      "hasTools": true,
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "analyzers/dotnet/cs/IDisposableAnalyzers.dll",
+        "idisposableanalyzers.4.0.7.nupkg.sha512",
+        "idisposableanalyzers.nuspec",
+        "tools/install.ps1",
+        "tools/uninstall.ps1"
       ]
     },
     "K4os.Compression.LZ4/1.3.5": {
@@ -4919,6 +4937,7 @@
       "Avalonia.Diagnostics >= 11.0.2",
       "Avalonia.Fonts.Inter >= 11.0.2",
       "Avalonia.Themes.Fluent >= 11.0.2",
+      "IDisposableAnalyzers >= 4.0.7",
       "Microsoft.CodeAnalysis.CSharp.Scripting >= 4.7.0",
       "Roslynator.Analyzers >= 4.6.4",
       "Serilog >= 3.1.0-dev-02078",
@@ -4987,6 +5006,12 @@
           "Avalonia.Themes.Fluent": {
             "target": "Package",
             "version": "[11.0.2, )"
+          },
+          "IDisposableAnalyzers": {
+            "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+            "suppressParent": "All",
+            "target": "Package",
+            "version": "[4.0.7, )"
           },
           "Microsoft.CodeAnalysis.CSharp.Scripting": {
             "target": "Package",

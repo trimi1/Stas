@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -17,8 +16,8 @@ namespace Stas.Monitor.App;
 public partial class App : Application
 {
     private MainWindow? _mainWindow;
-    private Configuration _config;
-    private MainPresenter _mainPresenter;
+    private Configuration? _config;
+    private MainPresenter? _mainPresenter;
 
     public override void Initialize()
     {
@@ -28,7 +27,7 @@ public partial class App : Application
             .WriteTo.Console()
             .CreateLogger();
 
-        Log.Logger = log; // Définit le log dans un singleton (Beurk)
+        Log.Logger = log;
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -72,6 +71,8 @@ public partial class App : Application
         // CsvReader readCsv = new CsvReader();
         // Queue<Measurement> measurements = readCsv.ReadMeasurements(_config.getPath("mesures.csv"));
         // Queue<Alert> alerts = readCsv.ReadAlerts(_config.getPath("alertes.csv"));
+
+        //appellé
 
         string selectedThermometer = _mainWindow.SelectedThermometer();
 

@@ -16,17 +16,17 @@ public class MainPresenter
     }
     public void PresentMeasurementsForThermometer(string thermometerName)
     {
-        List<Measurement> measurements = _repository.GetMeasurementsByThermometerName(thermometerName);
+        var measurements = _repository.GetMeasurementsByThermometerName(thermometerName);
         foreach (var measurementType in measurements.Select(m => m.TypeMeasurement).Distinct())
         {
-            List<MeasurementViewModel> measurementsOfType = measurements
+            var measurementsOfType = measurements
                 .Where(m => m.TypeMeasurement == measurementType)
                 .Select(m => new MeasurementViewModel
                 {
                     TypeMeasurement = m.TypeMeasurement,
                     ValueMeasurement = m.ValueMeasurement,
                     Timestamp = m.Timestamp,
-                    GapMeasurement = m.GapMeasurement
+                    GapMeasurement = m.GapMeasurement != null ? "Erreur : " + m.GapMeasurement : null
                 })
                 .ToList();
             _view.DisplayMeasurements(measurementType, measurementsOfType);
