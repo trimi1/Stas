@@ -53,6 +53,13 @@ public partial class MainWindow : Window, IMainView
 
     public string SelectedThermometer()
     {
-        return Choices.SelectedItem.ToString();
+        if (Choices.SelectedItem is ListBoxItem selectedItem)
+        {
+            return selectedItem.Content.ToString();
+        }
+        else
+        {
+            return "SelectedThermometer() -> AUCUN THERMOMETRE SELECTIONNE";
+        }
     }
 }

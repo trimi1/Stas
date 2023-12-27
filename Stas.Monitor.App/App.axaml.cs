@@ -42,7 +42,7 @@ public partial class App : Application
                 IniConfigurationReader readConfig = new IniConfigurationReader();
                 _config = readConfig.ReadIni(path);
 
-                string connectionString = $"Server={_config.DataConnexion[0]};User={_config.DataConnexion[1]};Password={_config.DataConnexion[2]};Port=3306;";
+                string connectionString = $"Server={_config.DataConnexion[0]};User={_config.DataConnexion[1]};Password={_config.DataConnexion[2]};Port=13306;";
                 IRepository repository = new Repository(connectionString);
 
                 _mainPresenter = new MainPresenter(_mainWindow, _config, repository);
@@ -72,7 +72,6 @@ public partial class App : Application
         // Queue<Measurement> measurements = readCsv.ReadMeasurements(_config.getPath("mesures.csv"));
         // Queue<Alert> alerts = readCsv.ReadAlerts(_config.getPath("alertes.csv"));
 
-        //appellé
 
         string selectedThermometer = _mainWindow.SelectedThermometer();
 

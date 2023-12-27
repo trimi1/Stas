@@ -46,7 +46,7 @@ public class IniConfigurationReader : IConfigurationReader
         {
           ParsePathsSection(line, config.Paths);
         }
-        else if (currentSection == "dataConnexion")
+        else if (currentSection == "ConnexionDATA")
         {
           ParseDataConnexionSection(line, config.DataConnexion);
         }
