@@ -15,6 +15,7 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
     private final List<Probe> probes;
     private final IRepository repository;
     private int currentProbeIndex = 0;
+    private static final double GAP_MEASUREMENT_ZERO = 0.0;
 
     public ThermometerPresenter(ThermometerView view, Formater formater, IRepository repository, List<Probe> probes) {
         this.view = view;
@@ -80,7 +81,7 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
             String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();
             LocalDateTime dateTime = measurementAndAlert.measurement().dateTime();
             double gapMeasurement = measurementAndAlert.gapMeasurement();
-            if (gapMeasurement != 0.0) {
+            if (gapMeasurement != GAP_MEASUREMENT_ZERO) {
                 String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurementAndAlert);
                 String ecartMeasurementFormatted = getGapMeasurementFormatted(measurementAndAlert);
                 String[] measurementsTab = {measurementFormatted, typeMeasurement, expectedMeasurementFormatted, ecartMeasurementFormatted};
