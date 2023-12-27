@@ -406,7 +406,7 @@ public class ThermometerPresenterTests {
         Formater formaterMocked = mock(Formater.class);
         FunctionalFormater functionalFormaterMocked = mock(FunctionalFormater.class);
         when(formaterMocked.getFormatter(Double.class)).thenReturn(functionalFormaterMocked);
-        when(formaterMocked.getFormatter(LocalDateTime.class)).thenReturn(functionalFormaterMocked); // Ajoutez cette ligne
+        when(formaterMocked.getFormatter(LocalDateTime.class)).thenReturn(functionalFormaterMocked);
         IRepository repositoryMocked = mock(IRepository.class);
         Probe probeMocked = mock(Probe.class);
         ThermometerData thermometerDataMocked = mock(ThermometerData.class);
@@ -424,7 +424,7 @@ public class ThermometerPresenterTests {
         when(measurementAndAlertMocked.gapMeasurement()).thenReturn(0.0);
 
         when(functionalFormaterMocked.format(any(String.class), any(Double.class))).thenReturn("40,00°");
-        when(functionalFormaterMocked.format(any(String.class), any(LocalDateTime.class))).thenReturn("01/01/2022 12:00:00"); // Ajoutez cette ligne
+        when(functionalFormaterMocked.format(any(String.class), any(LocalDateTime.class))).thenReturn("01/01/2022 12:00:00");
 
         // Act
         thermometerPresenter.onNext(measurementAndAlertMocked);

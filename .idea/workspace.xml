@@ -6,10 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="9e946491-7157-4384-a961-e50dbb9bb62a" name="Changes" comment="it3_FINAL_V1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/AggregatorTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/AggregatorTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ConfigurationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ConfigurationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ProbeTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/test/java/stas/thermometer/ProbeTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/src/test/java/stas/thermometer/ThermometerPresenterTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/test/java/stas/thermometer/ThermometerPresenterTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -601,7 +599,7 @@
       <workItem from="1703599521306" duration="106000" />
       <workItem from="1703600008003" duration="29299000" />
       <workItem from="1703674392011" duration="8684000" />
-      <workItem from="1703684866099" duration="8837000" />
+      <workItem from="1703684866099" duration="9390000" />
     </task>
     <task id="LOCAL-00001" summary="YEAAAAAAH !!!!!">
       <option name="closed" value="true" />
@@ -955,7 +953,23 @@
       <option name="project" value="LOCAL" />
       <updated>1703698377867</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703698803036</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1703698803036</updated>
+    </task>
+    <task id="LOCAL-00046" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703698859230</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1703698859230</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -59,7 +59,6 @@ public class ProbeTests {
     // testé si changeMeasurement() modifie la valeur de valeurAjoutTemp avec temperature
     @Test
     public void GivenTemperatureProbe_WhenChangeMeasurementPlusMinus_ThenValeurAjoutTempIncreased() throws Exception {
-        //sans utiliser de mock
         // Arrange
         probe = new Probe(thermometerDataTemperature);
         Field field = probe.getClass().getDeclaredField("valeurAjoutTemp");
@@ -76,7 +75,6 @@ public class ProbeTests {
     // testé si changeMeasurement() modifie la valeur de valeurAjoutTemp avec humidité
     @Test
     public void GivenHumidityProbe_WhenChangeMeasurementPlusMinus_ThenValeurAjoutTempIncreased() throws Exception {
-        //sans utiliser de mock
         // Arrange
         probe = new Probe(thermometerDataHumidity);
         Field field = probe.getClass().getDeclaredField("valeurAjoutTemp");
@@ -104,10 +102,6 @@ public class ProbeTests {
         probe.refresh();
 
         // Assert
-        //mettre une plage de +-0.05 pour la valeur attendue
         verify(mockSubscriber, times(1)).onNext(argThat(measurement -> measurement.measurementValue() >= expectedMeasurement.measurementValue() - 0.05 && measurement.measurementValue() <= expectedMeasurement.measurementValue() + 0.05));
     }
-
-
-
 }
