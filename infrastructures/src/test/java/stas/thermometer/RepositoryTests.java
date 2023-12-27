@@ -126,7 +126,7 @@ public class RepositoryTests {
     // testé si isThermometerInDB() retourne true si le thermomètre est déjà dans la base de données (NE PAS CHANGER L'ORDRE DES TESTES, CELUI-CI DOIT ÊTRE LE PREMIER car il prends 1000 ans à se terminer sans raison apparente)
     @Test
     @Order(1)
-    public void ShouldReturnTrue_When_ThermometerIsAlreadyInDB() throws UnableToInsertDataException {
+    public void ShouldReturnTrue_When_ThermometerIsAlreadyInDB() {
         // Arrange
         createTables("thermometers");
         Repository repository = new Repository(connectionDB, "thermometerOne");
@@ -173,8 +173,6 @@ public class RepositoryTests {
                     }
                 }
             } catch (SQLException e) {e.printStackTrace();}
-
-            //
         } catch (Exception e) {
             fail("Derby : Erreur lors de l'insertion du thermomètre dans la base de données.\n");
         }
@@ -243,8 +241,6 @@ public class RepositoryTests {
         createTables("measurements");
         createTables("alerts");
         Repository repository = new Repository(connectionDB, "thermometerOne");
-        //MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(dateTime));
-        //AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[2], measurementsAndAlertTab[3], measurementsAndAlertTab[4]);
         String[] measurementsAndAlertTab = {"humidité", "50%", "10%", "40%", "alerte"};
         MeasurementDTO actualMeasurementDTOFromDB = null;
         AlertDTO actualAlertDTOFromDB = null;
@@ -361,8 +357,6 @@ public class RepositoryTests {
         createTables("alerts");
         Repository repository = new Repository(connectionDB, null);
         int actualRowsAffected = 0;
-        //MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(dateTime));
-        //AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[2], measurementsAndAlertTab[3], measurementsAndAlertTab[4]);
         String[] measurementsAndAlertTab = {"humidité", "50%", "10%", "40%", "alerte"};
 
         // Act
