@@ -32,6 +32,6 @@ public class ConsoleThermometerView implements ThermometerView {
 
     @Override
     public void displayProbeName(String probeName) {
-        System.out.printf("SONDE %s RELATIVE SELECTIONNEE\n", probeName);
+        System.out.printf("SONDE %s RELATIVE SELECTIONNEE\n", probeName.toUpperCase());
     }
 }
