@@ -1,4 +1,4 @@
-Wed Dec 27 17:13:58 CET 2023 Thread[Test worker,5,main] Cleanup action starting
+Wed Dec 27 17:21:21 CET 2023 Thread[Test worker,5,main] Cleanup action starting
 java.sql.SQLException: Database '../WrongUrlTest' not found.
 	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source)
 	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source)
@@ -17,11 +17,11 @@ java.sql.SQLException: Database '../WrongUrlTest' not found.
 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:681)
 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:229)
 	at stas.thermometer.infrastructures.ConnectionDB.<init>(ConnectionDB.java:22)
-	at stas.thermometer.ConnectionDBTests.lambda$ShouldThrowException_When_ConnectionIsIncorrect$0(ConnectionDBTests.java:57)
+	at stas.thermometer.ConnectionDBTests.lambda$ShouldThrowException_When_ConnectionIsIncorrect$0(ConnectionDBTests.java:56)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
 	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3083)
-	at stas.thermometer.ConnectionDBTests.ShouldThrowException_When_ConnectionIsIncorrect(ConnectionDBTests.java:57)
+	at stas.thermometer.ConnectionDBTests.ShouldThrowException_When_ConnectionIsIncorrect(ConnectionDBTests.java:56)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -132,11 +132,11 @@ ERROR XJ004: Database '../WrongUrlTest' not found.
 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:681)
 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:229)
 	at stas.thermometer.infrastructures.ConnectionDB.<init>(ConnectionDB.java:22)
-	at stas.thermometer.ConnectionDBTests.lambda$ShouldThrowException_When_ConnectionIsIncorrect$0(ConnectionDBTests.java:57)
+	at stas.thermometer.ConnectionDBTests.lambda$ShouldThrowException_When_ConnectionIsIncorrect$0(ConnectionDBTests.java:56)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
 	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3083)
-	at stas.thermometer.ConnectionDBTests.ShouldThrowException_When_ConnectionIsIncorrect(ConnectionDBTests.java:57)
+	at stas.thermometer.ConnectionDBTests.ShouldThrowException_When_ConnectionIsIncorrect(ConnectionDBTests.java:56)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -225,8 +225,8 @@ ERROR XJ004: Database '../WrongUrlTest' not found.
 ============= end nested exception, level (1) ===========
 Cleanup action completed
 ----------------------------------------------------------------
-Wed Dec 27 17:13:58 CET 2023:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-018c-ac0d-da38-00000d1b61e8 
+Wed Dec 27 17:21:22 CET 2023:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-018c-ac14-9ef4-00000d1c9ee0 
 on database directory C:\PROJET_AI_2023\stas.thermometer\derbyStasTest with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5e2de80c 
 Loaded from file:/C:/Users/Darda/.gradle/caches/modules-2/files-2.1/org.apache.derby/derby/10.14.2.0/7efad40ef52fbb1f08142f07a83b42d29e47d8ce/derby-10.14.2.0.jar
 java.vendor=Oracle Corporation

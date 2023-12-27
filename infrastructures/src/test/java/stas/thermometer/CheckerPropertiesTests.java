@@ -13,7 +13,7 @@ public class CheckerPropertiesTests {
     //|||||||||\\**--**--**--CAS DÉGRADÉS--**--**--**//|||||||||\\
     // testé si checkRequiredProperties() retourne MissingPropertyException quand le fichier de configuration ne contient pas les propriétés requises
     @Test
-public void ShouldThrowMissingPropertyException_When_FileDoesNotContainRequiredProperties() throws MissingPropertyException {
+public void ShouldThrowMissingPropertyException_When_FileDoesNotContainRequiredProperties() {
         // Arrange
         Properties properties = new Properties();
         properties.setProperty("path", "jdbc:mysql://testets");

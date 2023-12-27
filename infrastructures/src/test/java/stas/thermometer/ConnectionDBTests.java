@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import stas.thermometer.domains.Configuration;
 import stas.thermometer.domains.my_exceptions.WrongConnectionException;
 import stas.thermometer.infrastructures.ConnectionDB;
-import stas.thermometer.infrastructures.Repository;
 
 import java.lang.reflect.Field;
 import java.sql.Connection;
@@ -52,7 +51,7 @@ public class ConnectionDBTests {
     //|||||||||\\**--**--**--CAS DÉGRADÉS--**--**--**//|||||||||\\
     // testé si ConnectionDB lance bien une exception si la connexion à la base de données est incorrecte
     @Test
-    public void ShouldThrowException_When_ConnectionIsIncorrect() throws WrongConnectionException, SQLException {
+    public void ShouldThrowException_When_ConnectionIsIncorrect(){
         // Assert
         assertThrows(WrongConnectionException.class, () -> new ConnectionDB(new Configuration("thermometerOne", "jdbc:derby:../WrongUrlTest", "usertest", "1111")));
     }
