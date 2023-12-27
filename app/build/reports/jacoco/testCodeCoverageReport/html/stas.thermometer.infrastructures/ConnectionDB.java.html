@@ -14,46 +14,46 @@ un message Â« stas thermometer : unable to connect to the database Â»*/
     private Connection conn;
     private final Configuration configuration;
 
-<span class="nc" id="L17">    private static final Logger LOG = LogManager.getLogger(ConnectionDB.class.getName());</span>
+<span class="fc" id="L17">    private static final Logger LOG = LogManager.getLogger(ConnectionDB.class.getName());</span>
 
-<span class="nc" id="L19">    public ConnectionDB(Configuration configuration) throws WrongConnectionException {</span>
-<span class="nc" id="L20">        this.configuration = configuration;</span>
+<span class="fc" id="L19">    public ConnectionDB(Configuration configuration) throws WrongConnectionException {</span>
+<span class="fc" id="L20">        this.configuration = configuration;</span>
         try {
-<span class="nc" id="L22">            this.conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
-<span class="nc" id="L23">            throwExceptionWrongConnection();</span>
+<span class="fc" id="L22">            this.conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
+<span class="fc" id="L23">            throwExceptionWrongConnection();</span>
         }
-<span class="nc" id="L25">        catch (SQLException ex) {</span>
-<span class="nc" id="L26">            LOG.error(&quot;Dev : SQLException: \n&quot; + ex.getMessage());</span>
-<span class="nc" id="L27">            throw new WrongConnectionException();</span>
-<span class="nc" id="L28">        }</span>
-<span class="nc" id="L29">    }</span>
+<span class="fc" id="L25">        catch (SQLException ex) {</span>
+<span class="fc" id="L26">            LOG.error(&quot;Dev : SQLException: \n&quot; + ex.getMessage());</span>
+<span class="fc" id="L27">            throw new WrongConnectionException();</span>
+<span class="fc" id="L28">        }</span>
+<span class="fc" id="L29">    }</span>
 
     public Connection getConnection() {
         try {
-<span class="nc bnc" id="L33" title="All 6 branches missed.">            if (conn == null || conn.isClosed() || !conn.isValid(1)) {</span>
-<span class="nc" id="L34">                conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
+<span class="pc bpc" id="L33" title="2 of 6 branches missed.">            if (conn == null || conn.isClosed() || !conn.isValid(1)) {</span>
+<span class="fc" id="L34">                conn = DriverManager.getConnection(configuration.pathBD(), configuration.userDB(), configuration.passwordDB());</span>
             }
 <span class="nc" id="L36">        } catch (SQLException ex) {</span>
 <span class="nc" id="L37">            LOG.error(&quot;Dev : SQLException: \n&quot; + ex.getMessage());</span>
-<span class="nc" id="L38">        }</span>
-<span class="nc" id="L39">        return conn;</span>
+<span class="fc" id="L38">        }</span>
+<span class="fc" id="L39">        return conn;</span>
     }
 
     private void throwExceptionWrongConnection() throws SQLException {
-<span class="nc bnc" id="L43" title="All 6 branches missed.">        if (conn == null || conn.isClosed() || !conn.isValid(1)) {</span>
+<span class="pc bpc" id="L43" title="3 of 6 branches missed.">        if (conn == null || conn.isClosed() || !conn.isValid(1)) {</span>
 <span class="nc" id="L44">            throw new SQLException(&quot;Dev : ConnectionDB encountered a problem\n&quot;);</span>
         }
-<span class="nc" id="L46">    }</span>
+<span class="fc" id="L46">    }</span>
 
     public void closeConnection() {
         try {
-<span class="nc bnc" id="L50" title="All 4 branches missed.">            if (conn != null &amp;&amp; !conn.isClosed()) {</span>
-<span class="nc" id="L51">                conn.close();</span>
+<span class="pc bpc" id="L50" title="2 of 4 branches missed.">            if (conn != null &amp;&amp; !conn.isClosed()) {</span>
+<span class="fc" id="L51">                conn.close();</span>
             }
 <span class="nc" id="L53">        } catch (SQLException ex) {</span>
 <span class="nc" id="L54">            LOG.error(&quot;Dev : SQLException: \n&quot; + ex.getMessage());</span>
-<span class="nc" id="L55">        }</span>
-<span class="nc" id="L56">    }</span>
+<span class="fc" id="L55">        }</span>
+<span class="fc" id="L56">    }</span>
 }
 
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

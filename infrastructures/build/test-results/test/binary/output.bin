@@ -1,0 +1,14 @@
+f15:28:57.286 [Test worker] ERROR stas.thermometer.infrastructures.ConnectionDB - Dev : SQLException: 
+'Database '../WrongUrlTest' not found.
+P15:28:59.139 [Test worker] ERROR stas.thermometer.infrastructures.Repository - 
+UDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.
+
+P15:28:59.144 [Test worker] ERROR stas.thermometer.infrastructures.Repository - 
+=Dev : Erreur lors de l'insertion dans la table measurements.
+
+P15:28:59.233 [Test worker] ERROR stas.thermometer.infrastructures.Repository - 
+UDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.
+
+P15:28:59.237 [Test worker] ERROR stas.thermometer.infrastructures.Repository - 
+IDev : Erreur lors de l'insertion dans la table measurements et/ou alert.
+

@@ -72,9 +72,9 @@ import java.util.concurrent.*;
     private static ThermometerData[] setupThermometerData(Properties properties) throws MissingPropertyException {
 <span class="nc" id="L73">        ThermometerData[] thermometerData = new ThermometerData[2];</span>
 
-<span class="nc" id="L75">        readJalons readJalons = new readJalons();//**Lire les jalons et les ajouter aux listes respectives</span>
-<span class="nc" id="L76">        List&lt;Double&gt; temperatureJalons = readJalons.readJalonsAddToList(properties , &quot;j&quot;);</span>
-<span class="nc" id="L77">        List&lt;Double&gt; humidityJalons = readJalons.readJalonsAddToList(properties, &quot;h&quot;);</span>
+<span class="nc" id="L75">        JalonsManager jalonsManager = new JalonsManager();//**Lire les jalons et les ajouter aux listes respectives</span>
+<span class="nc" id="L76">        List&lt;Double&gt; temperatureJalons = jalonsManager.readJalonsAddToList(properties , &quot;j&quot;);</span>
+<span class="nc" id="L77">        List&lt;Double&gt; humidityJalons = jalonsManager.readJalonsAddToList(properties, &quot;h&quot;);</span>
 
 <span class="nc" id="L79">        String[] temperatureFormats = {properties.getProperty(&quot;dateTimeFormat&quot;), properties.getProperty(&quot;temperatureFormat&quot;)};</span>
 <span class="nc" id="L80">        String[] humidityFormats = {properties.getProperty(&quot;dateTimeFormat&quot;), properties.getProperty(&quot;humidityFormat&quot;)};</span>

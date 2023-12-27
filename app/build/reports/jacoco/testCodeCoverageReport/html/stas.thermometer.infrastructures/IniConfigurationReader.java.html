@@ -10,9 +10,9 @@ import java.util.Properties;
 public class IniConfigurationReader implements ConfigurationReader {
     private final File filePath;
 
-<span class="nc" id="L13">    public IniConfigurationReader(String configFilePath) {</span>
-<span class="nc" id="L14">        this.filePath =  new File(configFilePath);</span>
-<span class="nc" id="L15">    }</span>
+<span class="fc" id="L13">    public IniConfigurationReader(String configFilePath) {</span>
+<span class="fc" id="L14">        this.filePath =  new File(configFilePath);</span>
+<span class="fc" id="L15">    }</span>
 
     /**
      * Permet de lire le fichier de configuration
@@ -20,16 +20,16 @@ public class IniConfigurationReader implements ConfigurationReader {
      */
     @Override
     public Properties readConfigProperties() throws IOException, ConfigurationFileNotFoundException, MissingPropertyException {
-<span class="nc bnc" id="L23" title="All 2 branches missed.">        if (!this.filePath.exists()) {</span>
-<span class="nc" id="L24">            throw new ConfigurationFileNotFoundException();</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (!this.filePath.exists()) {</span>
+<span class="fc" id="L24">            throw new ConfigurationFileNotFoundException();</span>
         }
 
-<span class="nc" id="L27">        propertiesManip propertiesManip = new propertiesManip();</span>
-<span class="nc" id="L28">        Properties properties = propertiesManip.loadPropertiesFromFile(this.filePath);</span>
+<span class="fc" id="L27">        PropertiesManager propertiesManager = new PropertiesManager();</span>
+<span class="fc" id="L28">        Properties properties = propertiesManager.loadPropertiesFromFile(this.filePath);</span>
 
-<span class="nc" id="L30">        checkerProperties checkerProperties = new checkerProperties();</span>
-<span class="nc" id="L31">        checkerProperties.checkRequiredProperties(properties);</span>
-<span class="nc" id="L32">        return properties;</span>
+<span class="fc" id="L30">        CheckerProperties checkerProperties = new CheckerProperties();</span>
+<span class="fc" id="L31">        checkerProperties.checkRequiredProperties(properties);</span>
+<span class="fc" id="L32">        return properties;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

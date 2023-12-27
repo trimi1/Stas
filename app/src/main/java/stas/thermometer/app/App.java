@@ -72,9 +72,9 @@ public class App {
     private static ThermometerData[] setupThermometerData(Properties properties) throws MissingPropertyException {
         ThermometerData[] thermometerData = new ThermometerData[2];
 
-        readJalons readJalons = new readJalons();//**Lire les jalons et les ajouter aux listes respectives
-        List<Double> temperatureJalons = readJalons.readJalonsAddToList(properties , "j");
-        List<Double> humidityJalons = readJalons.readJalonsAddToList(properties, "h");
+        JalonsManager jalonsManager = new JalonsManager();//**Lire les jalons et les ajouter aux listes respectives
+        List<Double> temperatureJalons = jalonsManager.readJalonsAddToList(properties , "j");
+        List<Double> humidityJalons = jalonsManager.readJalonsAddToList(properties, "h");
 
         String[] temperatureFormats = {properties.getProperty("dateTimeFormat"), properties.getProperty("temperatureFormat")};
         String[] humidityFormats = {properties.getProperty("dateTimeFormat"), properties.getProperty("humidityFormat")};

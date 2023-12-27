@@ -24,10 +24,10 @@ public class IniConfigurationReader implements ConfigurationReader {
             throw new ConfigurationFileNotFoundException();
         }
 
-        propertiesManip propertiesManip = new propertiesManip();
-        Properties properties = propertiesManip.loadPropertiesFromFile(this.filePath);
+        PropertiesManager propertiesManager = new PropertiesManager();
+        Properties properties = propertiesManager.loadPropertiesFromFile(this.filePath);
 
-        checkerProperties checkerProperties = new checkerProperties();
+        CheckerProperties checkerProperties = new CheckerProperties();
         checkerProperties.checkRequiredProperties(properties);
         return properties;
     }
