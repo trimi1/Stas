@@ -24,11 +24,11 @@ public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&g
 <span class="fc" id="L24">        this.probes = probes;</span>
 <span class="fc" id="L25">    }</span>
 
-    private Probe getCurrentProbe() {
+    private Probe getCurrentProbeFromIndex() {
 <span class="fc" id="L28">        return probes.get(currentProbeIndex);</span>
     }
 
-    private Probe getCurrentProbeForMeasurement(MeasurementAndAlert measurementAndAlert){
+    private Probe getProbeByMeasurementType(MeasurementAndAlert measurementAndAlert){
 <span class="fc" id="L32">        return probes.stream().filter(probe -&gt; probe.getThermometerData().typeMeasurement().equals(measurementAndAlert.measurement().typeMeasurement())).findFirst().get();</span>
     }
 
@@ -44,19 +44,19 @@ public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&g
 <span class="fc" id="L44">    }</span>
 
     public String getMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-<span class="fc" id="L47">        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
+<span class="fc" id="L47">        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
 <span class="fc" id="L48">        return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().measurementValue());</span>
     }
     public String getDateTimeFormatted(MeasurementAndAlert measurementAndAlert){
-<span class="fc" id="L51">        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getDateTimeFormat();</span>
+<span class="fc" id="L51">        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getDateTimeFormat();</span>
 <span class="fc" id="L52">        return formater.getFormatter(LocalDateTime.class).format(format, measurementAndAlert.measurement().dateTime());</span>
     }
     public String getExpectedMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-<span class="fc" id="L55">        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
+<span class="fc" id="L55">        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
 <span class="fc" id="L56">        return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().expectedMeasurement());</span>
     }
     public String getGapMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-<span class="fc" id="L59">        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
+<span class="fc" id="L59">        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();</span>
 <span class="fc" id="L60">        return formater.getFormatter(Double.class).format(format, measurementAndAlert.gapMeasurement());</span>
     }
 
@@ -66,7 +66,7 @@ public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&g
 <span class="fc" id="L66">        String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();</span>
 
 <span class="fc" id="L68">        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);</span>
-<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().typeMeasurement().equals(&quot;temperature&quot;)) {view.displayOutput(&quot;|-------------------------------------------------------------------|&quot;);}</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (getProbeByMeasurementType(measurementAndAlert).equals(probes.get(0))) {view.displayOutput(&quot;|-------------------------------------------------------------------|&quot;);}</span>
 <span class="fc" id="L70">        view.displayAverageMeasurement(measurementViewModel);</span>
 <span class="fc" id="L71">    }</span>
 
@@ -85,7 +85,7 @@ public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&g
 <span class="fc" id="L85">                String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurementAndAlert);</span>
 <span class="fc" id="L86">                String ecartMeasurementFormatted = getGapMeasurementFormatted(measurementAndAlert);</span>
 <span class="fc" id="L87">                String[] measurementsTab = {measurementFormatted, typeMeasurement, expectedMeasurementFormatted, ecartMeasurementFormatted};</span>
-<span class="fc" id="L88">                saveMeasurementWithAlert(getCurrentProbeForMeasurement(measurementAndAlert), dateTime, measurementsTab, gapMeasurement);</span>
+<span class="fc" id="L88">                saveMeasurementWithAlert(getProbeByMeasurementType(measurementAndAlert), dateTime, measurementsTab, gapMeasurement);</span>
 <span class="fc" id="L89">            } else {</span>
 <span class="fc" id="L90">                repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);</span>
             }
@@ -160,11 +160,11 @@ public class ThermometerPresenter implements Subscriber&lt;MeasurementAndAlert&g
 <span class="fc" id="L160">    }</span>
 
     private void raiseMeasurement() {
-<span class="fc" id="L163">        getCurrentProbe().changeMeasurement('+');</span>
+<span class="fc" id="L163">        getCurrentProbeFromIndex().changeMeasurement('+');</span>
 <span class="fc" id="L164">    }</span>
 
     private void mitigateMeasurement() {
-<span class="fc" id="L167">        getCurrentProbe().changeMeasurement('-');</span>
+<span class="fc" id="L167">        getCurrentProbeFromIndex().changeMeasurement('-');</span>
 <span class="fc" id="L168">    }</span>
 
     private void switchProbe() {

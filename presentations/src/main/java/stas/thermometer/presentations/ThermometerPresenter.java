@@ -24,11 +24,11 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
         this.probes = probes;
     }
 
-    private Probe getCurrentProbe() {
+    private Probe getCurrentProbeFromIndex() {
         return probes.get(currentProbeIndex);
     }
 
-    private Probe getCurrentProbeForMeasurement(MeasurementAndAlert measurementAndAlert){
+    private Probe getProbeByMeasurementType(MeasurementAndAlert measurementAndAlert){
         return probes.stream().filter(probe -> probe.getThermometerData().typeMeasurement().equals(measurementAndAlert.measurement().typeMeasurement())).findFirst().get();
     }
 
@@ -44,19 +44,19 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
     }
 
     public String getMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
+        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().measurementValue());
     }
     public String getDateTimeFormatted(MeasurementAndAlert measurementAndAlert){
-        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getDateTimeFormat();
+        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getDateTimeFormat();
         return formater.getFormatter(LocalDateTime.class).format(format, measurementAndAlert.measurement().dateTime());
     }
     public String getExpectedMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
+        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.measurement().expectedMeasurement());
     }
     public String getGapMeasurementFormatted(MeasurementAndAlert measurementAndAlert){
-        String format = getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().getMeasurementFormat();
+        String format = getProbeByMeasurementType(measurementAndAlert).getThermometerData().getMeasurementFormat();
         return formater.getFormatter(Double.class).format(format, measurementAndAlert.gapMeasurement());
     }
 
@@ -66,7 +66,7 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
         String typeMeasurement = measurementAndAlert.measurement().typeMeasurement();
 
         MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
-        if (getCurrentProbeForMeasurement(measurementAndAlert).getThermometerData().typeMeasurement().equals("temperature")) {view.displayOutput("|-------------------------------------------------------------------|");}
+        if (getProbeByMeasurementType(measurementAndAlert).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
         view.displayAverageMeasurement(measurementViewModel);
     }
 
@@ -85,7 +85,7 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
                 String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurementAndAlert);
                 String ecartMeasurementFormatted = getGapMeasurementFormatted(measurementAndAlert);
                 String[] measurementsTab = {measurementFormatted, typeMeasurement, expectedMeasurementFormatted, ecartMeasurementFormatted};
-                saveMeasurementWithAlert(getCurrentProbeForMeasurement(measurementAndAlert), dateTime, measurementsTab, gapMeasurement);
+                saveMeasurementWithAlert(getProbeByMeasurementType(measurementAndAlert), dateTime, measurementsTab, gapMeasurement);
             } else {
                 repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);
             }
@@ -160,11 +160,11 @@ public class ThermometerPresenter implements Subscriber<MeasurementAndAlert>{
     }
 
     private void raiseMeasurement() {
-        getCurrentProbe().changeMeasurement('+');
+        getCurrentProbeFromIndex().changeMeasurement('+');
     }
 
     private void mitigateMeasurement() {
-        getCurrentProbe().changeMeasurement('-');
+        getCurrentProbeFromIndex().changeMeasurement('-');
     }
 
     private void switchProbe() {

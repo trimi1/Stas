@@ -17,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class ThermometerPresenterTests {
-    //-*-*-*-*-TEST SUR getCurrentProbe() et getCurrentProbeForMeasurement()-*-*-*-*-*-\\
+    //-*-*-*-*-TEST SUR getCurrentProbeFromIndex() et getProbeByMeasurementType()-*-*-*-*-*-\\
     // testé si getCurrentProbe() retourne la sonde courante
     @Test
-    public void ShouldReturnCurrentProbe_When_GetCurrentProbeIsCalled() throws NoSuchFieldException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
+    public void ShouldReturnCurrentProbe_When_GetCurrentProbeFromIndexIsCalled() throws NoSuchFieldException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
         // Arrange
         ThermometerView viewMocked = mock(ThermometerView.class);
         Formater formaterMocked = mock(Formater.class);
@@ -33,11 +33,11 @@ public class ThermometerPresenterTests {
         currentProbeIndexField.setAccessible(true);
         currentProbeIndexField.set(thermometerPresenter, 1);
 
-        Method getCurrentProbeMethod = thermometerPresenter.getClass().getDeclaredMethod("getCurrentProbe");
-        getCurrentProbeMethod.setAccessible(true);
+        Method getCurrentProbeFromIndexMethod = thermometerPresenter.getClass().getDeclaredMethod("getCurrentProbeFromIndex");
+        getCurrentProbeFromIndexMethod.setAccessible(true);
 
         // Act
-        Probe currentProbe = (Probe) getCurrentProbeMethod.invoke(thermometerPresenter);
+        Probe currentProbe = (Probe) getCurrentProbeFromIndexMethod.invoke(thermometerPresenter);
 
         // Assert
         assertEquals(probeHumidityMocked, currentProbe);
@@ -45,7 +45,7 @@ public class ThermometerPresenterTests {
 
     // testé si getCurrentProbeForMeasurement() retourne la sonde courante par rapport à la mesure sur base du type de mesure
     @Test
-    public void ShouldReturnCurrentProbeForMeasurement_When_GetCurrentProbeForMeasurementIsCalled() throws Exception {
+    public void ShouldReturnCurrentProbeForMeasurement_When_GetProbeByMeasurementTypeIsCalled() throws Exception {
         // Arrange
         ThermometerView viewMocked = mock(ThermometerView.class);
         Formater formaterMocked = mock(Formater.class);
@@ -72,11 +72,11 @@ public class ThermometerPresenterTests {
         when(measurementMocked.typeMeasurement()).thenReturn("humidité");
         when(measurementAndAlertMocked.measurement()).thenReturn(measurementMocked);
 
-        Method getCurrentProbeForMeasurementMethod = thermometerPresenter.getClass().getDeclaredMethod("getCurrentProbeForMeasurement", MeasurementAndAlert.class);
-        getCurrentProbeForMeasurementMethod.setAccessible(true);
+        Method getProbeByMeasurementTypeMethod = thermometerPresenter.getClass().getDeclaredMethod("getProbeByMeasurementType", MeasurementAndAlert.class);
+        getProbeByMeasurementTypeMethod.setAccessible(true);
 
         // Act
-        Probe currentProbeForMeasurement = (Probe) getCurrentProbeForMeasurementMethod.invoke(thermometerPresenter, measurementAndAlertMocked);
+        Probe currentProbeForMeasurement = (Probe) getProbeByMeasurementTypeMethod.invoke(thermometerPresenter, measurementAndAlertMocked);
 
         // Assert
         assertEquals(probeHumidityMocked, currentProbeForMeasurement);
