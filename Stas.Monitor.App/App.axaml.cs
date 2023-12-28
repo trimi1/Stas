@@ -42,8 +42,8 @@ public partial class App : Application
                 IniConfigurationReader readConfig = new IniConfigurationReader();
                 _config = readConfig.ReadIni(path);
 
-                string connectionString = $"Server={_config.DataConnexion[0]};User={_config.DataConnexion[1]};Password={_config.DataConnexion[2]};Port=13306;";
-                IRepository repository = new Repository(connectionString);
+                ConnectionDb connectionDb = new ConnectionDb(_config);
+                IRepository repository = new Repository(connectionDb);
 
                 _mainPresenter = new MainPresenter(_mainWindow, _config, repository);
 
@@ -52,6 +52,7 @@ public partial class App : Application
                     RefreshData(_config, _mainPresenter, repository);
                 }
 
+                connectionDb.CloseConnection();//**Fermer la connexion
             }
             catch (MissingArgumentException e)
             {
