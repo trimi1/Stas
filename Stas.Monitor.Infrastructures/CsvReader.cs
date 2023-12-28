@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using Serilog;
 using Stas.Monitor.Domains;
+using Stas.Monitor.Domains.my_exceptions;
 
 namespace Stas.Monitor.Infrastructures;
 
@@ -13,7 +14,7 @@ public class CsvReader
     path = Path.GetFullPath(Path.Combine("../../../","resources",path));
     if (!File.Exists(path))
     {
-      throw new FileNotFoundException("monitor: measurements file not found");
+      throw new ConfigFileNotFoundException();
     }
     Queue<Measurement> measurements = new Queue<Measurement>();
     try

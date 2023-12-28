@@ -9,7 +9,7 @@ public class Tests
     {
       string path = "";
       IniConfigurationReader readConfig = new IniConfigurationReader();
-      Assert.Throws<FileNotFoundException>(() => readConfig.ReadIni(path, new Configuration()));
+      Assert.Throws<ConfigFileNotFoundException>(() => readConfig.ReadIni(path, new Configuration()));
     }
     [Test]
     public void Should_Throw_Exception_When_File_Is_Corrupted_With_Comma()

@@ -45,14 +45,17 @@
 
 
   <ItemGroup>
-    <None Update="resources\config.ini">
+    <None Remove="resources\config.ini" />
+    <Content Include="resources\config.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="resources\CSVfile\alertes.csv">
+    </Content>
+    <None Remove="resources\CSVfile\alertes.csv" />
+    <Content Include="resources\CSVfile\alertes.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="resources\CSVfile\mesures.csv">
+    </Content>
+    <None Remove="resources\CSVfile\mesures.csv" />
+    <Content Include="resources\CSVfile\mesures.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    </Content>
   </ItemGroup>
 </Project>

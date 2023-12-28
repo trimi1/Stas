@@ -1,6 +1,8 @@
 ﻿using System.Text;
 using Stas.Monitor.Domains;
 using Serilog;
+using Stas.Monitor.Domains;
+using Stas.Monitor.Domains.my_exceptions;
 
 namespace Stas.Monitor.Infrastructures;
 
@@ -72,7 +74,7 @@ public class IniConfigurationReader : IConfigurationReader
   {
     if (!line.Contains("=") || !line.Contains("\\") || !line.EndsWith(".csv"))
     {
-      throw new MissingPathException("monitor: missing required properties measurements file path");
+      throw new MissingPathException();
     }
     paths.Add(line.Split('=')[1].Trim());
   }
@@ -81,7 +83,7 @@ public class IniConfigurationReader : IConfigurationReader
   {
     if (!line.Contains("="))
     {
-      throw new MissingPathException("monitor: missing required properties measurements file path");
+      throw new MissingPathException();
     }
     dataConnexion.Add(line.Split('=')[1].Trim());
   }

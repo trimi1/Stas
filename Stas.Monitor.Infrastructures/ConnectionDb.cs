@@ -1,4 +1,6 @@
-﻿using System.Data.SqlClient;
+﻿using System.Data.Common;
+using System.Data.SqlClient;
+using System.Data.SQLite;
 using MySql.Data.MySqlClient;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.my_exceptions;
@@ -7,25 +9,40 @@ namespace Stas.Monitor.Infrastructures;
 
 public class ConnectionDb
 {
-    private MySqlConnection _conn;
+    private DbConnection _conn;
     private readonly Configuration _configuration;
 
-    public ConnectionDb(Configuration configuration)
+    public ConnectionDb(Configuration configuration, bool boolean)
     {
+        DbProviderFactory factory = null;
+        string connectionString = "";
         _configuration = configuration;
         try
         {
-            _conn = new MySqlConnection(GetConnectionString());
+            if (boolean)
+            {
+                DbProviderFactories.RegisterFactory("MySql.Data.MySqlClient", MySqlClientFactory.Instance);// Enregistrer la fabrique de connexion
+                connectionString = GetConnectionString();// Chaîne de connexion MySQL
+                factory = DbProviderFactories.GetFactory("MySql.Data.MySqlClient");// Récupération d'une instance de la factory
+            }
+            else
+            {
+                connectionString = $"Data Source=database.sqlite;Version=3;";//TODO: à changer l'url pour la bd de test SQLLite
+                DbProviderFactories.RegisterFactory("System.Data.SQLite", SQLiteFactory.Instance);
+                factory = DbProviderFactories.GetFactory("System.Data.SQLite");
+            }
+            _conn = factory.CreateConnection();
+            _conn.ConnectionString = connectionString;
             _conn.Open();
             ThrowExceptionWrongConnection();
         }
-        catch (MySqlException)
+        catch (DbException)
         {
             throw new WrongConnectionException();
         }
     }
 
-    public MySqlConnection GetConnection()
+    public DbConnection GetConnection()
     {
         try
         {
@@ -35,7 +52,7 @@ public class ConnectionDb
                 _conn.Open();
             }
         }
-        catch (MySqlException)
+        catch (DbException)
         {
             throw new WrongConnectionException();
         }
@@ -59,7 +76,7 @@ public class ConnectionDb
                 _conn.Close();
             }
         }
-        catch (MySqlException)
+        catch (DbException)
         {
             throw new WrongConnectionException();
         }
@@ -67,6 +84,6 @@ public class ConnectionDb
 
     private string GetConnectionString()
     {
-        return $"Server={_configuration.DataConnexion[0]};User Id={_configuration.DataConnexion[1]};Password={_configuration.DataConnexion[2]};Port={_configuration.DataConnexion[3]};)";
+        return $"Server={_configuration.DataConnexion[0]};Port={_configuration.DataConnexion[1]};Database={_configuration.DataConnexion[2]};User Id={_configuration.DataConnexion[2]};Password={_configuration.DataConnexion[3]};";
     }
 }

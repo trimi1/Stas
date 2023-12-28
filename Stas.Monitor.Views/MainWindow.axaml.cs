@@ -1,37 +1,43 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Stas.Monitor.Presentations;
 
-using System.Linq;
 using Avalonia.Controls;
-using Avalonia.Interactivity;
 
 namespace Stas.Monitor.Views;
 
 public partial class MainWindow : Window, IMainView
 {
-    private MainPresenter _presenter;
-    public MainWindow(MainPresenter presenter)
+    public event EventHandler<string> ActOnSelectionChangedName;
+    public MainWindow()
     {
         InitializeComponent();
-        _presenter = presenter;
         DataContext = this;
     }
 
     public void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements)
     {
-        MeasurementsControl.Items.Clear();
-
-        foreach (var measurement in measurements)
+        if (measurementType == "temperature")
         {
-            MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
-            MeasurementsControl.Items.Add(measurement);
+            measurements = measurements.OrderBy(m => m.Timestamp).ToList();
+            measurements = measurements.Where(m => m.TypeMeasurement == "temperature").ToList();
+            foreach (var measurement in measurements)
+            {
+                MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
+                MeasurementsTemperature.Items.Add(measurement);
+            }
         }
-    }
-
-    private void Choices_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        string selectedThermometer = Choices.SelectedItem.ToString();
-        _presenter.PresentMeasurementsForThermometer(selectedThermometer);
+        else if (measurementType == "humidite")
+        {
+            measurements = measurements.OrderBy(m => m.Timestamp).ToList();
+            measurements = measurements.Where(m => m.TypeMeasurement == "humidite").ToList();
+            foreach (var measurement in measurements)
+            {
+                MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
+                MeasurementsHumidite.Items.Add(measurement);
+            }
+        }
     }
 
     public ISet<string> AvailableChoices
@@ -41,7 +47,7 @@ public partial class MainWindow : Window, IMainView
             Choices.Items.Clear(); //On efface les items actuels
             foreach (string val in value)
             {
-                Choices.Items.Add(new ListBoxItem { Content = val });
+                Choices.Items.Add(new ComboBoxItem() { Content = val });
             }
 
             if (Choices.Items.Count > 0)
@@ -51,15 +57,21 @@ public partial class MainWindow : Window, IMainView
         }
     }
 
-    public string SelectedThermometer()
+    public void DisplayError(string errorMessage)
     {
-        if (Choices.SelectedItem is ListBoxItem selectedItem)
-        {
-            return selectedItem.Content.ToString();
-        }
-        else
-        {
-            return "SelectedThermometer() -> AUCUN THERMOMETRE SELECTIONNE";
-        }
+        ErrorLabel.Content = errorMessage;
+    }
+
+    private void Choices_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        ComboBoxItem selectedItem = (ComboBoxItem)Choices.SelectedItem;
+        SelectedThermo.Text = selectedItem.Content.ToString()+" séléctionné";
+        ActOnSelectionChangedName?.Invoke(this, selectedItem.Content.ToString());
+    }
+
+    public void ClearItemsMeasurementsControl()
+    {
+        MeasurementsTemperature.Items.Clear();//Quand je change de thermo, il faut effacer les mesures de l'ancien affichage du thermo -> à remplacer par le nouveau affichage des mesures
+        MeasurementsHumidite.Items.Clear();
     }
 }

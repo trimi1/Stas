@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -7,12 +8,16 @@ using ClpNet;
 using ClpNet.Extensions;
 using Serilog;
 using Stas.Monitor.Domains;
+using Stas.Monitor.Domains.my_exceptions;
 using Stas.Monitor.Infrastructures;
 using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
 
 namespace Stas.Monitor.App;
 
+/// <summary>
+/// Ceci est le point d'entrée principal de votre application.
+/// </summary>
 public partial class App : Application
 {
     private MainWindow? _mainWindow;
@@ -34,32 +39,41 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            _mainWindow = new MainWindow(_mainPresenter);
-            try{
-                string path = SetupApp(desktop?.Args ?? Array.Empty<string>());
+            _mainWindow = new MainWindow();
+            try
+            {
+                string path = SetupApp(desktop.Args ?? Array.Empty<string>());
                 desktop.MainWindow = _mainWindow;
-                //US1 : afficher nom
-                IniConfigurationReader readConfig = new IniConfigurationReader();
-                _config = readConfig.ReadIni(path);
 
-                ConnectionDb connectionDb = new ConnectionDb(_config);
-                IRepository repository = new Repository(connectionDb);
+                IniConfigurationReader readConfig = new IniConfigurationReader();
+                _config = readConfig.ReadIni(path);//**Lire le fichier de configuration et le stocker dans _config
+
+                ConnectionDb connectionDb = new ConnectionDb(_config, true);//**Créer la connexion de la BD
+                IRepository repository = new Repository(connectionDb);//**Créer le repository
 
                 _mainPresenter = new MainPresenter(_mainWindow, _config, repository);
 
-                using(DispatcherTimer.Run(() => true,TimeSpan.FromSeconds(5)));
+                RefreshData(_mainPresenter);
+
+                DispatcherTimer timer = new DispatcherTimer();
+                timer.Interval = TimeSpan.FromSeconds(5);
+                timer.Tick += (sender, args) =>
                 {
-                    RefreshData(_config, _mainPresenter, repository);
-                }
+                    RefreshData(_mainPresenter);
+                };
+                timer.Start();
 
                 connectionDb.CloseConnection();//**Fermer la connexion
             }
-            catch (MissingArgumentException e)
+            catch (Exception e) when (e is MissingArgumentException || e is WrongConnectionException)
             {
-                Log.Error(e, "MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
+                _mainWindow?.DisplayError(e.Message);
+                Log.Error(e,"MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
             }
             catch ( Exception e )
             {
+                e.StackTrace.ToString();
+                _mainWindow?.DisplayError("UTILISATEUR : Une erreur est survenue\nVeuillez contacter le support technique pour une assistance.");
                 Log.Error(e,"MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
             }
         }
@@ -67,16 +81,9 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private void RefreshData(Configuration config, MainPresenter _mainPresenter, IRepository repository)
+    private void RefreshData(MainPresenter mainPresenter)
     {
-        // CsvReader readCsv = new CsvReader();
-        // Queue<Measurement> measurements = readCsv.ReadMeasurements(_config.getPath("mesures.csv"));
-        // Queue<Alert> alerts = readCsv.ReadAlerts(_config.getPath("alertes.csv"));
-
-
-        string selectedThermometer = _mainWindow.SelectedThermometer();
-
-        _mainPresenter.PresentMeasurementsForThermometer(selectedThermometer);
+        _mainPresenter.GetAndDisplayMeasurementsForThermometer();
     }
 
     private string SetupApp(string[] args)
@@ -84,7 +91,7 @@ public partial class App : Application
         var cliParser = new CommandLineParser(args);
         if (!cliParser.HasParameter("config-file"))
         {
-            throw new MissingArgumentException("monitor: missing configuration file argument");
+            throw new MissingArgumentException();
         }
 
         string configFilePath = cliParser.GetParameterValue("config-file");
@@ -92,6 +99,7 @@ public partial class App : Application
         {
             throw new Exception("monitor: configuration file path is empty");
         }
+
         return configFilePath;
     }
 }

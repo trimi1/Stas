@@ -1,4 +1,5 @@
-﻿using Avalonia;
+﻿using System;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Stas.Monitor.Presentations;
@@ -16,5 +17,17 @@ public partial class MeasurementUserControl : UserControl
     {
         InitializeComponent();
         DataContext = measurementViewModel;
+        if (measurementViewModel.GapMeasurement != null)
+        {
+            switch (measurementViewModel.TypeMeasurement)
+            {
+                case "temperature":
+                    Background = Avalonia.Media.Brushes.Red;
+                    break;
+                case "humidite":
+                    Background = Avalonia.Media.Brushes.Blue;
+                    break;
+            }
+        }
     }
 }

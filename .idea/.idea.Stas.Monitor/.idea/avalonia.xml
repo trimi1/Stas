@@ -4,6 +4,7 @@
     <option name="projectPerEditor">
       <map>
         <entry key="Stas.Monitor.App/App.axaml" value="Stas.Monitor.App/Stas.Monitor.App.csproj" />
+        <entry key="Stas.Monitor.Views/ErrorWindow.axaml" value="Stas.Monitor.App/Stas.Monitor.App.csproj" />
         <entry key="Stas.Monitor.Views/MainWindow.axaml" value="Stas.Monitor.App/Stas.Monitor.App.csproj" />
         <entry key="Stas.Monitor.Views/MeasurementUserControl.axaml" value="Stas.Monitor.App/Stas.Monitor.App.csproj" />
         <entry key="Stas.Monitor.Views/MesureUserControl.axaml" value="Stas.Monitor.App/Stas.Monitor.App.csproj" />

@@ -1523,6 +1523,7 @@
         "framework": ".NETCoreApp,Version=v6.0",
         "dependencies": {
           "Be.HenNi.Analyzers": "1.0.3",
+          "Microsoft.CodeAnalysis.CSharp.Scripting": "4.7.0",
           "MySql.Data": "8.2.0",
           "NSubstitute": "5.1.0"
         },
@@ -1538,6 +1539,7 @@
         "framework": ".NETCoreApp,Version=v6.0",
         "dependencies": {
           "Be.HenNi.Analyzers": "1.0.3",
+          "Microsoft.CodeAnalysis.CSharp.Scripting": "4.7.0",
           "MySql.Data": "8.2.0",
           "NSubstitute": "5.1.0",
           "Stas.Monitor.Domains": "1.0.0"
