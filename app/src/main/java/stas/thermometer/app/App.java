@@ -86,7 +86,7 @@ public class App {
                 new double[] {0.5, 0.5},
                 new String[] {"Trop froid", "Trop chaud"});//**Initialiser les données de la sonde de température
         ThermometerData humidityData = new ThermometerData(
-                "humidité",
+                "humidite",
                 humidityJalons,
                 humidityFormats,
                 new double[] {0.04, 0.05},
