@@ -11,60 +11,61 @@
         Height="550">
     <Grid RowDefinitions="Auto, *"><!-- Auto" ColumnDefinitions="*,*"-->
         <StackPanel>
-            <Label x:Name="ErrorLabel" FontSize="18" FontWeight="Bold" Foreground="Red" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Label x:Name="ErrorLabel" FontSize="18" FontWeight="Bold" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </StackPanel>
         
-        <!--TITLE BAR HIDED-->
-        <Grid>
+        <!--OPTION BAR HIDED-->
+        <Grid Grid.Row="0">
             <Expander HorizontalAlignment="Stretch" VerticalAlignment="Top">
                 <Expander.Header>
                     Options d'affichage
                 </Expander.Header>
-                <Grid Background="Fuchsia" RowDefinitions="*,*" ColumnDefinitions="Auto,Auto,*">
+                <Grid RowDefinitions="*,*" ColumnDefinitions="Auto,Auto,*">
                     <!--LEFT SIDE-->
-                    <StackPanel Grid.Column="0" Background="Aqua">
-                        <TextBlock Background="Brown" Text="Thermomètres disponibles :"
+                    <StackPanel Grid.Column="0" >
+                        <TextBlock Text="Thermomètres disponibles :"
                                    FontSize="15"
                                    FontWeight="Bold"
                                    Padding="3"
                                    HorizontalAlignment="Left"/>
-                        <ComboBox Background="Chartreuse" SelectionChanged="Choices_OnSelectionChanged" Name="Choices" Width="200"></ComboBox>
+                        <ComboBox SelectionChanged="Choices_OnSelectionChanged" Name="Choices" Width="200"></ComboBox>
                     </StackPanel>
                     
                     <!--CENTER-->
-                    <Grid Grid.Column="1" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto"><!--Affichage des checkbox et de la durée-->
+                    <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto"><!--Affichage des checkbox et de la durée-->
                         <!--Affichage des checkbox-->
-                        <TextBlock Background="Aquamarine" Grid.Row="0" Grid.Column="0">Séries disponibles :</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="0">Séries disponibles :</TextBlock>
                         
-                        <Grid Grid.Row="1" Background="Chocolate" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto, Auto"><!--affichage des checkbox-->
-                            <CheckBox Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/><!--"Température"-->
+                        <Grid Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto, Auto"><!--affichage des checkbox-->
+                            <CheckBox Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" IsCheckedChanged="ToggleButton_OnIsCheckedTemperatureChanged" /><!--"Température"-->
                             <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">Température</TextBlock>
                         
-                            <CheckBox Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/><!--"Humidité"-->
+                            <CheckBox Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="True" IsCheckedChanged="ToggleButton_OnIsCheckedHumiditeChanged" /><!--"Humidité"-->
                             <TextBlock Grid.Row="1"  Grid.Column="1" VerticalAlignment="Center">Humidité</TextBlock>
                         </Grid>
                         
                         <!--Affichage de la durée-->
-                        <TextBlock Background="Blue" Grid.Row="0" Grid.Column="1">Durée :</TextBlock>
-                        <ComboBox Background="Chartreuse" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100">
+                        <TextBlock Grid.Row="0" Grid.Column="1">Durée :</TextBlock>
+                        <ComboBox SelectionChanged="Choices_OnDurationChanged" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100">
                             <ComboBoxItem>30 secondes</ComboBoxItem>
-                            <ComboBoxItem>1 minute</ComboBoxItem>
+                            <ComboBoxItem IsSelected="True">1 minute</ComboBoxItem>
                             <ComboBoxItem>5 minutes</ComboBoxItem>
                         </ComboBox>
                     </Grid>
                     
                     <!--RIGHT SIDE-->
-                    <TextBlock Grid.Column="2" HorizontalAlignment="Right" Foreground="Goldenrod" Background="Tomato" Name="SelectedThermo"/><!--"thermo selectionné"-->
+                    <TextBlock Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" Foreground="Goldenrod" Name="SelectedThermo"/><!--"thermo selectionné"-->
                 </Grid>
             </Expander>
         </Grid>
         
         <!--MAIN AREA-->
-        <Grid Background="Green" Grid.Row="1" ColumnDefinitions="Auto,Auto" Margin="0,10,0,0">
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto" Margin="0,10,0,0">
             <!--mesures temperatures-->
-            <Grid Background="Chocolate" Grid.Column="0" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
-                <TextBlock Background="Khaki" Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Temperatures" TextAlignment="Center"></TextBlock>
-                <ScrollViewer Background="Plum" Grid.Row="1">
+            <Grid Grid.Column="0" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
+                <TextBlock Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Temperatures" TextAlignment="Center"></TextBlock>
+                <!--<Label Grid.Row="1" x:Name="MessageLabelTemperature" FontSize="18" Foreground="OrangeRed" HorizontalAlignment="Center" VerticalAlignment="Center"/>-->
+                <ScrollViewer Grid.Row="1">
                     <ItemsControl Name="MeasurementsTemperature">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="presentations:MeasurementViewModel">
@@ -75,9 +76,10 @@
                 </ScrollViewer>
             </Grid>
             <!--mesures humidités-->
-            <Grid Background="Aquamarine" Grid.Column="1" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
-                <TextBlock Background="Chartreuse" Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Taux d'humidité" TextAlignment="Center"></TextBlock>
-                <ScrollViewer Background="Maroon" Grid.Row="1">
+            <Grid Grid.Column="1" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
+                <TextBlock Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Taux d'humidité" TextAlignment="Center"></TextBlock>
+                <!--<Label Grid.Row="1" x:Name="MessageLabelHumidite" FontSize="18" Foreground="OrangeRed" Margin="0,100,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>-->
+                <ScrollViewer Grid.Row="1">
                         <ItemsControl Name="MeasurementsHumidite">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="presentations:MeasurementViewModel">

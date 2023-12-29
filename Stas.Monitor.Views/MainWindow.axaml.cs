@@ -4,12 +4,12 @@ using System.Linq;
 using Stas.Monitor.Presentations;
 
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace Stas.Monitor.Views;
 
 public partial class MainWindow : Window, IMainView
 {
-    public event EventHandler<string> ActOnSelectionChangedName;
     public MainWindow()
     {
         InitializeComponent();
@@ -55,21 +55,62 @@ public partial class MainWindow : Window, IMainView
         }
     }
 
+    public void ClearItemsMeasurementsControl()
+    {
+        MeasurementsTemperature.Items.Clear();//Quand je change de thermo, il faut effacer les mesures de l'ancien affichage du thermo -> à remplacer par le nouveau affichage des mesures
+        MeasurementsHumidite.Items.Clear();
+    }
+
+    // public void DisplayInfo(string type)
+    // {
+    //     if (type == "temperature")
+    //     {
+    //         MessageLabelTemperature.Content = "Affichage temperature désactivé";
+    //     }
+    //     else if (type == "humidite")
+    //     {
+    //         MessageLabelHumidite.Content = "Affichage humidite désactivé";
+    //     }
+    // }
+
     public void DisplayError(string errorMessage)
     {
         ErrorLabel.Content = errorMessage;
     }
 
+    public event EventHandler<string> ActOnSelectionChangedName;
+
     private void Choices_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        ComboBoxItem selectedItem = (ComboBoxItem)Choices.SelectedItem;
-        SelectedThermo.Text = selectedItem.Content.ToString()+" séléctionné";
-        ActOnSelectionChangedName?.Invoke(this, selectedItem.Content.ToString());
+        if (sender == Choices)
+        {
+            ComboBoxItem selectedItem = (ComboBoxItem)Choices.SelectedItem;
+            SelectedThermo.Text = selectedItem.Content + " séléctionné";
+            ActOnSelectionChangedName?.Invoke(this, selectedItem.Content.ToString());
+        }
     }
 
-    public void ClearItemsMeasurementsControl()
+    public event EventHandler<EventArgs> ActOnSelectionChangedTemperatureCheckBox;
+
+    private void ToggleButton_OnIsCheckedTemperatureChanged(object? sender, RoutedEventArgs e)
     {
-        MeasurementsTemperature.Items.Clear();//Quand je change de thermo, il faut effacer les mesures de l'ancien affichage du thermo -> à remplacer par le nouveau affichage des mesures
-        MeasurementsHumidite.Items.Clear();
+        ActOnSelectionChangedTemperatureCheckBox?.Invoke(this,  EventArgs.Empty);
+    }
+
+    public event EventHandler<EventArgs> ActOnSelectionChangedHumiditeCheckBox;
+
+    private void ToggleButton_OnIsCheckedHumiditeChanged(object? sender, RoutedEventArgs e)
+    {
+        ActOnSelectionChangedHumiditeCheckBox?.Invoke(this,  EventArgs.Empty);
+    }
+
+    public event EventHandler<string> ActOnSelectionChangedDuration;
+    private void Choices_OnDurationChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (sender == Duration)
+        {
+            ComboBoxItem selectedItem = (ComboBoxItem)Duration.SelectedItem;
+            ActOnSelectionChangedDuration?.Invoke(this, selectedItem.Content.ToString());
+        };
     }
 }

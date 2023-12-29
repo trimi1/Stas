@@ -9,6 +9,12 @@ public interface IMainView
 
   event EventHandler<string> ActOnSelectionChangedName;
 
+  event EventHandler<EventArgs> ActOnSelectionChangedTemperatureCheckBox;
+
+  event EventHandler<EventArgs> ActOnSelectionChangedHumiditeCheckBox;
+
+  event EventHandler<string> ActOnSelectionChangedDuration;
+
   void ClearItemsMeasurementsControl();
 
   void DisplayError(string errorMessage);
