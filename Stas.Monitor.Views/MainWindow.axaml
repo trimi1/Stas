@@ -10,10 +10,6 @@
         Width="800"
         Height="550">
     <Grid RowDefinitions="Auto, *"><!-- Auto" ColumnDefinitions="*,*"-->
-        <StackPanel>
-            <Label x:Name="ErrorLabel" FontSize="18" FontWeight="Bold" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </StackPanel>
-        
         <!--OPTION BAR HIDED-->
         <Grid Grid.Row="0">
             <Expander HorizontalAlignment="Stretch" VerticalAlignment="Top">
@@ -46,9 +42,9 @@
                         
                         <!--Affichage de la durée-->
                         <TextBlock Grid.Row="0" Grid.Column="1">Durée :</TextBlock>
-                        <ComboBox SelectionChanged="Choices_OnDurationChanged" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100">
+                        <ComboBox SelectedIndex="1" SelectionChanged="Choices_OnDurationChanged" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100">
                             <ComboBoxItem>30 secondes</ComboBoxItem>
-                            <ComboBoxItem IsSelected="True">1 minute</ComboBoxItem>
+                            <ComboBoxItem>1 minute</ComboBoxItem>
                             <ComboBoxItem>5 minutes</ComboBoxItem>
                         </ComboBox>
                     </Grid>
@@ -89,7 +85,10 @@
                         </ItemsControl>
                 </ScrollViewer>
             </Grid>
+            
+            <StackPanel>
+                <Label x:Name="ErrorLabel" FontSize="18" FontWeight="Bold" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </StackPanel>
         </Grid>
-
     </Grid>
 </Window>

@@ -1,79 +1,43 @@
 ﻿using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.my_exceptions;
 
 namespace Stas.Monitor.Presentations;
 
 public class MainPresenter
 {
-    //private readonly Configuration _configuration;
     private IMainView _mainWindow;
-    private IRepository _repository;
     private string _actualThermometerName;
-    private CheckBoxState _checkBoxState;
     private int _duration;
-    public MainPresenter(IMainView view, Configuration configuration, IRepository repository)
+    private IDisplayMeasurementsManager _displayMeasurementsManager;
+    private IGetAndDisplayManager _getAndDisplayManager;
+    public MainPresenter(IGetAndDisplayManager getAndDisplayManager, IMainView view, ISet<string> thermometers, string firstNameThermo, IDisplayMeasurementsManager displayMeasurementsManager)
     {
+        _getAndDisplayManager = getAndDisplayManager;
         _duration = 60;
-        _mainWindow = view ?? throw new ArgumentNullException(nameof(view));
-        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-        _mainWindow.AvailableChoices = configuration.Thermometers; //Le présentateur communique à la vue les choix possibles
-        _actualThermometerName = configuration.Thermometers.First(); //Le présentateur choisit le premier thermomètre par défaut
+        _mainWindow = view;
+        _displayMeasurementsManager = displayMeasurementsManager;
+        _mainWindow.AvailableChoices = thermometers; //Le présentateur communique à la vue les choix possibles
+        _actualThermometerName = firstNameThermo; //Le présentateur choisit le premier thermomètre par défaut
         _mainWindow.ActOnSelectionChangedName += UpdateMeasurementByThermometerName;
-        _mainWindow.ActOnSelectionChangedTemperatureCheckBox += (sender, type) =>
-        {
-            _checkBoxState.IsTemperatureChecked = !_checkBoxState.IsTemperatureChecked;
-            GetAndDisplayMeasurementsForThermometer();
-        };
-
-        _mainWindow.ActOnSelectionChangedHumiditeCheckBox += (sender, type) =>
-        {
-            _checkBoxState.IsHumidityChecked = !_checkBoxState.IsHumidityChecked;
-            GetAndDisplayMeasurementsForThermometer();
-        };
         _mainWindow.ActOnSelectionChangedDuration += UpdateMeasurementsByDuration;
     }
+
     public void GetAndDisplayMeasurementsForThermometer()
     {
         _mainWindow.ClearItemsMeasurementsControl();
 
-        var measurements = _repository.GetMeasurementsByThermometerName(_actualThermometerName);
-        if (measurements.Count == 0)
-        {
-            throw new UnableToReadDataException();
-        }
+        var measurements = _getAndDisplayManager.GetAndDisplayMeasurementsForThermometer(_actualThermometerName);
 
-        var lastMeasurementTimestamp = DateTime.Parse(measurements.First().Timestamp);
+        var lastMeasurementTimestamp = _getAndDisplayManager.GetLastMeasurementTimestamp(measurements);
 
-        DisplayMeasurementsOfType("temperature", measurements, lastMeasurementTimestamp, _duration, _checkBoxState.IsTemperatureChecked);
-        DisplayMeasurementsOfType("humidite", measurements, lastMeasurementTimestamp, _duration, _checkBoxState.IsHumidityChecked);
+        DisplayMeasurementsOfType("temperature", measurements, lastMeasurementTimestamp, _duration);
+        DisplayMeasurementsOfType("humidite", measurements, lastMeasurementTimestamp, _duration);
     }
 
-    private void DisplayMeasurementsOfType(string measurementType, IList<Measurement> measurements, DateTime lastMeasurementTimestamp, int durationInSeconds, bool isCheckBoxChecked)
+    private void DisplayMeasurementsOfType(string measurementType, IList<Measurement> measurements, DateTime lastMeasurementTimestamp, int durationInSeconds)
     {
-        if ((measurementType == "temperature" && isCheckBoxChecked) ||
-            (measurementType == "humidite" && isCheckBoxChecked))
-        {
-            return;
-        }
-
-        var measurementsOfType = FilterMeasurements(measurements, measurementType, lastMeasurementTimestamp, durationInSeconds)
-            .Select(m => new MeasurementViewModel
-            {
-                TypeMeasurement = m.TypeMeasurement,
-                ValueMeasurement = m.ValueMeasurement,
-                Timestamp = m.Timestamp,
-                GapMeasurement = m.GapMeasurement != null ? "Erreur : " + m.GapMeasurement : null
-            })
-            .ToList();
+        var measurementsOfType = _displayMeasurementsManager.GetFilteredMeasurementsViewModel(measurements, measurementType, lastMeasurementTimestamp, durationInSeconds);
 
         _mainWindow.DisplayMeasurements(measurementType, measurementsOfType);
-    }
-
-    private IEnumerable<Measurement> FilterMeasurements(IList<Measurement> measurements, string measurementType, DateTime lastMeasurementTimestamp, int durationInSeconds)
-    {
-        return measurements
-            .Where(m => m.TypeMeasurement == measurementType)
-            .Where(m => (lastMeasurementTimestamp - DateTime.Parse(m.Timestamp)).TotalSeconds <= durationInSeconds);
     }
 
     private void UpdateMeasurementByThermometerName(object? sender, string name)
@@ -84,23 +48,7 @@ public class MainPresenter
 
     private void UpdateMeasurementsByDuration(object? sender, string duration)
     {
-        int durationInSeconds;
-        switch (duration)
-        {
-            case "30 secondes":
-                durationInSeconds = 30;
-                break;
-            case "1 minute":
-                durationInSeconds = 60;
-                break;
-            case "5 minutes":
-                durationInSeconds = 300;
-                break;
-            default:
-                throw new ArgumentException($"Durée non reconnue : {duration}");
-        }
-
-        _duration = durationInSeconds;
+        _duration = _displayMeasurementsManager.UpdateMeasurementsByDuration(duration);
         GetAndDisplayMeasurementsForThermometer();
     }
 }

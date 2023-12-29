@@ -4,14 +4,14 @@ namespace Stas.Monitor.Presentations;
 
 public interface IMainView
 {
-  void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements);
+  void DisplayMeasurements(string measurementType, IList<MeasurementViewModel> measurements);
   ISet<string> AvailableChoices { set; }
 
   event EventHandler<string> ActOnSelectionChangedName;
 
-  event EventHandler<EventArgs> ActOnSelectionChangedTemperatureCheckBox;
+  event EventHandler ActOnSelectionChangedTemperatureCheckBox;
 
-  event EventHandler<EventArgs> ActOnSelectionChangedHumiditeCheckBox;
+  event EventHandler ActOnSelectionChangedHumiditeCheckBox;
 
   event EventHandler<string> ActOnSelectionChangedDuration;
 

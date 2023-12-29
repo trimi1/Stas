@@ -16,7 +16,7 @@ public partial class MainWindow : Window, IMainView
         DataContext = this;
     }
 
-    public void DisplayMeasurements(string measurementType, List<MeasurementViewModel> measurements)
+    public void DisplayMeasurements(string measurementType, IList<MeasurementViewModel> measurements)
     {
         if (measurementType == "temperature")
         {
@@ -88,18 +88,20 @@ public partial class MainWindow : Window, IMainView
         }
     }
 
-    public event EventHandler<EventArgs> ActOnSelectionChangedTemperatureCheckBox;
+    public event EventHandler ActOnSelectionChangedTemperatureCheckBox;
 
     private void ToggleButton_OnIsCheckedTemperatureChanged(object? sender, RoutedEventArgs e)
     {
-        ActOnSelectionChangedTemperatureCheckBox?.Invoke(this,  EventArgs.Empty);
+        //ActOnSelectionChangedTemperatureCheckBox?.Invoke(this, EventArgs.Empty);
+        MeasurementsTemperature.IsVisible = !MeasurementsTemperature.IsVisible;
     }
 
-    public event EventHandler<EventArgs> ActOnSelectionChangedHumiditeCheckBox;
+    public event EventHandler ActOnSelectionChangedHumiditeCheckBox;
 
     private void ToggleButton_OnIsCheckedHumiditeChanged(object? sender, RoutedEventArgs e)
     {
-        ActOnSelectionChangedHumiditeCheckBox?.Invoke(this,  EventArgs.Empty);
+        //ActOnSelectionChangedHumiditeCheckBox?.Invoke(this,  EventArgs.Empty);
+        MeasurementsHumidite.IsVisible = !MeasurementsHumidite.IsVisible;
     }
 
     public event EventHandler<string> ActOnSelectionChangedDuration;
@@ -110,6 +112,6 @@ public partial class MainWindow : Window, IMainView
         {
             ComboBoxItem selectedItem = (ComboBoxItem)Duration.SelectedItem;
             ActOnSelectionChangedDuration?.Invoke(this, selectedItem.Content.ToString());
-        };
+        }
     }
 }

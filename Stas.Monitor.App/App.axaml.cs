@@ -51,7 +51,7 @@ public partial class App : Application
                 ConnectionDb connectionDb = new ConnectionDb(_config, true);//**Créer la connexion de la BD
                 IRepository repository = new Repository(connectionDb);//**Créer le repository
 
-                _mainPresenter = new MainPresenter(_mainWindow, _config, repository);
+                _mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());
 
                 RefreshData(_mainPresenter);
 

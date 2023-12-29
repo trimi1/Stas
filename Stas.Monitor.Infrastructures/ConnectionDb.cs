@@ -31,6 +31,7 @@ public class ConnectionDb
                 DbProviderFactories.RegisterFactory("System.Data.SQLite", SQLiteFactory.Instance);
                 factory = DbProviderFactories.GetFactory("System.Data.SQLite");
             }
+
             _conn = factory.CreateConnection();
             _conn.ConnectionString = connectionString;
             _conn.Open();
@@ -56,6 +57,7 @@ public class ConnectionDb
         {
             throw new WrongConnectionException();
         }
+
         return _conn;
     }
 

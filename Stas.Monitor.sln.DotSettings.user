@@ -1,6 +1,6 @@
 ﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
 	<s:String x:Key="/Default/CodeInspection/Highlighting/SweaWarningsMode/@EntryValue">ShowAndRun</s:String>
-	<s:String x:Key="/Default/CodeInspection/PencilsConfiguration/ActualSeverity/@EntryValue">ERROR</s:String>
+	<s:String x:Key="/Default/CodeInspection/PencilsConfiguration/ActualSeverity/@EntryValue">INFO</s:String>
 	<s:String x:Key="/Default/CodeInspection/PencilsConfiguration/FiltersState/=CodeStyle/@EntryIndexedValue">On</s:String>
 	<s:String x:Key="/Default/CodeInspection/PencilsConfiguration/FiltersState/=NamingFilter/@EntryIndexedValue">On</s:String>
 	<s:String x:Key="/Default/CodeInspection/PencilsConfiguration/FiltersState/=SpellingFilter/@EntryIndexedValue">On</s:String>
@@ -15,13 +15,5 @@
 	
 	<s:Boolean x:Key="/Default/Environment/InlayHints/GeneralInlayHintsOptions/EnableInlayHints/@EntryValue">True</s:Boolean>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=e706b103_002D84b2_002D40fc_002Dba2a_002Dd766a7127085/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from ArchTests.cs" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Or&gt;&#xD;
-    &lt;ProjectFile&gt;EAFB1E0C-7162-4CD8-A3BE-7C6B20163CE5/f:ArchTests.cs&lt;/ProjectFile&gt;&#xD;
-    &lt;TestAncestor&gt;&#xD;
-      &lt;TestId&gt;NUnit3x::636A3BED-ED0D-4566-A7AE-E4BCB25441EF::net6.0::Stas.Monitor.Infrastructures.Tests.Tests.Should_Throw_Exception_When_File_Is_Missing&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;NUnit3x::636A3BED-ED0D-4566-A7AE-E4BCB25441EF::net6.0::Stas.Monitor.Infrastructures.Tests.Tests&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;NUnit3x::EAFB1E0C-7162-4CD8-A3BE-7C6B20163CE5::net6.0::Stas.Monitor.App.Tests.Tests&lt;/TestId&gt;&#xD;
-      &lt;TestId&gt;NUnit3x::84DBCEA1-1667-4E3A-A22F-C42AC87A4A8F::net6.0::Stas.Monitor.Domains.Tests.Tests&lt;/TestId&gt;&#xD;
-    &lt;/TestAncestor&gt;&#xD;
-  &lt;/Or&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
