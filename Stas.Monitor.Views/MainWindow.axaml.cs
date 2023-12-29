@@ -23,7 +23,6 @@ public partial class MainWindow : Window, IMainView
             measurements = measurements.Where(m => m.TypeMeasurement == "temperature").ToList();
             foreach (var measurement in measurements)
             {
-                MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
                 MeasurementsTemperature.Items.Add(measurement);
             }
         }
@@ -32,7 +31,6 @@ public partial class MainWindow : Window, IMainView
             measurements = measurements.Where(m => m.TypeMeasurement == "humidite").ToList();
             foreach (var measurement in measurements)
             {
-                MeasurementUserControl measurementUserControl = new MeasurementUserControl(measurement);
                 MeasurementsHumidite.Items.Add(measurement);
             }
         }
@@ -105,6 +103,7 @@ public partial class MainWindow : Window, IMainView
     }
 
     public event EventHandler<string> ActOnSelectionChangedDuration;
+
     private void Choices_OnDurationChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (sender == Duration)

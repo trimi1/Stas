@@ -83,7 +83,7 @@ public partial class App : Application
 
     private void RefreshData(MainPresenter mainPresenter)
     {
-        _mainPresenter.GetAndDisplayMeasurementsForThermometer();
+        _mainPresenter!.GetAndDisplayMeasurementsForThermometer();
     }
 
     private string SetupApp(string[] args)
