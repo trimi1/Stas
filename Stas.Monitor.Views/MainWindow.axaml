@@ -14,27 +14,55 @@
             <Label x:Name="ErrorLabel" FontSize="18" FontWeight="Bold" Foreground="Red" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </StackPanel>
         
-        <!--<Grid>
-            <StackPanel>
-                <ComboBox SelectedIndex="0" MaxDropDownHeight="100">
-                    
-                </ComboBox>
-            </StackPanel>
-        </Grid>-->
-        
         <!--TITLE BAR HIDED-->
-        <Grid Background="Fuchsia" ColumnDefinitions="*,*">
-            <StackPanel Grid.Column="0" Background="Aqua">
-                <TextBlock Background="Brown" Text="Thermomètre disponibles :"
-                           FontSize="15"
-                           Width="300"
-                           Padding="3"
-                           HorizontalAlignment="Left"/>
-                <ComboBox Background="Chartreuse" SelectionChanged="Choices_OnSelectionChanged" Name="Choices" Width="200"></ComboBox>
-            </StackPanel>
-            <TextBlock Grid.Column="1" HorizontalAlignment="Right" Foreground="Goldenrod" Background="Tomato" Name="SelectedThermo"/>
+        <Grid>
+            <Expander HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                <Expander.Header>
+                    Options d'affichage
+                </Expander.Header>
+                <!--<Grid >
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               VerticalAlignment="Center">Search</TextBlock>
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                             Watermark="Search text" Width="200" />
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                               VerticalAlignment="Center">Case sensitive?</TextBlock>
+                    <CheckBox Grid.Row="1" Grid.Column="1" />
+                </Grid>-->
+                <Grid Background="Fuchsia" RowDefinitions="*,*" ColumnDefinitions="Auto,Auto,*">
+                    <!--LEFT SIDE-->
+                    <StackPanel Grid.Column="0" Background="Aqua">
+                        <TextBlock Background="Brown" Text="Thermomètre disponibles :"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Padding="3"
+                                   HorizontalAlignment="Left"/>
+                        <ComboBox Background="Chartreuse" SelectionChanged="Choices_OnSelectionChanged" Name="Choices" Width="200"></ComboBox>
+                    </StackPanel>
+                    
+                    <!--CENTER-->
+                    <Grid Grid.Column="1" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto"><!--Affichage des checkbox et de la durée-->
+                        <!--Affichage des checkbox-->
+                        <TextBlock Background="Aquamarine" Grid.Row="0" Grid.Column="0">Séries disponibles :</TextBlock>
+                        
+                        <Grid Grid.Row="1" Background="Chocolate" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto, Auto"><!--affichage des checkbox-->
+                            <CheckBox Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/><!--"Température"-->
+                            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">Température</TextBlock>
+                        
+                            <CheckBox Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/><!--"Humidité"-->
+                            <TextBlock Grid.Row="1"  Grid.Column="1" VerticalAlignment="Center">Humidité</TextBlock>
+                        </Grid>
+                        
+                        <!--Affichage de la durée-->
+                        <TextBlock Background="Blue" Grid.Row="0" Grid.Column="1">Durée :</TextBlock>
+                        <ComboBox Background="Chartreuse" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100"></ComboBox>
+                    </Grid>
+                    
+                    <!--RIGHT SIDE-->
+                    <TextBlock Grid.Column="2" HorizontalAlignment="Right" Foreground="Goldenrod" Background="Tomato" Name="SelectedThermo"/><!--"thermo selectionné"-->
+                </Grid>
+            </Expander>
         </Grid>
-
         
         <!--MAIN AREA-->
         <Grid Background="Green" Grid.Row="1" ColumnDefinitions="Auto,Auto" Margin="0,10,0,0">
