@@ -10,21 +10,23 @@
         Width="800"
         Height="500">
     <Grid RowDefinitions="50,*" ColumnDefinitions="*,*">
-        <StackPanel>
-            <TextBlock Name="SelectedThermo"/>
-            <TextBlock Text="Thermomètre disponibles :"
+        
+        <StackPanel Grid.Row="0" Margin="0,10,0,0">
+            <TextBlock Margin="10,2,0,0" Foreground="Goldenrod" Name="SelectedThermo"/>
+            <TextBlock Margin="10,10,0,0" Text="Thermomètre disponibles :"
                        FontSize="15"
                        Width="300"
                        Padding="3"
                        HorizontalAlignment="Left"/>
-            <ComboBox SelectionChanged="Choices_OnSelectionChanged" Name="Choices"
+            <ComboBox Margin="10,0,0,0" SelectionChanged="Choices_OnSelectionChanged" Name="Choices"
                       Width="200"
             ></ComboBox>
         </StackPanel>
         
-        <ScrollViewer Grid.Row="1" Grid.Column="0">
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,50,0,0" FontSize="12" Text="Temperatures" TextAlignment="Center"></TextBlock>
+        <ScrollViewer Grid.Row="1" Grid.Column="0" Margin="0,70,0,0">
             <StackPanel>
-                <TextBlock FontSize="12" Text="Temperatures"></TextBlock>
                 <ItemsControl Name="MeasurementsTemperature">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="presentations:MeasurementViewModel">
@@ -34,12 +36,11 @@
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>
-
         
-        <ScrollViewer Grid.Row="1" Grid.Column="1">
+        <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,50,0,0" FontSize="12" Text="Taux d'humidité" TextAlignment="Center"></TextBlock>
+        <ScrollViewer Grid.Row="1" Grid.Column="1" Margin="0,70,0,0">
             <StackPanel>
                 <ItemsControl Name="MeasurementsHumidite">
-                    <TextBlock FontSize="12" Text="Taux d'humidité"></TextBlock>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="presentations:MeasurementViewModel">
                             <views:MeasurementUserControl DataContext="{Binding}" />

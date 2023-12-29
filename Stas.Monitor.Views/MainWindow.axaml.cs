@@ -20,7 +20,6 @@ public partial class MainWindow : Window, IMainView
     {
         if (measurementType == "temperature")
         {
-            measurements = measurements.OrderBy(m => m.Timestamp).ToList();
             measurements = measurements.Where(m => m.TypeMeasurement == "temperature").ToList();
             foreach (var measurement in measurements)
             {
@@ -30,7 +29,6 @@ public partial class MainWindow : Window, IMainView
         }
         else if (measurementType == "humidite")
         {
-            measurements = measurements.OrderBy(m => m.Timestamp).ToList();
             measurements = measurements.Where(m => m.TypeMeasurement == "humidite").ToList();
             foreach (var measurement in measurements)
             {

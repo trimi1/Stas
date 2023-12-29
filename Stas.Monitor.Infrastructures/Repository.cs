@@ -21,11 +21,11 @@ public class Repository : IRepository
     private static readonly string SelectMeasurementsByThermo = "SELECT m.id as MeasurementId," +
                                                                 "m.type_measurement as TypeMeasurement," +
                                                                 "m.value_measurement as ValueMeasurement," +
-                                                                "m.timestamp as Timestamp," +
+                                                                "CONCAT(ELT(WEEKDAY(m.timestamp) + 1, 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'), ' ', DATE_FORMAT(m.timestamp, '%d %M %Y %T')) as Timestamp," +
                                                                 "a.gap_measurement as GapMeasurement " +
                                                                 "FROM measurements m LEFT JOIN alerts a ON m.id = a.id_measurement " +
-                                                                "WHERE m.id_thermometer = (SELECT id FROM thermometers WHERE name = @thermometerName)";
-
+                                                                "WHERE m.id_thermometer = (SELECT id FROM thermometers WHERE name = ?) " +
+                                                                "ORDER BY m.timestamp DESC";
 
     public Repository(ConnectionDb connectionDb)
     {
@@ -71,13 +71,13 @@ public class Repository : IRepository
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
-                var timestampString = reader.GetString(3);
-                DateTime timestamp;
-                if (DateTime.TryParse(timestampString, out timestamp))
-                {
+                // var timestampString = reader.GetString(3);
+                // DateTime timestamp;
+                // if (DateTime.TryParse(timestampString, out timestamp))
+                // {
                     var gapMeasurement = reader.IsDBNull(4) ? null : reader.GetString(4);
-                    measurements.Add(new Measurement(reader.GetString(1), timestamp, reader.GetString(2), gapMeasurement));
-                }
+                    measurements.Add(new Measurement(reader.GetString(1),  reader.GetString(3), reader.GetString(2), gapMeasurement));
+                // }
             }
         }
         catch (Exception e) when (e is MySqlException || e is IOException)

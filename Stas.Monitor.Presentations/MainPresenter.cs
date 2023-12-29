@@ -1,4 +1,5 @@
 ﻿using Stas.Monitor.Domains;
+using Stas.Monitor.Domains.my_exceptions;
 
 namespace Stas.Monitor.Presentations;
 
@@ -21,6 +22,10 @@ public class MainPresenter
     {
         _mainWindow.ClearItemsMeasurementsControl();
         var measurements = _repository.GetMeasurementsByThermometerName(_actualThermometerName);
+        if (measurements.Count == 0)
+        {
+            throw new UnableToReadDataException();
+        }
         foreach (var measurementType in measurements.Select(m => m.TypeMeasurement).Distinct())
         {
             var measurementsOfType = measurements

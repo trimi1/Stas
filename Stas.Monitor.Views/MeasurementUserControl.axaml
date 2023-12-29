@@ -1,4 +1,19 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+﻿<!-- <UserControl xmlns="https://github.com/avaloniaui" -->
+<!--              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" -->
+<!--              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" -->
+<!--              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" -->
+<!--              xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations" -->
+<!--              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450" -->
+<!--              x:Class="Stas.Monitor.Views.MeasurementUserControl" -->
+<!--              x:DataType="presentations:MeasurementViewModel"> -->
+<!--     <StackPanel> -->
+<!--         <TextBlock Text="{Binding ValueMeasurement}"></TextBlock> -->
+<!--         <TextBlock Text="{Binding Timestamp}"></TextBlock> -->
+<!--         <TextBlock Text="{Binding GapMeasurement, FallbackValue=''}"></TextBlock> -->
+<!--     </StackPanel> -->
+<!-- </UserControl> -->
+
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -6,28 +21,11 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Stas.Monitor.Views.MeasurementUserControl"
              x:DataType="presentations:MeasurementViewModel">
-    <StackPanel>
-        <TextBlock Text="{Binding ValueMeasurement}"></TextBlock>
-        <TextBlock Text="{Binding Timestamp}"></TextBlock>
-        <TextBlock Text="{Binding GapMeasurement, FallbackValue=''}"></TextBlock>
-    </StackPanel>
+    <Border Name="MeasurementBorder" BorderBrush="DimGray" BorderThickness="2" Background="#3f3f3f">
+        <Grid RowDefinitions="*,*" ColumnDefinitions="15,*"><!--Name="MeasurementStackPanel"-->
+            <TextBlock Grid.Column="1" Margin="0,10,300,0" FontSize="33" Text="{Binding ValueMeasurement}" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="2" Margin="85,5,20,0" Text="{Binding Timestamp}" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock Grid.Row="1" Grid.Column="2" Margin="170,0,0,5" FontSize="20" Text="{Binding GapMeasurement, FallbackValue=''}" HorizontalAlignment="Center"></TextBlock>
+        </Grid>
+    </Border>
 </UserControl>
-
-<!-- <UserControl xmlns="https://github.com/avaloniaui" -->
-<!--              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" -->
-<!--              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" -->
-<!--              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" -->
-<!--              xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations" -->
-<!--              xmlns:views="clr-namespace:Stas.Monitor.Views" -->
-<!--              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450" -->
-<!--              x:Class="Stas.Monitor.Views.MeasurementUserControl" -->
-<!--              x:DataType="presentations:MeasurementViewModel"> -->
-<!--     <UserControl.Resources> -->
-<!--         <views:TypeToColorConverter x:Key="TypeToColorConverter"/> -->
-<!--     </UserControl.Resources> -->
-<!--     <StackPanel> -->
-<!--         <TextBlock Text="{Binding ValueMeasurement}"></TextBlock> -->
-<!--         <TextBlock Text="{Binding Timestamp}"></TextBlock> -->
-<!--         <TextBlock Text="{Binding GapMeasurement, FallbackValue=''}"></TextBlock> -->
-<!--     </StackPanel> -->
-<!-- </UserControl> -->
