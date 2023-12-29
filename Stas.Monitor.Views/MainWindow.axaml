@@ -20,19 +20,10 @@
                 <Expander.Header>
                     Options d'affichage
                 </Expander.Header>
-                <!--<Grid >
-                    <TextBlock Grid.Row="0" Grid.Column="0"
-                               VerticalAlignment="Center">Search</TextBlock>
-                    <TextBox Grid.Row="0" Grid.Column="1"
-                             Watermark="Search text" Width="200" />
-                    <TextBlock Grid.Row="1" Grid.Column="0"
-                               VerticalAlignment="Center">Case sensitive?</TextBlock>
-                    <CheckBox Grid.Row="1" Grid.Column="1" />
-                </Grid>-->
                 <Grid Background="Fuchsia" RowDefinitions="*,*" ColumnDefinitions="Auto,Auto,*">
                     <!--LEFT SIDE-->
                     <StackPanel Grid.Column="0" Background="Aqua">
-                        <TextBlock Background="Brown" Text="Thermomètre disponibles :"
+                        <TextBlock Background="Brown" Text="Thermomètres disponibles :"
                                    FontSize="15"
                                    FontWeight="Bold"
                                    Padding="3"
@@ -55,7 +46,11 @@
                         
                         <!--Affichage de la durée-->
                         <TextBlock Background="Blue" Grid.Row="0" Grid.Column="1">Durée :</TextBlock>
-                        <ComboBox Background="Chartreuse" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100"></ComboBox>
+                        <ComboBox Background="Chartreuse" Grid.Row="1" Grid.Column="1" Name="Duration" Width="100">
+                            <ComboBoxItem>30 secondes</ComboBoxItem>
+                            <ComboBoxItem>1 minute</ComboBoxItem>
+                            <ComboBoxItem>5 minutes</ComboBoxItem>
+                        </ComboBox>
                     </Grid>
                     
                     <!--RIGHT SIDE-->
@@ -66,7 +61,7 @@
         
         <!--MAIN AREA-->
         <Grid Background="Green" Grid.Row="1" ColumnDefinitions="Auto,Auto" Margin="0,10,0,0">
-            <!--TEMPERATURES-->
+            <!--mesures temperatures-->
             <Grid Background="Chocolate" Grid.Column="0" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
                 <TextBlock Background="Khaki" Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Temperatures" TextAlignment="Center"></TextBlock>
                 <ScrollViewer Background="Plum" Grid.Row="1">
@@ -79,7 +74,7 @@
                     </ItemsControl>
                 </ScrollViewer>
             </Grid>
-            <!--HUMIDITE-->
+            <!--mesures humidités-->
             <Grid Background="Aquamarine" Grid.Column="1" HorizontalAlignment="Center" RowDefinitions="Auto,*" Width="400">
                 <TextBlock Background="Chartreuse" Grid.Row="0" FontWeight="Bold" FontSize="18" Text="Taux d'humidité" TextAlignment="Center"></TextBlock>
                 <ScrollViewer Background="Maroon" Grid.Row="1">
