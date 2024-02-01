@@ -7,16 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 //Aggregator peut herité de abstractProbePublisher (à renommer)
 public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implements Subscriber<Measurement> {
-    final private List<Subscriber> aggregatorSubscribers = new ArrayList<>();
     final private List<Measurement> measurements = new ArrayList<>();
     private int increment = 0;
 
     public Aggregator(){}
-
-    @Override
-    public void subscribe(Subscriber subscriber) {
-        this.aggregatorSubscribers.add(subscriber);
-    }
 
     /**
      * Ajoute la mesure à la liste des mesures et incrémente le compteur.
@@ -29,7 +23,7 @@ public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implement
         this.increment++;
         int maxMeasurements = 20;
         if (this.increment==maxMeasurements) {
-            this.aggregatorSubscribers.forEach(subscriber -> subscriber.onNext(calculateAverage()));
+            notifySubscribers(calculateAverage());
             resetMeasurement();
         }
     }
