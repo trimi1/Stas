@@ -51,7 +51,7 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public boolean isThermometerInDB() {
+    public boolean isThermometerInDB() throws SQLException{
         if (thermometerName == null) {
             throw new IllegalArgumentException("Dev : Le nom du thermomètre ne peut pas être null.\n");
         }
@@ -67,14 +67,16 @@ public class Repository implements IRepository {
             }
         }catch (IllegalArgumentException e) {
             LOG.error(e.getMessage());
+            throw new IllegalArgumentException("Dev : Une erreur de type IllegalArgumentException est survenue.\n");
         }
         catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
+            throw new SQLException("Dev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
         }
         return false;
     }
 
-    private int getThermometerId(Connection connection) {
+    private int getThermometerId(Connection connection) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {
             statement.setString(1, thermometerName);
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -87,8 +89,9 @@ public class Repository implements IRepository {
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
+            throw new SQLException("Dev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
         }
-        return -1;
+        //return -1;
     }
 
     @Override
@@ -99,13 +102,19 @@ public class Repository implements IRepository {
         try (Connection connection = connectionDB.getConnection()) {
             connection.setAutoCommit(false);
 
-            int measurementId = insertMeasurement(connection, measurementDTO);
+            try {
+                int measurementId = insertMeasurement(connection, measurementDTO);
 
-            if (measurementId > 0) {
-                insertAlert(connection, alertDTO, measurementId);
-                connection.commit();
-            } else {
+                if (measurementId > 0) {
+                    insertAlert(connection, alertDTO, measurementId);
+                    connection.commit();
+                } else {
+                    connection.rollback();
+                }
+            } catch (SQLException e) {
                 connection.rollback();
+                LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());
+                throw new UnableToInsertDataException();
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());

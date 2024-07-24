@@ -9,9 +9,117 @@
       <div>
         <h2>ClassLackingOfCohesion (violation count: 1)</h2>
         <div>
-          <strong>Type: AbstractPublisher begins at 6 ends at 19</strong>
+          <strong>Type: Aggregator begins at 9 ends at 158</strong>
           <p>
 This class members does not seem to form a cohesive set.
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>TooManyFields (violation count: 1)</h2>
+        <div>
+          <strong>Type: Aggregator begins at 9 ends at 158</strong>
+          <p>
+Too many fields
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>NcssCount (violation count: 2)</h2>
+        <div>
+          <strong>Type: Aggregator begins at 109 ends at 139</strong>
+          <p>
+The method 'handleMeasurementAndAlert(Measurement, double, Alert)' has a NCSS line count of 23.
+</p>
+        </div>
+        <div>
+          <strong>Type: Repository begins at 98 ends at 123</strong>
+          <p>
+The method 'saveMeasurementWithAlert(String, LocalDateTime)' has a NCSS line count of 17.
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>CyclomaticComplexity (violation count: 2)</h2>
+        <div>
+          <strong>Type: Aggregator begins at 109 ends at 139</strong>
+          <p>
+The method 'handleMeasurementAndAlert(Measurement, double, Alert)' has a cyclomatic complexity of 8.
+</p>
+        </div>
+        <div>
+          <strong>Type: Repository begins at 54 ends at 77</strong>
+          <p>
+The method 'isThermometerInDB()' has a cyclomatic complexity of 8.
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>NullAssignment (violation count: 1)</h2>
+        <div>
+          <strong>Type: Aggregator begins at 121 ends at 121</strong>
+          <p>
+Assigning an Object to null is a code smell.  Consider refactoring.
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>UnusedPrivateField (violation count: 1)</h2>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 19 ends at 19</strong>
+          <p>
+Avoid unused private fields such as 'GAP_MEASUREMENT_ZERO'.
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>SystemPrintln (violation count: 5)</h2>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 122 ends at 122</strong>
+          <p>
+System.out.println is used
+</p>
+        </div>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 123 ends at 123</strong>
+          <p>
+System.out.println is used
+</p>
+        </div>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 126 ends at 126</strong>
+          <p>
+System.out.println is used
+</p>
+        </div>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 131 ends at 131</strong>
+          <p>
+System.out.println is used
+</p>
+        </div>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 132 ends at 132</strong>
+          <p>
+System.out.println is used
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>AvoidDuplicateLiterals (violation count: 1)</h2>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 123 ends at 123</strong>
+          <p>
+The String literal "dd/MM/yyyy HH:mm:ss" appears 4 times in this file; the first occurrence is on line 123
+</p>
+        </div>
+      </div>
+      <div>
+        <h2>UseLocaleWithCaseConversions (violation count: 1)</h2>
+        <div>
+          <strong>Type: ThermometerPresenter begins at 123 ends at 123</strong>
+          <p>
+When doing a String.toLowerCase()/toUpperCase() call, use a Locale
 </p>
         </div>
       </div>
