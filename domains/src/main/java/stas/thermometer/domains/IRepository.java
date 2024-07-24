@@ -2,14 +2,15 @@ package stas.thermometer.domains;
 
 import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
 
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 
 public interface IRepository {
-    String getThermometerName();
+    String getThermometerName() throws SQLException;
 
     void saveThermometer() throws UnableToInsertDataException;
 
-    boolean isThermometerInDB();
+    boolean isThermometerInDB() throws SQLException;
 
     void saveMeasurementWithAlert(String[] measurementsAndAlertTab, LocalDateTime dateTime) throws UnableToInsertDataException;
 

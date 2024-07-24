@@ -1,3 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2023-12-27T14:28:50.118">
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2024-07-23T18:49:03.217">
+<file name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src\main\java\stas\thermometer\infrastructures\Repository.java">
+<violation beginline="54" endline="77" begincolumn="12" endcolumn="5" rule="CyclomaticComplexity" ruleset="Design" package="stas.thermometer.infrastructures" class="Repository" method="isThermometerInDB" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'isThermometerInDB()' has a cyclomatic complexity of 8.
+</violation>
+<violation beginline="98" endline="123" begincolumn="12" endcolumn="5" rule="NcssCount" ruleset="Design" package="stas.thermometer.infrastructures" class="Repository" method="saveMeasurementWithAlert" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#ncsscount" priority="3">
+The method 'saveMeasurementWithAlert(String, LocalDateTime)' has a NCSS line count of 17.
+</violation>
+</file>
 </pmd>
