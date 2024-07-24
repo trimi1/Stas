@@ -5,12 +5,31 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-//Aggregator peut herité de abstractProbePublisher (à renommer)
-public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implements Subscriber<Measurement> {
+
+public class Aggregator implements Subscriber<Measurement>, Publisher<Measurement> {
+    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
     final private List<Measurement> measurements = new ArrayList<>();
     private int increment = 0;
+    private static final double GAP_MEASUREMENT_ZERO = 0.0;
+    //TODO OK:AOUT: AJOUTER VARIABLE GLOBAL DE TEMPS (debut de l'alerte) ET CONTEUR POUR L'ALERTE
+    private LocalDateTime startAlertDatetime = null;
+    private int alertPositiveCount = 0;
+    private int alertNegativeCount = 0;
+    private int goodMeasurementCount = 0;
+
 
     public Aggregator(){}
+
+    @Override
+    public void subscribe(Subscriber<Measurement> subscriber) {
+        this.subscribers.add(subscriber);
+    }
+
+    public void notifySubscribers(Measurement measurement, Alert alert) {
+        for (Subscriber<Measurement> s : this.subscribers) {
+            s.onNext(measurement, alert);
+        }
+    }
 
     /**
      * Ajoute la mesure à la liste des mesures et incrémente le compteur.
@@ -18,12 +37,16 @@ public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implement
      * @param measurement : la mesure à ajouter à la liste
      */
     @Override
-    public void onNext(Measurement measurement) {
+    public void onNext(Measurement measurement, Alert alert) {
         this.measurements.add(measurement);
         this.increment++;
         int maxMeasurements = 20;
         if (this.increment==maxMeasurements) {
-            notifySubscribers(calculateAverage());
+            Measurement averageMeasurement = calculateAverage();
+            double gapMeasurement = getGapMeasurement(averageMeasurement);
+
+            handleMeasurementAndAlert(averageMeasurement, gapMeasurement, alert);
+
             resetMeasurement();
         }
     }
@@ -32,15 +55,14 @@ public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implement
      * Calcule la moyenne des mesures et la retourne.
      * @return la moyenne des mesures
      */
-    public MeasurementAndAlert calculateAverage() {
+    public Measurement calculateAverage() {
         LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();
         double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::measurementValue).average().orElse(0.0);
         double roundedAverageMeasurement = (new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
         String typeMeasurement = this.measurements.get(0).typeMeasurement();
-        Measurement averageMeasurement = new Measurement(roundedAverageMeasurement, firstMeasurement, this.measurements.get(0).expectedMeasurement(), typeMeasurement);
-
         this.increment = 0;
-        return new MeasurementAndAlert(averageMeasurement, getGapMeasurement(averageMeasurement));
+        return new Measurement(roundedAverageMeasurement, firstMeasurement, this.measurements.get(0).expectedMeasurement(), typeMeasurement);
+        //double gapMeasurement = getGapMeasurement(averageMeasurement); ---> pr calculer le gap
     }
 
     /**
@@ -54,6 +76,74 @@ public class Aggregator extends AbstractPublisher<MeasurementAndAlert> implement
             gapMeasurement = 0;
         }
         return gapMeasurement;
+    }
+
+    /**
+     * Crée une alerte et l'envoie aux abonnés.
+     * @param isFinishedAlert : true si l'alerte est terminée, false sinon
+     * @param gapMeasurement : la différence de température
+     * @param duration : la durée de l'alerte
+     * @param averageMeasurement : la moyenne des mesures
+     */
+    private void alertCreation(boolean isFinishedAlert, double gapMeasurement, int duration, Measurement averageMeasurement) {
+        LocalDateTime endAlertDatetime = startAlertDatetime.plusSeconds(duration);
+        LocalDateTime[] dateTimesAlert = {startAlertDatetime, averageMeasurement.dateTime(), endAlertDatetime};
+        Alert alert = new Alert(gapMeasurement, isAlertPositive(), isFinishedAlert, duration, dateTimesAlert);
+        notifySubscribers(averageMeasurement, alert);
+    }
+
+    /**
+     * Gère les mesures et les alertes.
+     * @param averageMeasurement : la moyenne des mesures
+     * @param gapMeasurement : la différence de température
+     * @param alert : l'alerte
+     * Explication du fonctionnement :
+     * 1. On additionne les alertes positives et négatives dans alertCount et on multiplie par 2 alertCount pour obtenir la durée de l'alerte en secondes.
+     * 2. Si gapMeasurement est égal à 0, celà signifie qu'il n'y a pas de différence de température/humidité par rapport à celle attendue.
+     *    2.1. on est donbc face à une bonne mesure, on incrémente goodMeasurementCount.
+     *    2.2. Si goodMeasurementCount est égal à 2 et qu'il y a eu des alertes, celà signifie que l'alerte n'est pas terminée. (2 bonne mesures X 2 secondes = 4 secondes)
+     *    2.3. Si goodMeasurementCount est égal à 3 et qu'il y a eu des alertes, celà signifie que l'alerte est terminée. (3 bonne mesures X 2 secondes = 6 secondes)
+     *    ---> On réinitialise les compteurs et startAlertDatetime.
+     *    ...
+     */
+    private void handleMeasurementAndAlert(Measurement averageMeasurement, double gapMeasurement, Alert alert) {
+        int alertCount = alertPositiveCount + alertNegativeCount;
+        int duration = 2 * alertCount;
+
+        if (gapMeasurement == GAP_MEASUREMENT_ZERO) {
+            goodMeasurementCount++;
+            if (goodMeasurementCount == 2 && alertCount > 0) {
+                alertCreation(false, gapMeasurement, duration, averageMeasurement);
+            } else if (goodMeasurementCount == 3 && alertCount > 0) {// Réinitialiser les compteurs et startAlertDatetime si 6 secondes se sont écoulées avec de bonnes mesures
+                alertPositiveCount = 0;
+                alertNegativeCount = 0;
+                goodMeasurementCount = 0;
+                startAlertDatetime = null;
+
+                alertCreation(true, gapMeasurement, duration, averageMeasurement);
+            }
+            notifySubscribers(averageMeasurement, alert); // Alert est null dans ce cas
+        } else {
+            if (startAlertDatetime == null) {
+                startAlertDatetime = averageMeasurement.dateTime();
+            }
+
+            if (gapMeasurement > 0) {
+                alertPositiveCount++;
+            } else {
+                alertNegativeCount++;
+            }
+
+            alertCreation(false, gapMeasurement, duration, averageMeasurement);
+        }
+    }
+
+    /**
+     * Vérifie si le nombre d'alertes positives est supérieur au nombre d'alertes négatives.
+     * @return true si le nombre d'alertes positives est supérieur au nombre d'alertes négatives, false sinon
+     */
+    private boolean isAlertPositive() {
+        return alertPositiveCount > alertNegativeCount;
     }
 
     public void resetMeasurement() {
