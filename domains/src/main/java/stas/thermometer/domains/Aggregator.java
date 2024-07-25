@@ -45,7 +45,9 @@ public class Aggregator implements Subscriber<Measurement>, Publisher<Measuremen
             Measurement averageMeasurement = calculateAverage();
             double gapMeasurement = getGapMeasurement(averageMeasurement);
 
-            handleMeasurementAndAlert(averageMeasurement, gapMeasurement, alert);
+            if (averageMeasurement.typeMeasurement().equals("temperature")) {//TODO :AOUT:DEBUG A RETIRER
+                handleMeasurementAndAlert(averageMeasurement, gapMeasurement, alert);
+            }
 
             resetMeasurement();
         }
@@ -100,27 +102,40 @@ public class Aggregator implements Subscriber<Measurement>, Publisher<Measuremen
      * Explication du fonctionnement :
      * 1. On additionne les alertes positives et négatives dans alertCount et on multiplie par 2 alertCount pour obtenir la durée de l'alerte en secondes.
      * 2. Si gapMeasurement est égal à 0, celà signifie qu'il n'y a pas de différence de température/humidité par rapport à celle attendue.
-     *    2.1. on est donbc face à une bonne mesure, on incrémente goodMeasurementCount.
+     *    2.1. on est donc face à une bonne mesure, on incrémente goodMeasurementCount.
      *    2.2. Si goodMeasurementCount est égal à 2 et qu'il y a eu des alertes, celà signifie que l'alerte n'est pas terminée. (2 bonne mesures X 2 secondes = 4 secondes)
      *    2.3. Si goodMeasurementCount est égal à 3 et qu'il y a eu des alertes, celà signifie que l'alerte est terminée. (3 bonne mesures X 2 secondes = 6 secondes)
      *    ---> On réinitialise les compteurs et startAlertDatetime.
-     *    ...
+     *   2.4. On notifie les abonnés avec la moyenne des mesures et null pour l'alerte.
+     * 3. Si gapMeasurement est différent de 0, celà signifie qu'il y a une différence de température/humidité par rapport à celle attendue.
+     *    3.1. Si startAlertDatetime est null, celà signifie que c'est la première alerte, on initialise startAlertDatetime.
+     *    3.2. On incrémente alertPositiveCount si gapMeasurement est positif, alertNegativeCount sinon.
+     *    3.3. On crée l'alerte et on notifie les abonnés.
      */
     private void handleMeasurementAndAlert(Measurement averageMeasurement, double gapMeasurement, Alert alert) {
+        System.out.println("|-------------------------------------------------------------------|");
         int alertCount = alertPositiveCount + alertNegativeCount;
         int duration = 2 * alertCount;
 
+        System.out.println("-----------DEBUG : alertCount = " + alertCount);
         if (gapMeasurement == GAP_MEASUREMENT_ZERO) {
-            goodMeasurementCount++;
-            if (goodMeasurementCount == 2 && alertCount > 0) {
+            if (alertCount > 0) {
+                goodMeasurementCount++;
+            }
+
+            System.out.println("-----------DEBUG : goodMeasurementCount = " + goodMeasurementCount);
+            if (goodMeasurementCount <= 2 && alertCount > 0) {
                 alertCreation(false, gapMeasurement, duration, averageMeasurement);
+                System.out.println("///---///--///---///DEBUG : Alerte suspendu");
             } else if (goodMeasurementCount == 3 && alertCount > 0) {// Réinitialiser les compteurs et startAlertDatetime si 6 secondes se sont écoulées avec de bonnes mesures
+                alertCreation(true, gapMeasurement, duration, averageMeasurement);
+
+                goodMeasurementCount = 0;
                 alertPositiveCount = 0;
                 alertNegativeCount = 0;
-                goodMeasurementCount = 0;
                 startAlertDatetime = null;
 
-                alertCreation(true, gapMeasurement, duration, averageMeasurement);
+                System.out.println("///////////////////DEBUG : Alerte terminée");
             }
             notifySubscribers(averageMeasurement, alert); // Alert est null dans ce cas
         } else {
@@ -130,11 +145,15 @@ public class Aggregator implements Subscriber<Measurement>, Publisher<Measuremen
 
             if (gapMeasurement > 0) {
                 alertPositiveCount++;
+                System.out.println("-----------DEBUG : alertPositiveCount = " + alertPositiveCount);
+
             } else {
                 alertNegativeCount++;
+                System.out.println("-----------DEBUG : alertNegativeCount = " + alertNegativeCount);
             }
 
             alertCreation(false, gapMeasurement, duration, averageMeasurement);
+            System.out.println("/................./DEBUG : Alerte en cours");
         }
     }
 
