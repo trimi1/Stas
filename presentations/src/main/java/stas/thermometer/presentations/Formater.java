@@ -1,5 +1,7 @@
 package stas.thermometer.presentations;
 
+import stas.thermometer.domains.Alert;
+
 import java.text.DecimalFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -20,6 +22,20 @@ public class Formater {
             return (FunctionalFormater<T>) doubleFormatter;
         } else {
             return (FunctionalFormater<T>) dateFormatter;
+        }
+    }
+
+    public String alertFormat(Alert alert, String categoryAlert, String format) {
+
+        //LocalDateTime startAlertDatetime, LocalDateTime lastUpdatedDatetime, LocalDateTime endAlertDatetime :ordre dans le tableau
+        String startAlertDatetime = dateFormatter.format(format, alert.dateTimesAlert()[0]);
+        String lastUpdatedDatetime = dateFormatter.format(format, alert.dateTimesAlert()[1]);
+        String endAlertDatetime = dateFormatter.format(format, alert.dateTimesAlert()[2]);
+
+        if (alert.isAlertFinished()) {
+            return String.format("Début %s - %d secondes - %s - Fin %s", startAlertDatetime, alert.duration(), categoryAlert, endAlertDatetime);
+        } else {
+            return String.format("Début %s - %d secondes - %s - Mise à jour %s", startAlertDatetime, alert.duration(), categoryAlert, lastUpdatedDatetime);
         }
     }
 }

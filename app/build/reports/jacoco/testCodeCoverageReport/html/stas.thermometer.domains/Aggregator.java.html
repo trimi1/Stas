@@ -10,26 +10,19 @@ public class Aggregator implements Subscriber&lt;Measurement&gt;, Publisher&lt;M
 <span class="nc" id="L10">    private final List&lt;Subscriber&lt;Measurement&gt;&gt; subscribers = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L11">    final private List&lt;Measurement&gt; measurements = new ArrayList&lt;&gt;();</span>
 <span class="nc" id="L12">    private int increment = 0;</span>
-    private static final double GAP_MEASUREMENT_ZERO = 0.0;
-    //TODO OK:AOUT: AJOUTER VARIABLE GLOBAL DE TEMPS (debut de l'alerte) ET CONTEUR POUR L'ALERTE
-<span class="nc" id="L15">    private LocalDateTime startAlertDatetime = null;</span>
-<span class="nc" id="L16">    private int alertPositiveCount = 0;</span>
-<span class="nc" id="L17">    private int alertNegativeCount = 0;</span>
-<span class="nc" id="L18">    private int goodMeasurementCount = 0;</span>
 
-
-<span class="nc" id="L21">    public Aggregator(){}</span>
+<span class="nc" id="L14">    public Aggregator(){}</span>
 
     @Override
     public void subscribe(Subscriber&lt;Measurement&gt; subscriber) {
-<span class="nc" id="L25">        this.subscribers.add(subscriber);</span>
-<span class="nc" id="L26">    }</span>
-
+<span class="nc" id="L18">        this.subscribers.add(subscriber);</span>
+<span class="nc" id="L19">    }</span>
+    //TODO :AOUT: REFACTORING : Essayer de trouver une solution pour notifySubscribers car je ne peux pas crÃ©er de classe Ã  part Ã  cause de cette mÃ©thode (AlertManager avec les mÃ©thodes handelMeasurementAndAlert, alertCreation, isAlertPositive, getGapMeasurement, etc)
     public void notifySubscribers(Measurement measurement, Alert alert) {
-<span class="nc bnc" id="L29" title="All 2 branches missed.">        for (Subscriber&lt;Measurement&gt; s : this.subscribers) {</span>
-<span class="nc" id="L30">            s.onNext(measurement, alert);</span>
-<span class="nc" id="L31">        }</span>
-<span class="nc" id="L32">    }</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">        for (Subscriber&lt;Measurement&gt; s : this.subscribers) {</span>
+<span class="nc" id="L23">            s.onNext(measurement, alert);</span>
+<span class="nc" id="L24">        }</span>
+<span class="nc" id="L25">    }</span>
 
     /**
      * Ajoute la mesure Ã  la liste des mesures et incrÃ©mente le compteur.
@@ -38,122 +31,33 @@ public class Aggregator implements Subscriber&lt;Measurement&gt;, Publisher&lt;M
      */
     @Override
     public void onNext(Measurement measurement, Alert alert) {
-<span class="nc" id="L41">        this.measurements.add(measurement);</span>
-<span class="nc" id="L42">        this.increment++;</span>
-<span class="nc" id="L43">        int maxMeasurements = 20;</span>
-<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (this.increment==maxMeasurements) {</span>
-<span class="nc" id="L45">            Measurement averageMeasurement = calculateAverage();</span>
-<span class="nc" id="L46">            double gapMeasurement = getGapMeasurement(averageMeasurement);</span>
+<span class="nc" id="L34">        this.measurements.add(measurement);</span>
+<span class="nc" id="L35">        this.increment++;</span>
+<span class="nc" id="L36">        int maxMeasurements = 20;</span>
+<span class="nc bnc" id="L37" title="All 2 branches missed.">        if (this.increment==maxMeasurements) {</span>
+<span class="nc" id="L38">            Measurement averageMeasurement = calculateAverage();</span>
 
-<span class="nc" id="L48">            handleMeasurementAndAlert(averageMeasurement, gapMeasurement, alert);</span>
+<span class="nc" id="L40">            notifySubscribers(averageMeasurement, alert); //DEBUG----if (averageMeasurement.typeMeasurement().equals(&quot;temperature&quot;)) {</span>
 
-<span class="nc" id="L50">            resetMeasurement();</span>
+<span class="nc" id="L42">            resetMeasurement();</span>
         }
-<span class="nc" id="L52">    }</span>
+<span class="nc" id="L44">    }</span>
 
     /**
      * Calcule la moyenne des mesures et la retourne.
      * @return la moyenne des mesures
      */
     public Measurement calculateAverage() {
-<span class="nc" id="L59">        LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();</span>
-<span class="nc" id="L60">        double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::measurementValue).average().orElse(0.0);</span>
-<span class="nc" id="L61">        double roundedAverageMeasurement = (new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
-<span class="nc" id="L62">        String typeMeasurement = this.measurements.get(0).typeMeasurement();</span>
-<span class="nc" id="L63">        this.increment = 0;</span>
-<span class="nc" id="L64">        return new Measurement(roundedAverageMeasurement, firstMeasurement, this.measurements.get(0).expectedMeasurement(), typeMeasurement);</span>
-        //double gapMeasurement = getGapMeasurement(averageMeasurement); ---&gt; pr calculer le gap
-    }
-
-    /**
-     * VÃ©rifie si la diffÃ©rence de tempÃ©rature est supÃ©rieur Ã  10% de la tempÃ©rature attendue
-     * @return la diffÃ©rence de tempÃ©rature si elle est supÃ©rieur Ã  10% de la tempÃ©rature attendue, 0 sinon
-     */
-    public double getGapMeasurement(Measurement measurement) {
-<span class="nc" id="L73">        double gapMeasurement = measurement.measurementValue() - measurement.expectedMeasurement();</span>
-<span class="nc" id="L74">        gapMeasurement = (BigDecimal.valueOf(gapMeasurement).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
-<span class="nc bnc" id="L75" title="All 2 branches missed.">        if (!(Math.abs(gapMeasurement) &gt; (0.1 * measurement.expectedMeasurement()))) {</span>
-<span class="nc" id="L76">            gapMeasurement = 0;</span>
-        }
-<span class="nc" id="L78">        return gapMeasurement;</span>
-    }
-
-    /**
-     * CrÃ©e une alerte et l'envoie aux abonnÃ©s.
-     * @param isFinishedAlert : true si l'alerte est terminÃ©e, false sinon
-     * @param gapMeasurement : la diffÃ©rence de tempÃ©rature
-     * @param duration : la durÃ©e de l'alerte
-     * @param averageMeasurement : la moyenne des mesures
-     */
-    private void alertCreation(boolean isFinishedAlert, double gapMeasurement, int duration, Measurement averageMeasurement) {
-<span class="nc" id="L89">        LocalDateTime endAlertDatetime = startAlertDatetime.plusSeconds(duration);</span>
-<span class="nc" id="L90">        LocalDateTime[] dateTimesAlert = {startAlertDatetime, averageMeasurement.dateTime(), endAlertDatetime};</span>
-<span class="nc" id="L91">        Alert alert = new Alert(gapMeasurement, isAlertPositive(), isFinishedAlert, duration, dateTimesAlert);</span>
-<span class="nc" id="L92">        notifySubscribers(averageMeasurement, alert);</span>
-<span class="nc" id="L93">    }</span>
-
-    /**
-     * GÃ¨re les mesures et les alertes.
-     * @param averageMeasurement : la moyenne des mesures
-     * @param gapMeasurement : la diffÃ©rence de tempÃ©rature
-     * @param alert : l'alerte
-     * Explication du fonctionnement :
-     * 1. On additionne les alertes positives et nÃ©gatives dans alertCount et on multiplie par 2 alertCount pour obtenir la durÃ©e de l'alerte en secondes.
-     * 2. Si gapMeasurement est Ã©gal Ã  0, celÃ  signifie qu'il n'y a pas de diffÃ©rence de tempÃ©rature/humiditÃ© par rapport Ã  celle attendue.
-     *    2.1. on est donbc face Ã  une bonne mesure, on incrÃ©mente goodMeasurementCount.
-     *    2.2. Si goodMeasurementCount est Ã©gal Ã  2 et qu'il y a eu des alertes, celÃ  signifie que l'alerte n'est pas terminÃ©e. (2 bonne mesures X 2 secondes = 4 secondes)
-     *    2.3. Si goodMeasurementCount est Ã©gal Ã  3 et qu'il y a eu des alertes, celÃ  signifie que l'alerte est terminÃ©e. (3 bonne mesures X 2 secondes = 6 secondes)
-     *    ---&gt; On rÃ©initialise les compteurs et startAlertDatetime.
-     *    ...
-     */
-    private void handleMeasurementAndAlert(Measurement averageMeasurement, double gapMeasurement, Alert alert) {
-<span class="nc" id="L110">        int alertCount = alertPositiveCount + alertNegativeCount;</span>
-<span class="nc" id="L111">        int duration = 2 * alertCount;</span>
-
-<span class="nc bnc" id="L113" title="All 2 branches missed.">        if (gapMeasurement == GAP_MEASUREMENT_ZERO) {</span>
-<span class="nc" id="L114">            goodMeasurementCount++;</span>
-<span class="nc bnc" id="L115" title="All 4 branches missed.">            if (goodMeasurementCount == 2 &amp;&amp; alertCount &gt; 0) {</span>
-<span class="nc" id="L116">                alertCreation(false, gapMeasurement, duration, averageMeasurement);</span>
-<span class="nc bnc" id="L117" title="All 4 branches missed.">            } else if (goodMeasurementCount == 3 &amp;&amp; alertCount &gt; 0) {// RÃ©initialiser les compteurs et startAlertDatetime si 6 secondes se sont Ã©coulÃ©es avec de bonnes mesures</span>
-<span class="nc" id="L118">                alertPositiveCount = 0;</span>
-<span class="nc" id="L119">                alertNegativeCount = 0;</span>
-<span class="nc" id="L120">                goodMeasurementCount = 0;</span>
-<span class="nc" id="L121">                startAlertDatetime = null;</span>
-
-<span class="nc" id="L123">                alertCreation(true, gapMeasurement, duration, averageMeasurement);</span>
-            }
-<span class="nc" id="L125">            notifySubscribers(averageMeasurement, alert); // Alert est null dans ce cas</span>
-        } else {
-<span class="nc bnc" id="L127" title="All 2 branches missed.">            if (startAlertDatetime == null) {</span>
-<span class="nc" id="L128">                startAlertDatetime = averageMeasurement.dateTime();</span>
-            }
-
-<span class="nc bnc" id="L131" title="All 2 branches missed.">            if (gapMeasurement &gt; 0) {</span>
-<span class="nc" id="L132">                alertPositiveCount++;</span>
-            } else {
-<span class="nc" id="L134">                alertNegativeCount++;</span>
-            }
-
-<span class="nc" id="L137">            alertCreation(false, gapMeasurement, duration, averageMeasurement);</span>
-        }
-<span class="nc" id="L139">    }</span>
-//    private void handleMeasurementAndAlert(Measurement averageMeasurement, double gapMeasurement, Alert alert) {
-//        LocalDateTime[] dateTimesAlert = {LocalDateTime.now(), LocalDateTime.now(), LocalDateTime.now()};
-//        alert = new Alert(gapMeasurement, isAlertPositive(), true, 0, dateTimesAlert);
-//        notifySubscribers(averageMeasurement, alert);
-//    }
-
-
-    /**
-     * VÃ©rifie si le nombre d'alertes positives est supÃ©rieur au nombre d'alertes nÃ©gatives.
-     * @return true si le nombre d'alertes positives est supÃ©rieur au nombre d'alertes nÃ©gatives, false sinon
-     */
-    private boolean isAlertPositive() {
-<span class="nc bnc" id="L152" title="All 2 branches missed.">        return alertPositiveCount &gt; alertNegativeCount;</span>
+<span class="nc" id="L51">        LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();</span>
+<span class="nc" id="L52">        double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::measurementValue).average().orElse(0.0);</span>
+<span class="nc" id="L53">        double roundedAverageMeasurement = (new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
+<span class="nc" id="L54">        String typeMeasurement = this.measurements.get(0).typeMeasurement();</span>
+<span class="nc" id="L55">        this.increment = 0;</span>
+<span class="nc" id="L56">        return new Measurement(roundedAverageMeasurement, firstMeasurement, this.measurements.get(0).expectedMeasurement(), typeMeasurement);</span>
     }
 
     public void resetMeasurement() {
-<span class="nc" id="L156">        measurements.clear();</span>
-<span class="nc" id="L157">    }</span>
+<span class="nc" id="L60">        measurements.clear();</span>
+<span class="nc" id="L61">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

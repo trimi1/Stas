@@ -7,6 +7,10 @@ public interface ThermometerView {
 
     void showAlert(AlertViewModel alertViewModel);
 
+    void showNoAlert();
+
+    void showAlertPeriod(String message);
+
     void displayOutput(String output);
 
     void displayProbeName(String probeName);

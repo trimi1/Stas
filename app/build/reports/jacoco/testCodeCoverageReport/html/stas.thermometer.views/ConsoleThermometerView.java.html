@@ -26,13 +26,23 @@ public class ConsoleThermometerView implements ThermometerView {
 <span class="nc" id="L26">    }</span>
 
     @Override
-    public void displayOutput(String output) {
-<span class="nc" id="L30">        System.out.println(output);</span>
+    public void showNoAlert() {
+<span class="nc" id="L30">        System.out.println(&quot;PAS D'ALERTE.&quot;);</span>
 <span class="nc" id="L31">    }</span>
 
     @Override
-    public void displayProbeName(String probeName) {
-<span class="nc" id="L35">        System.out.printf(&quot;SONDE %s RELATIVE SELECTIONNEE\n&quot;, probeName.toUpperCase());</span>
+    public void showAlertPeriod(String message) {
+<span class="nc" id="L35">        System.out.println(message);</span>
 <span class="nc" id="L36">    }</span>
+
+    @Override
+    public void displayOutput(String output) {
+<span class="nc" id="L40">        System.out.println(output);</span>
+<span class="nc" id="L41">    }</span>
+
+    @Override
+    public void displayProbeName(String probeName) {
+<span class="nc" id="L45">        System.out.printf(&quot;SONDE %s RELATIVE SELECTIONNEE\n&quot;, probeName.toUpperCase());</span>
+<span class="nc" id="L46">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

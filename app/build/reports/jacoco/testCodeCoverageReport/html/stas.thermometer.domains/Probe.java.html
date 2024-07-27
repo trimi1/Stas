@@ -40,7 +40,7 @@ public class Probe implements Publisher&lt;Measurement&gt; {
     public void refresh() {
 <span class="nc" id="L41">        LocalDateTime timeNow = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);</span>
 
-<span class="nc" id="L43">        ComputeMeasurement compute = new ComputeMeasurement(thermometerData);</span>
+<span class="nc" id="L43">        ComputeProbeMeasurement compute = new ComputeProbeMeasurement(thermometerData);</span>
 <span class="nc" id="L44">        double expectedMeasurement = compute.computeRandomMeasurement(timeNow);</span>
 <span class="nc" id="L45">        double roundedExpectedMeasurement = (new BigDecimal(Double.toString(expectedMeasurement)).setScale(2, RoundingMode.HALF_UP)).doubleValue();</span>
 <span class="nc" id="L46">        double actualMeasurement = roundedExpectedMeasurement + valeurAjoutTemp;</span>

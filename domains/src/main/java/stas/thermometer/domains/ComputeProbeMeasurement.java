@@ -4,9 +4,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
 
-public class ComputeMeasurement {
+public class ComputeProbeMeasurement {
     private final ThermometerData thermometerData;
-    public ComputeMeasurement(ThermometerData thermometerData) {
+    public ComputeProbeMeasurement(ThermometerData thermometerData) {
         this.thermometerData = thermometerData;
     }
     /**

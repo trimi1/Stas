@@ -26,6 +26,16 @@ public class ConsoleThermometerView implements ThermometerView {
     }
 
     @Override
+    public void showNoAlert() {
+        System.out.println("PAS D'ALERTE.");
+    }
+
+    @Override
+    public void showAlertPeriod(String message) {
+        System.out.println(message);
+    }
+
+    @Override
     public void displayOutput(String output) {
         System.out.println(output);
     }

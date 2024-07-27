@@ -16,7 +16,6 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
     private final List<Probe> probes;
     private final IRepository repository;
     private int currentProbeIndex = 0;
-    private static final double GAP_MEASUREMENT_ZERO = 0.0;
 
     public ThermometerPresenter(ThermometerView view, Formater formater, IRepository repository, List<Probe> probes) {
         this.view = view;
@@ -25,16 +24,63 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
         this.probes = probes;
     }
 
+    @Override
+    public void onNext(Measurement measurement, Alert alert) {
+        displayMeasurement(measurement);
+
+        if (alert == null) {
+            displayAndSaveMeasurement(measurement);
+        } else {
+            displayAndSaveMeasurementWithAlert(measurement, alert);
+        }
+    }
+
+    //-----------------METHODES DE RECUPERATION DES DONNEES-----------------\\
     private Probe getCurrentProbeFromIndex() {
         return probes.get(currentProbeIndex);
     }
 
-//    private Probe getProbeByMeasurementType(MeasurementAndAlert measurementAndAlert){
-//        return probes.stream().filter(probe -> probe.getThermometerData().typeMeasurement().equals(measurementAndAlert.measurement().typeMeasurement())).findFirst().get();
-//    }
-
     private Probe getProbeByMeasurementType(Measurement measurement){
         return probes.stream().filter(probe -> probe.getThermometerData().typeMeasurement().equals(measurement.typeMeasurement())).findFirst().get();
+    }
+
+    private String getCategoryAlert(Measurement measurement, Alert alert) {
+        String[] alertsString = getProbeByMeasurementType(measurement).getThermometerData().alertsString();
+        return alert.isAlertPositive() ? alertsString[1] : alertsString[0];
+    }
+
+    //-----------------METHODES DE FORMATTAGE DES DONNEES-----------------\\
+    public String getMeasurementFormatted(Measurement measurement){
+        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
+        return formater.getFormatter(Double.class).format(format, measurement.measurementValue());
+    }
+    public String getDateTimeFormatted(Measurement measurement){
+        String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
+        return formater.getFormatter(LocalDateTime.class).format(format, measurement.dateTime());
+    }
+    public String getExpectedMeasurementFormatted(Measurement measurement){
+        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
+        return formater.getFormatter(Double.class).format(format, measurement.expectedMeasurement());
+    }
+    public String getGapMeasurementFormatted(Measurement measurement, Alert alert){
+        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
+        return formater.getFormatter(Double.class).format(format, alert.gapMeasurement());
+    }
+
+    //-----------------METHODES DE SAUVEGARDE/AFFICHAGE DES DONNEES-----------------\\
+    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
+        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);
+        view.showAlert(alertViewModel);
+    }
+
+    public void displayMeasurement(Measurement measurement) {
+        String measurementFormatted = getMeasurementFormatted(measurement);
+        String dateTimeFormatted = getDateTimeFormatted(measurement);
+        String typeMeasurement = measurement.typeMeasurement();
+
+        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
+        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
+        view.displayAverageMeasurement(measurementViewModel);
     }
 
     public void displayAndSaveThermometer() throws SQLException {
@@ -48,98 +94,46 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
         }
     }
 
-    public String getMeasurementFormatted(Measurement measurement){
-        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
-        return formater.getFormatter(Double.class).format(format, measurement.measurementValue());
-    }
-    public String getDateTimeFormatted(Measurement measurement){
-        String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
-        //TODO :AOUT: RAJOUTER LE NOMBRE DE SECONDES EN FONCTION DU NOMBRE D'APPARITION DE L'ALERTE
-        return formater.getFormatter(LocalDateTime.class).format(format, measurement.dateTime());
-    }
-    public String getExpectedMeasurementFormatted(Measurement measurement){
-        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
-        return formater.getFormatter(Double.class).format(format, measurement.expectedMeasurement());
-    }
-    public String getGapMeasurementFormatted(Measurement measurement, Alert alert){
-        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();
-        return formater.getFormatter(Double.class).format(format, alert.gapMeasurement());
-    }
+    public void displayAndSaveMeasurement(Measurement measurement) {
+        try {
+            String measurementFormatted = getMeasurementFormatted(measurement);
+            String typeMeasurement = measurement.typeMeasurement();
+            LocalDateTime dateTime = measurement.dateTime();
+            //String dateTimeFormatted = getDateTimeFormatted(measurement);
 
-    public void displayMeasurement(Measurement measurement) {
-        String measurementFormatted = getMeasurementFormatted(measurement);
-        String dateTimeFormatted = getDateTimeFormatted(measurement);
-        String typeMeasurement = measurement.typeMeasurement();
+            //MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
+            //if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("\n|-------------------------------------------------------------------|");}
+            //view.displayAverageMeasurement(measurementViewModel);
+            view.showNoAlert();
 
-        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
-        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
-        view.displayAverageMeasurement(measurementViewModel);
-    }
-
-    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
-        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);
-        view.showAlert(alertViewModel);
-    }
-
-    public void saveMeasurement(Measurement measurement, Alert alert) {
-            try {
-                String measurementFormatted = getMeasurementFormatted(measurement);
-                String typeMeasurement = measurement.typeMeasurement();
-                LocalDateTime dateTime = measurement.dateTime();
-                double gapMeasurement = alert.gapMeasurement();
-                if (gapMeasurement != GAP_MEASUREMENT_ZERO) {
-                    String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurement);
-                    String ecartMeasurementFormatted = getGapMeasurementFormatted(measurement, alert);
-                    String[] measurementsTab = {measurementFormatted, typeMeasurement, expectedMeasurementFormatted, ecartMeasurementFormatted};
-                    saveMeasurementWithAlert(getProbeByMeasurementType(measurement), dateTime, measurementsTab, gapMeasurement);
-                } else {
-                    repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);
-                }
-            } catch (UnableToInsertDataException e) {
-                view.displayOutput(e.getMessage());
-            }
-    }
-
-    private void saveMeasurementWithAlert(Probe currentProbeForMeasurement, LocalDateTime dateTime, String[] measurementAndAlertList, double gapMeasurement) throws UnableToInsertDataException {
-        String measurementFormatted = measurementAndAlertList[0];
-        String typeMeasurement = measurementAndAlertList[1];
-        String expectedMeasurementFormatted = measurementAndAlertList[2];
-        String ecartMeasurementFormatted = measurementAndAlertList[3];
-
-        String[] alertsString = currentProbeForMeasurement.getThermometerData().alertsString();
-        String categoryAlert = gapMeasurement > 0 ? alertsString[1] : alertsString[0];
-
-        displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
-
-        String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
-        repository.saveMeasurementWithAlert(measurementsAndAlertTab, dateTime);
-    }
-
-    @Override
-    public void onNext(Measurement measurement, Alert alert) {
-        //TODO OK:AOUT: MODIFER LA METHODE onNext() POUR FAIRE PASSER EN PARAMETRE les records Measurement et Alert
-/*
-        System.out.println("|||||||||||||||||||||||\n--------------------");
-        System.out.println("Measurement : \n measurementValue : " + measurement.measurementValue() + "\n dateTime : " + formater.getFormatter(LocalDateTime.class).format("dd/MM/yyyy HH:mm:ss", measurement.dateTime()) + "\n expectedMeasurement : " + measurement.expectedMeasurement() + "\n typeMeasurement : " + measurement.typeMeasurement().toUpperCase());
-
-        if (alert != null) {
-            System.out.println("|----|");
-            String startAlertDatetimeFormatted = alert.dateTimesAlert()[0] != null ? formater.getFormatter(LocalDateTime.class).format("dd/MM/yyyy HH:mm:ss", alert.dateTimesAlert()[0]) : "null";
-            String lastUpdatedDatetimeFormatted = alert.dateTimesAlert()[1] != null ? formater.getFormatter(LocalDateTime.class).format("dd/MM/yyyy HH:mm:ss", alert.dateTimesAlert()[1]) : "null";
-            String endAlertDatetimeFormatted = alert.dateTimesAlert()[2] != null ? formater.getFormatter(LocalDateTime.class).format("dd/MM/yyyy HH:mm:ss", alert.dateTimesAlert()[2]) : "null";
-
-            System.out.println("Alert : \n gapMeasurement : " + alert.gapMeasurement() + "\n isAlertPositive : " + alert.isAlertPositive() + "\n isAlertFinished : " + alert.isAlertFinished() + "\n duration : " + alert.duration() + "\n startAlertDatetime : " + startAlertDatetimeFormatted + "\n lastUpdatedDatetime : " + lastUpdatedDatetimeFormatted + "\n endAlertDatetime : " + endAlertDatetimeFormatted);
-            System.out.println("--------------------");
-        }
-*/
-
-        displayMeasurement(measurement);
-        if (alert != null) {
-            saveMeasurement(measurement, alert);
+            repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);
+        } catch (UnableToInsertDataException e) {
+            view.displayOutput(e.getMessage());
         }
     }
 
-    ///////// MENU \\\\\\\\\
+    private void displayAndSaveMeasurementWithAlert(Measurement measurement, Alert alert) {
+        try {
+            String measurementFormatted = getMeasurementFormatted(measurement);
+            String typeMeasurement = measurement.typeMeasurement();
+            LocalDateTime dateTime = measurement.dateTime();
+            String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurement);
+            String ecartMeasurementFormatted = getGapMeasurementFormatted(measurement, alert);
+            String categoryAlert = getCategoryAlert(measurement, alert);
+            String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
+
+            //if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("\n|-------------------------------------------------------------------|");}
+            displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
+            view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, format));
+
+            String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
+            repository.saveMeasurementWithAlert(measurementsAndAlertTab, dateTime);
+        } catch (UnableToInsertDataException e) {
+            view.displayOutput(e.getMessage());
+        }
+    }
+
+    //-----------------MENU DE L'APPLICATION-----------------\\
     public void runMainLoop() throws IOException {
         try (var input = new BufferedReader(new InputStreamReader(System.in))) {
             boolean quitRequested;

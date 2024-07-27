@@ -36,10 +36,12 @@ public class App {
             Probe probeHumidity = new Probe(humidityData);
             Aggregator aggregatorTemperature = new Aggregator();
             Aggregator aggregatorHumidity = new Aggregator();
+            AlertManager alertManagerTemperature = new AlertManager();
+            AlertManager alertManagerHumidity = new AlertManager();
 
             Formater formater = new Formater();//**Créer Formater (pr formatter les données)
             ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));
-            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, presenter);//**Pattern Observer : Souscrire les objets
+            subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, alertManagerTemperature, alertManagerHumidity, presenter);//**Pattern Observer : Souscrire les objets
 
             ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms
 
@@ -84,7 +86,7 @@ public class App {
                 temperatureJalons,
                 temperatureFormats,
                 new double[] {0.5, 0.5},
-                new String[] {"Trop froid", "Trop chaud"});//**Initialiser les données de la sonde de température
+                new String[] {"Refroidissement", "Surchauffe"});//**Initialiser les données de la sonde de température
         ThermometerData humidityData = new ThermometerData(
                 "humidite",
                 humidityJalons,
@@ -110,11 +112,13 @@ public class App {
         return configReader.readConfigProperties();//**Lire le fichier de configuration
     }
 
-    private static void subscribeObjects(Probe probeTemperature, Probe probeHumidity, Aggregator aggregatorTemperature, Aggregator aggregatorHumidity, ThermometerPresenter presenter){
+    private static void subscribeObjects(Probe probeTemperature, Probe probeHumidity, Aggregator aggregatorTemperature, Aggregator aggregatorHumidity, AlertManager alertManagerTemperature, AlertManager alertManagerHumidity, ThermometerPresenter presenter) {
         probeTemperature.subscribe(aggregatorTemperature);
         probeHumidity.subscribe(aggregatorHumidity);
-        aggregatorTemperature.subscribe(presenter);
-        aggregatorHumidity.subscribe(presenter);
+        aggregatorTemperature.subscribe(alertManagerTemperature);
+        aggregatorHumidity.subscribe(alertManagerHumidity);
+        alertManagerTemperature.subscribe(presenter);
+        alertManagerHumidity.subscribe(presenter);
     }
 
     private static ScheduledExecutorService setupThread(Probe probeTemperature, Probe probeHumidity) {

@@ -1,4 +1,4 @@
-Tue Jul 23 18:53:37 CEST 2024 Thread[Test worker,5,main] Cleanup action starting
+Fri Jul 26 21:11:23 CEST 2024 Thread[Test worker,5,main] Cleanup action starting
 java.sql.SQLException: Database '../WrongUrlTest' not found.
 	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source)
 	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source)
@@ -225,8 +225,8 @@ ERROR XJ004: Database '../WrongUrlTest' not found.
 ============= end nested exception, level (1) ===========
 Cleanup action completed
 ----------------------------------------------------------------
-Tue Jul 23 18:53:37 CEST 2024:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-0190-e083-450e-00000d1c7690 
+Fri Jul 26 21:11:23 CEST 2024:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-0190-f074-7798-00000d33d768 
 on database directory C:\PROJET_AI_2023\stas.thermometer\derbyStasTest with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5e2de80c 
 Loaded from file:/C:/Users/Darda/.gradle/caches/modules-2/files-2.1/org.apache.derby/derby/10.14.2.0/7efad40ef52fbb1f08142f07a83b42d29e47d8ce/derby-10.14.2.0.jar
 java.vendor=Oracle Corporation
