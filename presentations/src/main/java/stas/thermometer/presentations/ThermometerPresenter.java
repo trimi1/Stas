@@ -26,10 +26,10 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
 
     @Override
     public void onNext(Measurement measurement, Alert alert) {
-        displayMeasurement(measurement);
+        displayMeasurement(measurement, alert);
 
         if (alert == null) {
-            displayAndSaveMeasurement(measurement);
+            saveMeasurement(measurement);
         } else {
             displayAndSaveMeasurementWithAlert(measurement, alert);
         }
@@ -68,21 +68,6 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
     }
 
     //-----------------METHODES DE SAUVEGARDE/AFFICHAGE DES DONNEES-----------------\\
-    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
-        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);
-        view.showAlert(alertViewModel);
-    }
-
-    public void displayMeasurement(Measurement measurement) {
-        String measurementFormatted = getMeasurementFormatted(measurement);
-        String dateTimeFormatted = getDateTimeFormatted(measurement);
-        String typeMeasurement = measurement.typeMeasurement();
-
-        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
-        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
-        view.displayAverageMeasurement(measurementViewModel);
-    }
-
     public void displayAndSaveThermometer() throws SQLException {
         view.displayConfigName(repository.getThermometerName());
         try {
@@ -94,22 +79,33 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
         }
     }
 
-    public void displayAndSaveMeasurement(Measurement measurement) {
+    public void displayMeasurement(Measurement measurement, Alert alert) {
+        String measurementFormatted = getMeasurementFormatted(measurement);
+        String dateTimeFormatted = getDateTimeFormatted(measurement);
+        String typeMeasurement = measurement.typeMeasurement();
+
+        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
+        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
+        view.displayAverageMeasurement(measurementViewModel);
+        if (alert == null) {
+            view.showNoAlert();
+        }
+    }
+
+    public void saveMeasurement(Measurement measurement) {
         try {
             String measurementFormatted = getMeasurementFormatted(measurement);
             String typeMeasurement = measurement.typeMeasurement();
             LocalDateTime dateTime = measurement.dateTime();
-            //String dateTimeFormatted = getDateTimeFormatted(measurement);
-
-            //MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
-            //if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("\n|-------------------------------------------------------------------|");}
-            //view.displayAverageMeasurement(measurementViewModel);
-            view.showNoAlert();
-
             repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);
         } catch (UnableToInsertDataException e) {
             view.displayOutput(e.getMessage());
         }
+    }
+
+    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
+        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);
+        view.showAlert(alertViewModel);
     }
 
     private void displayAndSaveMeasurementWithAlert(Measurement measurement, Alert alert) {
@@ -122,7 +118,6 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
             String categoryAlert = getCategoryAlert(measurement, alert);
             String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
 
-            //if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("\n|-------------------------------------------------------------------|");}
             displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
             view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, format));
 
