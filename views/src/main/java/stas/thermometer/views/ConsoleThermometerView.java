@@ -32,7 +32,7 @@ public class ConsoleThermometerView implements ThermometerView {
 
     @Override
     public void showAlertPeriod(String message) {
-        System.out.println(message);
+        System.out.printf(message);
     }
 
     @Override

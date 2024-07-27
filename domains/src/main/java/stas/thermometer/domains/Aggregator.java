@@ -6,23 +6,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Aggregator implements Subscriber<Measurement>, Publisher<Measurement> {
-    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
+public class Aggregator extends AbstractPublisher<Measurement> implements Subscriber<Measurement> {
     final private List<Measurement> measurements = new ArrayList<>();
     private int increment = 0;
 
     public Aggregator(){}
-
-    @Override
-    public void subscribe(Subscriber<Measurement> subscriber) {
-        this.subscribers.add(subscriber);
-    }
-
-    public void notifySubscribers(Measurement measurement, Alert alert) {
-        for (Subscriber<Measurement> s : this.subscribers) {
-            s.onNext(measurement, alert);
-        }
-    }
 
     /**
      * Ajoute la mesure à la liste des mesures et incrémente le compteur.
@@ -47,7 +35,7 @@ public class Aggregator implements Subscriber<Measurement>, Publisher<Measuremen
      * Calcule la moyenne des mesures et la retourne.
      * @return la moyenne des mesures
      */
-    public Measurement calculateAverage() {
+    private Measurement calculateAverage() {
         LocalDateTime firstMeasurement = this.measurements.get(0).dateTime();
         double averageMeasurementDouble = this.measurements.stream().mapToDouble(Measurement::measurementValue).average().orElse(0.0);
         double roundedAverageMeasurement = (new BigDecimal(Double.toString(averageMeasurementDouble)).setScale(2, RoundingMode.HALF_UP)).doubleValue();
@@ -56,7 +44,7 @@ public class Aggregator implements Subscriber<Measurement>, Publisher<Measuremen
         return new Measurement(roundedAverageMeasurement, firstMeasurement, this.measurements.get(0).expectedMeasurement(), typeMeasurement);
     }
 
-    public void resetMeasurement() {
+    private void resetMeasurement() {
         measurements.clear();
     }
 }

@@ -13,12 +13,14 @@ import java.util.Properties;
 <span class="fc bfc" id="L13" title="All 2 branches covered.">        for (String property : requiredProperties) {</span>
 <span class="fc bfc" id="L14" title="All 2 branches covered.">            if (!properties.containsKey(property)) {</span>
 <span class="fc" id="L15">                missingProperties.add(&quot;UTILISATEUR : stas: missing required property &quot; + property);</span>
+<span class="pc bpc" id="L16" title="1 of 2 branches missed.">            } else if (properties.getProperty(property).isBlank()) {</span>
+<span class="nc" id="L17">                missingProperties.add(&quot;UTILISATEUR : stas: property &quot; + property + &quot; is blank&quot;);</span>
             }
-<span class="fc" id="L17">        }</span>
+<span class="fc" id="L19">        }</span>
 
-<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (!missingProperties.isEmpty()) {</span>
-<span class="fc" id="L20">            throw new MissingPropertyException(String.join(&quot;\n&quot;, missingProperties));</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">        if (!missingProperties.isEmpty()) {</span>
+<span class="fc" id="L22">            throw new MissingPropertyException(String.join(&quot;\n&quot;, missingProperties));</span>
         }
-<span class="fc" id="L22">    }</span>
+<span class="fc" id="L24">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

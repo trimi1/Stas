@@ -121,6 +121,7 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
             displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
             view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, format));
 
+            //TODO: AOUT: 27-07-24 21:00 : ne faire passer que ce qui est demandé pour l'itération 5 !!!!! (pas oublié de créé la BD)
             String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
             repository.saveMeasurementWithAlert(measurementsAndAlertTab, dateTime);
         } catch (UnableToInsertDataException e) {

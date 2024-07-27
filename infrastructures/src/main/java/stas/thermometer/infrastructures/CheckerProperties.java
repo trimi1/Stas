@@ -13,6 +13,8 @@ public class CheckerProperties {
         for (String property : requiredProperties) {
             if (!properties.containsKey(property)) {
                 missingProperties.add("UTILISATEUR : stas: missing required property " + property);
+            } else if (properties.getProperty(property).isBlank()) {
+                missingProperties.add("UTILISATEUR : stas: property " + property + " is blank");
             }
         }
 

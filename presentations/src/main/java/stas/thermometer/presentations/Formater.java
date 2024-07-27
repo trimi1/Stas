@@ -26,7 +26,6 @@ public class Formater {
     }
 
     public String alertFormat(Alert alert, String categoryAlert, String format) {
-
         //LocalDateTime startAlertDatetime, LocalDateTime lastUpdatedDatetime, LocalDateTime endAlertDatetime :ordre dans le tableau
         String startAlertDatetime = dateFormatter.format(format, alert.dateTimesAlert()[0]);
         String lastUpdatedDatetime = dateFormatter.format(format, alert.dateTimesAlert()[1]);

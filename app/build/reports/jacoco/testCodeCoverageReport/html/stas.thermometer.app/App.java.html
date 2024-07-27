@@ -116,7 +116,7 @@ import java.util.concurrent.*;
 <span class="nc" id="L116">        probeTemperature.subscribe(aggregatorTemperature);</span>
 <span class="nc" id="L117">        probeHumidity.subscribe(aggregatorHumidity);</span>
 <span class="nc" id="L118">        aggregatorTemperature.subscribe(alertManagerTemperature);</span>
-<span class="nc" id="L119">        aggregatorHumidity.subscribe(aggregatorHumidity);</span>
+<span class="nc" id="L119">        aggregatorHumidity.subscribe(alertManagerHumidity);</span>
 <span class="nc" id="L120">        alertManagerTemperature.subscribe(presenter);</span>
 <span class="nc" id="L121">        alertManagerHumidity.subscribe(presenter);</span>
 <span class="nc" id="L122">    }</span>

@@ -21,9 +21,9 @@ public class Repository implements IRepository {
 
     private static final String SELECT_THERMOMETER = "SELECT id FROM thermometers WHERE name = (?)";
 
-    private static final String INSERT_MEASUREMENT = "INSERT INTO measurements (type_measurement, timestamp, value_measurement, id_thermometer) VALUES (?, ?, ?, ?)";
+    private static final String INSERT_MEASUREMENT = "INSERT INTO measurements (measurement_type, timestamp, measurement_value, id_thermometer) VALUES (?, ?, ?, ?)";
 
-    private static final String INSERT_ALERT = "INSERT INTO alerts (gap_measurement, expected_measurement, type_label, id_measurement) VALUES (?, ?, ?, ?)";
+    private static final String INSERT_ALERT = "INSERT INTO alerts (gap_measurement, expected_measurement, alert_type, id_measurement) VALUES (?, ?, ?, ?)";
 
     public Repository(ConnectionDB connectionDB, String thermometerName) {
         this.connectionDB = connectionDB;
@@ -51,8 +51,8 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public boolean isThermometerInDB() throws SQLException{
-        if (thermometerName == null) {
+    public boolean isThermometerInDB() throws SQLException, IllegalArgumentException{
+        if (thermometerName.isBlank()) {
             throw new IllegalArgumentException("Dev : Le nom du thermomètre ne peut pas être null.\n");
         }
         try (Connection connection = connectionDB.getConnection()) {
@@ -65,16 +65,13 @@ public class Repository implements IRepository {
                     }
                 }
             }
-        }catch (IllegalArgumentException e) {
-            LOG.error(e.getMessage());
-            throw new IllegalArgumentException("Dev : Une erreur de type IllegalArgumentException est survenue.\n");
-        }
-        catch (SQLException e) {
+        } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
             throw new SQLException("Dev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
         }
         return false;
     }
+
 
     private int getThermometerId(Connection connection) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {

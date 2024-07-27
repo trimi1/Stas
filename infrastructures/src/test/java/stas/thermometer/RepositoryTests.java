@@ -27,9 +27,9 @@ public class RepositoryTests {
     private static String CREATE_TABLE_MEASUREMENTS =
             "create table measurements " +
             "(id int generated always as identity primary key, "+
-            "type_measurement varchar(40) not null, "+
+            "measurement_type varchar(40) not null, "+
             "timestamp timestamp not null, "+
-            "value_measurement varchar(10) not null, "+
+            "measurement_value varchar(10) not null, "+
             "id_thermometer int not null, "+
             "constraint measurements_thermometers_id_fk "+
             "foreign key (id_thermometer) references thermometers (id))";
@@ -211,7 +211,7 @@ public class RepositoryTests {
         }
 
         //requete pour récupérer la mesure dans la base de données et la stocker dans actualMeasurementFromDB
-        String query = "SELECT * FROM measurements WHERE type_measurement = ? AND timestamp = ?";
+        String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, "humidité");
@@ -219,8 +219,8 @@ public class RepositoryTests {
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
                         actualMeasurementDTOFromDB = new MeasurementDTO(
-                                resultSet.getString("type_measurement"),
-                                resultSet.getString("value_measurement"),
+                                resultSet.getString("measurement_type"),
+                                resultSet.getString("measurement_value"),
                                 resultSet.getTimestamp("timestamp"));
                     }
                 }
@@ -261,7 +261,7 @@ public class RepositoryTests {
         }
 
         //requete pour récupérer la mesure dans la base de données et la stocker dans actualMeasurementFromDB
-        String query = "SELECT * FROM measurements WHERE type_measurement = ? AND timestamp = ?";
+        String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, "humidité");
@@ -269,8 +269,8 @@ public class RepositoryTests {
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
                         actualMeasurementDTOFromDB = new MeasurementDTO(
-                                resultSet.getString("type_measurement"),
-                                resultSet.getString("value_measurement"),
+                                resultSet.getString("measurement_type"),
+                                resultSet.getString("measurement_value"),
                                 resultSet.getTimestamp("timestamp"));
                     }
                 }
@@ -324,7 +324,7 @@ public class RepositoryTests {
 
         // Act
         //vérifié qu'aucune insertion n'a été faite dans measurements
-        String query = "SELECT * FROM measurements WHERE type_measurement = ? AND timestamp = ?";
+        String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, "humidité");
@@ -361,7 +361,7 @@ public class RepositoryTests {
 
         // Act
         //vérifié qu'aucune insertion n'a été faite dans measurements
-        String query = "SELECT * FROM measurements WHERE type_measurement = ? AND timestamp = ?";
+        String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
                 statement.setString(1, "humidité");

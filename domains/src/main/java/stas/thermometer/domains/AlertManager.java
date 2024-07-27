@@ -3,11 +3,8 @@ package stas.thermometer.domains;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
-public class AlertManager implements Subscriber<Measurement>, Publisher<Measurement> {
-    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
+public class AlertManager extends AbstractPublisher<Measurement> implements Subscriber<Measurement> {
     private static final double GAP_MEASUREMENT_ZERO = 0.0;
     private static final LocalDateTime NULL_DATE_TIME_ZERO = LocalDateTime.of(0, 1, 1, 0, 0, 0);
     private static final int COUNT_REMAINING_AFTER_ALERT = 3;
@@ -18,17 +15,6 @@ public class AlertManager implements Subscriber<Measurement>, Publisher<Measurem
     private int goodMeasurementCount = 0;
 
     public AlertManager(){
-    }
-
-    @Override
-    public void subscribe(Subscriber<Measurement> subscriber) {
-        this.subscribers.add(subscriber);
-    }
-
-    public void notifySubscribers(Measurement measurement, Alert alert) {
-        for (Subscriber<Measurement> s : this.subscribers) {
-            s.onNext(measurement, alert);
-        }
     }
 
     @Override
@@ -43,7 +29,7 @@ public class AlertManager implements Subscriber<Measurement>, Publisher<Measurem
      * Vérifie si la différence de température est supérieur à 10% de la température attendue
      * @return la différence de température si elle est supérieur à 10% de la température attendue, 0 sinon
      */
-    public double getGapMeasurement(Measurement measurement) {
+    private double getGapMeasurement(Measurement measurement) {
         double gapMeasurement = measurement.measurementValue() - measurement.expectedMeasurement();
         gapMeasurement = (BigDecimal.valueOf(gapMeasurement).setScale(2, RoundingMode.HALF_UP)).doubleValue();
         if (!(Math.abs(gapMeasurement) > (0.1 * measurement.expectedMeasurement()))) {
@@ -90,40 +76,50 @@ public class AlertManager implements Subscriber<Measurement>, Publisher<Measurem
         //System.out.println("=============DEBUG : alertCount = " + alertCount);
         if (gapMeasurement == GAP_MEASUREMENT_ZERO) {
             if (alertCount > 0) {
-                goodMeasurementCount++;
-                //System.out.println("=============DEBUG : goodMeasurementCount = " + goodMeasurementCount);
-                if (goodMeasurementCount < COUNT_REMAINING_AFTER_ALERT) {
-                    alertCreation(false, gapMeasurement, duration, averageMeasurement);
-                    //System.out.println("///===///==///===///DEBUG : Alerte suspendu");
-                } else if (goodMeasurementCount == COUNT_REMAINING_AFTER_ALERT) {// Réinitialiser les compteurs et startAlertDatetime si 6 secondes se sont écoulées avec de bonnes mesures
-                    alertCreation(true, gapMeasurement, duration, averageMeasurement);
-
-                    goodMeasurementCount = 0;
-                    alertPositiveCount = 0;
-                    alertNegativeCount = 0;
-                    startAlertDatetime = NULL_DATE_TIME_ZERO;
-                    //System.out.println("///////////////////DEBUG : Alerte terminée");
-                }
+            handleGoodMeasurement(averageMeasurement, gapMeasurement, duration);
             } else {
                 notifySubscribers(averageMeasurement, alert); // Alert est null dans ce cas
             }
         } else {
-            if (startAlertDatetime.equals(NULL_DATE_TIME_ZERO)) {
-                startAlertDatetime = averageMeasurement.dateTime();
-            }
-
-            if (gapMeasurement > 0) {
-                alertPositiveCount++;
-                //System.out.println("=============DEBUG : alertPositiveCount = " + alertPositiveCount);
-
-            } else {
-                alertNegativeCount++;
-                //System.out.println("=============DEBUG : alertNegativeCount = " + alertNegativeCount);
-            }
-
-            alertCreation(false, gapMeasurement, duration, averageMeasurement);
-            //System.out.println("/................./DEBUG : Alerte en cours");
+            handleBadMeasurement(averageMeasurement, gapMeasurement, duration);
         }
+    }
+
+    private void handleGoodMeasurement(Measurement averageMeasurement, double gapMeasurement, int duration) {
+        goodMeasurementCount++;
+        //System.out.println("=============DEBUG : goodMeasurementCount = " + goodMeasurementCount);
+        if (goodMeasurementCount < COUNT_REMAINING_AFTER_ALERT) {
+            alertCreation(false, gapMeasurement, duration, averageMeasurement);
+            //System.out.println("///===///==///===///DEBUG : Alerte suspendu");
+        } else if (goodMeasurementCount == COUNT_REMAINING_AFTER_ALERT) { // Réinitialiser les compteurs et startAlertDatetime si 6 secondes se sont écoulées avec de bonnes mesures
+            alertCreation(true, gapMeasurement, duration, averageMeasurement);
+            resetAlertCounters();
+            //System.out.println("///////////////////DEBUG : Alerte terminée");
+        }
+    }
+
+    private void handleBadMeasurement(Measurement averageMeasurement, double gapMeasurement, int duration) {
+        if (startAlertDatetime.equals(NULL_DATE_TIME_ZERO)) {
+            startAlertDatetime = averageMeasurement.dateTime();
+        }
+
+        if (gapMeasurement > 0) {
+            alertPositiveCount++;
+            //System.out.println("=============DEBUG : alertPositiveCount = " + alertPositiveCount);
+        } else {
+            alertNegativeCount++;
+            //System.out.println("=============DEBUG : alertNegativeCount = " + alertNegativeCount);
+        }
+
+        alertCreation(false, gapMeasurement, duration, averageMeasurement);
+        //System.out.println("/................./DEBUG : Alerte en cours");
+    }
+
+    private void resetAlertCounters() {
+        goodMeasurementCount = 0;
+        alertPositiveCount = 0;
+        alertNegativeCount = 0;
+        startAlertDatetime = NULL_DATE_TIME_ZERO;
     }
 
     /**
