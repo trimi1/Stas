@@ -1,4 +1,5 @@
 using System;
+using System.Data.Common;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -6,6 +7,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using ClpNet;
 using ClpNet.Extensions;
+using MySql.Data.MySqlClient;
 using Serilog;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.my_exceptions;
@@ -48,7 +50,7 @@ public partial class App : Application
                 IniConfigurationReader readConfig = new IniConfigurationReader();
                 _config = readConfig.ReadIni(path);//**Lire le fichier de configuration et le stocker dans _config
 
-                ConnectionDb connectionDb = new ConnectionDb(_config, true);//**Créer la connexion de la BD
+                ConnectionDb connectionDb = new ConnectionDb(_config, "MySql.Data.MySqlClient", MySqlClientFactory.Instance);//**Créer la connexion de la BD
                 IRepository repository = new Repository(connectionDb);//**Créer le repository
 
                 _mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());

@@ -72,4 +72,9 @@ public class Configuration
 
     throw new ArgumentException("value");
   }
+
+  public string GetConnectionString()
+  {
+      return $"Server={DataConnexion[0]};Port={DataConnexion[1]};Database={DataConnexion[2]};User Id={DataConnexion[2]};Password={DataConnexion[3]};";
+  }
 }
