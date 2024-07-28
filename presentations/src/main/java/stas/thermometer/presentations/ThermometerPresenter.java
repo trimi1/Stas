@@ -9,6 +9,7 @@ import java.io.InputStreamReader;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 public class ThermometerPresenter implements Subscriber<Measurement>{
     private final ThermometerView view;
@@ -85,7 +86,7 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
         String typeMeasurement = measurement.typeMeasurement();
 
         MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);
-        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("|-------------------------------------------------------------------|");}
+        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput("\n|-------------------------------------------------------------------|");}
         view.displayAverageMeasurement(measurementViewModel);
         if (alert == null) {
             view.showNoAlert();
@@ -109,21 +110,34 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
     }
 
     private void displayAndSaveMeasurementWithAlert(Measurement measurement, Alert alert) {
-        try {
+        try {//TODO: Refactorer cette méthode, car NCSS trop grand (et eviter d'avoir un lackOfCohesion quand je décompose la méthode)
+            //Measurement
             String measurementFormatted = getMeasurementFormatted(measurement);
             String typeMeasurement = measurement.typeMeasurement();
-            LocalDateTime dateTime = measurement.dateTime();
+            LocalDateTime dateTimeMeasurement = measurement.dateTime();
             String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurement);
             String ecartMeasurementFormatted = getGapMeasurementFormatted(measurement, alert);
+
+            //Alert
             String categoryAlert = getCategoryAlert(measurement, alert);
             String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
+            String alertMessage = "ALERT " + categoryAlert.toUpperCase(Locale.ROOT);
+            String alert_duration = String.valueOf(alert.duration());
+            LocalDateTime start_alert_datetime = alert.dateTimesAlert()[0];
+            LocalDateTime last_updated_datetime = alert.dateTimesAlert()[1];
+            LocalDateTime end_alert_datetime = alert.dateTimesAlert()[2];
 
+            //Affichage de l'alerte
             displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
             view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, format));
 
-            //TODO: AOUT: 27-07-24 21:00 : ne faire passer que ce qui est demandé pour l'itération 5 !!!!! (pas oublié de créé la BD)
-            String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
-            repository.saveMeasurementWithAlert(measurementsAndAlertTab, dateTime);
+            //Tableaux pour la sauvegarde
+            String[] measurementsTab = {typeMeasurement, measurementFormatted};
+            String[] alertsTab = {alertMessage, alert_duration};
+            LocalDateTime[] dateTimeTab = {dateTimeMeasurement, start_alert_datetime, last_updated_datetime, end_alert_datetime};
+
+            //Sauvegarde
+            repository.saveMeasurementWithAlert(measurementsTab, alertsTab, dateTimeTab, alert.isAlertFinished());
         } catch (UnableToInsertDataException e) {
             view.displayOutput(e.getMessage());
         }

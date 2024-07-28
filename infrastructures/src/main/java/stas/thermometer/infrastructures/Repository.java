@@ -23,7 +23,7 @@ public class Repository implements IRepository {
 
     private static final String INSERT_MEASUREMENT = "INSERT INTO measurements (measurement_type, timestamp, measurement_value, id_thermometer) VALUES (?, ?, ?, ?)";
 
-    private static final String INSERT_ALERT = "INSERT INTO alerts (gap_measurement, expected_measurement, alert_type, id_measurement) VALUES (?, ?, ?, ?)";
+    private static final String INSERT_ALERT = "INSERT INTO alerts (alert_message, alert_duration, is_alert_finished, start_alert_timestamp, last_updated_timestamp, id_measurement) VALUES (?, ?, ?, ?, ?, ?)";
 
     public Repository(ConnectionDB connectionDB, String thermometerName) {
         this.connectionDB = connectionDB;
@@ -92,28 +92,45 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public void saveMeasurementWithAlert(String[] measurementsAndAlertTab, LocalDateTime dateTime) throws UnableToInsertDataException{
-        //String[] measurementsAndAlertTab = {typeMeasurement, measurementFormatted, ecartMeasurementFormatted, expectedMeasurementFormatted, categoryAlert};
-        MeasurementDTO measurementDTO = new MeasurementDTO(measurementsAndAlertTab[0], measurementsAndAlertTab[1], Timestamp.valueOf(dateTime));
-        AlertDTO alertDTO = new AlertDTO(measurementsAndAlertTab[2], measurementsAndAlertTab[3], measurementsAndAlertTab[4]);
+    public void saveMeasurementWithAlert(String[] measurementsTab, String[] alertsTab, LocalDateTime[] dateTimeTab, boolean isAlertFinished) throws UnableToInsertDataException {
+        MeasurementDTO measurementDTO = createMeasurementDTO(measurementsTab, dateTimeTab[0]);
+        AlertDTO alertDTO = createAlertDTO(alertsTab, dateTimeTab, isAlertFinished);
+
         try (Connection connection = connectionDB.getConnection()) {
             connection.setAutoCommit(false);
+            performDatabaseOperations(connection, measurementDTO, alertDTO);
+        } catch (SQLException e) {
+            LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());
+            throw new UnableToInsertDataException();
+        }
+    }
 
-            try {
-                int measurementId = insertMeasurement(connection, measurementDTO);
+    private MeasurementDTO createMeasurementDTO(String[] measurementsTab, LocalDateTime dateTime) {
+        //presenter : String[] measurementsTab = {typeMeasurement, measurementFormatted};
+        return new MeasurementDTO(measurementsTab[0], measurementsTab[1], Timestamp.valueOf(dateTime));
+    }
 
-                if (measurementId > 0) {
-                    insertAlert(connection, alertDTO, measurementId);
-                    connection.commit();
-                } else {
-                    connection.rollback();
-                }
-            } catch (SQLException e) {
+    private AlertDTO createAlertDTO(String[] alertsTab, LocalDateTime[] dateTimeTab, boolean isAlertFinished) {
+        //presenter : String[] alertsTab = {alertMessage, alert_duration};
+        //presenter : LocalDateTime[] dateTimeTab = {dateTimeMeasurement, start_alert_datetime, last_updated_datetime, end_alert_datetime};
+        if (isAlertFinished) {
+            return new AlertDTO(alertsTab[0], alertsTab[1], isAlertFinished, Timestamp.valueOf(dateTimeTab[1]), Timestamp.valueOf(dateTimeTab[3]));
+        } else {
+            return new AlertDTO(alertsTab[0], alertsTab[1], isAlertFinished, Timestamp.valueOf(dateTimeTab[1]), Timestamp.valueOf(dateTimeTab[2]));
+        }
+    }
+
+    private void performDatabaseOperations(Connection connection, MeasurementDTO measurementDTO, AlertDTO alertDTO) throws SQLException, UnableToInsertDataException {
+        try {
+            int measurementId = insertMeasurement(connection, measurementDTO);
+            if (measurementId > 0) {
+                insertAlert(connection, alertDTO, measurementId);
+                connection.commit();
+            } else {
                 connection.rollback();
-                LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());
-                throw new UnableToInsertDataException();
             }
         } catch (SQLException e) {
+            connection.rollback();
             LOG.error("\nDev : Erreur lors de l'insertion dans la table measurements et/ou alert.\n", e.getMessage());
             throw new UnableToInsertDataException();
         }
@@ -143,10 +160,12 @@ public class Repository implements IRepository {
 
     private void insertAlert(Connection connection, AlertDTO alert, int measurementId) throws SQLException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_ALERT)) {
-            statement.setString(1, alert.gapMeasurement());
-            statement.setString(2, alert.expectedMeasurement());
-            statement.setString(3, alert.alertMessage());
-            statement.setInt(4, measurementId);
+            statement.setString(1, alert.alert_message());
+            statement.setString(2, alert.alert_duration());
+            statement.setBoolean(3, alert.is_alert_finished());
+            statement.setTimestamp(4, alert.start_alert_datetime());
+            statement.setTimestamp(5, alert.last_updated_datetime());
+            statement.setInt(6, measurementId);
 
             int rowsAffected = statement.executeUpdate();
             if (rowsAffected <= 0) {

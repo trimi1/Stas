@@ -9,7 +9,9 @@ import stas.thermometer.infrastructures.Repository;
 import stas.thermometer.infrastructures.dto.*;
 
 import java.sql.*;
+import java.time.LocalDateTime;
 
+import static java.time.LocalDateTime.of;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -37,12 +39,14 @@ public class RepositoryTests {
     private static String CREATE_TABLE_ALERTS =
             "create table alerts " +
             "(id int generated always as identity primary key, "+
-            "gap_measurement varchar(10) not null, "+
-            "expected_measurement varchar(10) not null, "+
-            "type_label varchar(40) not null, "+
-            "id_measurement int not null, "+
-            "constraint alerts_measurement_id_fk "+
-            "foreign key (id_measurement) references measurements (id))";
+                    "alert_message varchar(100) not null, "+
+                    "alert_duration varchar(10) not null, "+
+                    "is_alert_finished boolean not null, "+
+                    "start_alert_timestamp timestamp not null, "+
+                    "last_updated_timestamp timestamp not null, "+
+                    "id_measurement int not null, "+
+                    "constraint alerts_measurement_id_fk "+
+                    "foreign key (id_measurement) references measurements (id))";
 
     public void setUpConnection() throws WrongConnectionException {
         connectionDB = new ConnectionDB(new Configuration("thermometerOne", "jdbc:derby:../derbyStasTest", "usertest", "1111"));
@@ -241,31 +245,37 @@ public class RepositoryTests {
         createTables("measurements");
         createTables("alerts");
         Repository repository = new Repository(connectionDB, "thermometerOne");
-        String[] measurementsAndAlertTab = {"humidité", "50%", "10%", "40%", "alerte"};
+        String[] measurementsTab = {"humidité", "50%"}; // typeMeasurement, measurementValue
+        String[] alertsTab = {"alerte", "12"}; // alertMessage, alertDuration
+        LocalDateTime[] dateTimeTab = {
+                LocalDateTime.of(2024, 7, 28, 12, 47, 45), // dateTimeMeasurement
+                LocalDateTime.of(2024, 7, 28, 12, 47, 47), // start_alert_datetime
+                LocalDateTime.of(2024, 7, 28, 12, 47, 49), // last_updated_datetime
+                null // end_alert_datetime, pas utilisé dans ce cas-ci
+        };
+
         MeasurementDTO actualMeasurementDTOFromDB = null;
         AlertDTO actualAlertDTOFromDB = null;
 
         // Act
-        //inséré thermometerOne dans la base de données
         try {
             repository.saveThermometer();
         } catch (Exception e) {
             fail("Derby : Erreur lors de l'insertion du thermomètre dans la base de données.\n");
         }
 
-        // Enregistrer la mesure et l'alerte
         try {
-            repository.saveMeasurementWithAlert(measurementsAndAlertTab, Timestamp.valueOf("2023-01-01 00:00:00").toLocalDateTime());
+            repository.saveMeasurementWithAlert(measurementsTab, alertsTab, dateTimeTab, false);
         } catch (Exception e) {
             fail("Derby : Erreur lors de l'insertion de la mesure et de l'alerte dans la base de données.\n");
         }
 
-        //requete pour récupérer la mesure dans la base de données et la stocker dans actualMeasurementFromDB
+        // Requête pour récupérer la mesure dans la base de données
         String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
-                statement.setString(1, "humidité");
-                statement.setTimestamp(2, Timestamp.valueOf("2023-01-01 00:00:00"));
+                statement.setString(1, measurementsTab[0]);
+                statement.setTimestamp(2, Timestamp.valueOf(dateTimeTab[0]));
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
                         actualMeasurementDTOFromDB = new MeasurementDTO(
@@ -279,19 +289,21 @@ public class RepositoryTests {
             e.printStackTrace();
         }
 
-        //requete pour récupérer l'alerte dans la base de données et la stocker dans actualAlertFromDB
-        query = "SELECT * FROM alerts WHERE gap_measurement = ? AND expected_measurement = ? AND type_label = ?";
+        // Requête pour récupérer l'alerte dans la base de données
+        query = "SELECT * FROM alerts WHERE alert_message = ? AND alert_duration = ? AND start_alert_timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
-                statement.setString(1, "10%");
-                statement.setString(2, "40%");
-                statement.setString(3, "alerte");
+                statement.setString(1, alertsTab[0]);
+                statement.setString(2, alertsTab[1]);
+                statement.setTimestamp(3, Timestamp.valueOf(dateTimeTab[1]));
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
                         actualAlertDTOFromDB = new AlertDTO(
-                                resultSet.getString("gap_measurement"),
-                                resultSet.getString("expected_measurement"),
-                                resultSet.getString("type_label"));
+                                resultSet.getString("alert_message"),
+                                resultSet.getString("alert_duration"),
+                                resultSet.getBoolean("is_alert_finished"),
+                                resultSet.getTimestamp("start_alert_timestamp"),
+                                resultSet.getTimestamp("last_updated_timestamp"));
                     }
                 }
             }
@@ -300,13 +312,17 @@ public class RepositoryTests {
         }
 
         // Assert
-        assertEquals(measurementsAndAlertTab[0], actualMeasurementDTOFromDB.typeMeasurement());
-        assertEquals(measurementsAndAlertTab[1], actualMeasurementDTOFromDB.measurementValue());
-        assertEquals(Timestamp.valueOf("2023-01-01 00:00:00"), actualMeasurementDTOFromDB.dateTime());
-        assertEquals(measurementsAndAlertTab[2], actualAlertDTOFromDB.gapMeasurement());
-        assertEquals(measurementsAndAlertTab[3], actualAlertDTOFromDB.expectedMeasurement());
-        assertEquals(measurementsAndAlertTab[4], actualAlertDTOFromDB.alertMessage());
+        assertEquals(measurementsTab[0], actualMeasurementDTOFromDB.typeMeasurement());
+        assertEquals(measurementsTab[1], actualMeasurementDTOFromDB.measurementValue());
+        assertEquals(Timestamp.valueOf(dateTimeTab[0]), actualMeasurementDTOFromDB.dateTime());
+
+        assertEquals(alertsTab[0], actualAlertDTOFromDB.alert_message());
+        assertEquals(alertsTab[1], actualAlertDTOFromDB.alert_duration());
+        assertEquals(false, actualAlertDTOFromDB.is_alert_finished());
+        assertEquals(Timestamp.valueOf(dateTimeTab[1]), actualAlertDTOFromDB.start_alert_datetime());
+        assertEquals(Timestamp.valueOf(dateTimeTab[2]), actualAlertDTOFromDB.last_updated_datetime());
     }
+
 
 
     //|||||||||\\**--**--**--CAS DÉGRADÉS--**--**--**//|||||||||\\
@@ -357,30 +373,33 @@ public class RepositoryTests {
         createTables("alerts");
         Repository repository = new Repository(connectionDB, null);
         int actualRowsAffected = 0;
-        String[] measurementsAndAlertTab = {"humidité", "50%", "10%", "40%", "alerte"};
+        String[] measurementsAndAlertTab = {"humidité", "50%", "alerte", "12"};
+        LocalDateTime measurementTime = LocalDateTime.of(2023, 1, 1, 0, 0, 0);
 
         // Act
-        //vérifié qu'aucune insertion n'a été faite dans measurements
+        // Vérifier qu'aucune insertion n'a été faite dans measurements
         String query = "SELECT * FROM measurements WHERE measurement_type = ? AND timestamp = ?";
         try (Connection connection = connectionDB.getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement(query)) {
-                statement.setString(1, "humidité");
-                statement.setTimestamp(2, Timestamp.valueOf("2023-01-01 00:00:00"));
+                statement.setString(1, measurementsAndAlertTab[0]);
+                statement.setTimestamp(2, Timestamp.valueOf(measurementTime));
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
                         actualRowsAffected++;
                     }
                 }
             }
-        } catch (SQLException e) {e.printStackTrace();}
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
-        //vérifié si je reçois bien "Utilisateur : stas thermometer : unable to insert data\n"
+        // Vérifier si je reçois bien l'exception UnableToInsertDataException
         UnableToInsertDataException exception = assertThrows(UnableToInsertDataException.class, () -> {
-            repository.saveMeasurementWithAlert(measurementsAndAlertTab, Timestamp.valueOf("2023-01-01 00:00:00").toLocalDateTime());// Act & Assert
+            repository.saveMeasurementWithAlert(measurementsAndAlertTab, new String[]{"alerte", "12"}, new LocalDateTime[]{measurementTime, measurementTime.plusSeconds(2), measurementTime.plusSeconds(4)}, false);
         });
 
         // Assert
-        assertEquals(0, actualRowsAffected);
-        assertEquals("Utilisateur : stas thermometer : unable to insert data\n", exception.getMessage());
+        assertEquals(0, actualRowsAffected, "Aucune ligne ne devrait être insérée dans la table measurements.");
+        assertEquals("Utilisateur : stas thermometer : unable to insert data\n", exception.getMessage(), "Le message d'erreur doit correspondre à l'exception attendue.");
     }
 }

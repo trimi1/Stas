@@ -12,7 +12,7 @@ public interface IRepository {
 
     boolean isThermometerInDB() throws SQLException;
 
-    void saveMeasurementWithAlert(String[] measurementsAndAlertTab, LocalDateTime dateTime) throws UnableToInsertDataException;
+    void saveMeasurementWithAlert(String[] measurementsTab, String[] alertsTab, LocalDateTime[] dateTimeTab, boolean isAlertFinished) throws UnableToInsertDataException;
 
     void saveMeasurement(String typeMeasurement, String measurement, LocalDateTime dateTime) throws UnableToInsertDataException;
 }

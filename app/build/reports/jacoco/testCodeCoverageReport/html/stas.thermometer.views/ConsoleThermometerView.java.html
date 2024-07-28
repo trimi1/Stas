@@ -31,8 +31,8 @@ public class ConsoleThermometerView implements ThermometerView {
 <span class="nc" id="L31">    }</span>
 
     @Override
-    public void showAlertPeriod(String startAlertDatetimeFormatted, String duration, String categoryAlert, String lastAlertDatetimeFormatted) {
-<span class="nc" id="L35">        System.out.printf(&quot;DÃ©but %s - %s secondes - %s - %s\n&quot;, startAlertDatetimeFormatted, duration, categoryAlert, lastAlertDatetimeFormatted);</span>
+    public void showAlertPeriod(String message) {
+<span class="nc" id="L35">        System.out.printf(message);</span>
 <span class="nc" id="L36">    }</span>
 
     @Override

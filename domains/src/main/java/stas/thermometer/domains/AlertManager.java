@@ -61,7 +61,7 @@ public class AlertManager extends AbstractPublisher<Measurement> implements Subs
      * 1. On additionne les alertes positives et négatives dans alertCount et on multiplie par 2 alertCount pour obtenir la durée de l'alerte en secondes.
      * 2. Si gapMeasurement est égal à 0 -> pas d'alerte. Celà signifie que l'on rentre dans la règle des 6 secondes avec de bonnes mesures (voir pdf).
      *    2.1. Si alertCount est supérieur à 0, celà signifie qu'il y a eu des alertes précédentes, on incrémente goodMeasurementCount.
-     *    2.2.
+     *    2.2. //TODO:AOUT: a finir
      *    2.3.
      *   2.4.
      * 3. Si gapMeasurement est différent de 0, on a une alerte.
