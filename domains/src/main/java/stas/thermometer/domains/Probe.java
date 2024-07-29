@@ -4,12 +4,26 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Probe extends AbstractPublisher<Measurement> {
+public class Probe implements Publisher<Measurement> {
+    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
     private final ThermometerData thermometerData;
     private double valeurAjoutTemp = 0.0;
     public Probe(ThermometerData thermometerData) {
         this.thermometerData = thermometerData;
+    }
+
+    @Override
+    public void subscribe(Subscriber<Measurement> subscriber) {
+        this.subscribers.add(subscriber);
+    }
+
+    public void notifySubscribers(Measurement measurement) {
+        for (Subscriber<Measurement> s : this.subscribers) {
+            s.onNext(measurement, null);
+        }
     }
 
     public ThermometerData getThermometerData() {
@@ -30,6 +44,6 @@ public class Probe extends AbstractPublisher<Measurement> {
         double actualMeasurement = roundedExpectedMeasurement + valeurAjoutTemp;
         Measurement measurement = new Measurement(actualMeasurement, timeNow, roundedExpectedMeasurement, thermometerData.typeMeasurement());
 
-        notifySubscribers(measurement, null);
+        notifySubscribers(measurement);
     }
 }

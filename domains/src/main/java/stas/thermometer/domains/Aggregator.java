@@ -6,11 +6,23 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Aggregator extends AbstractPublisher<Measurement> implements Subscriber<Measurement> {
+public class Aggregator implements Subscriber<Measurement>, Publisher<Measurement> {
+    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
     final private List<Measurement> measurements = new ArrayList<>();
     private int increment = 0;
 
     public Aggregator(){}
+
+    @Override
+    public void subscribe(Subscriber<Measurement> subscriber) {
+        this.subscribers.add(subscriber);
+    }
+
+    public void notifySubscribers(Measurement item, Alert alert) {
+        for (Subscriber<Measurement> s : this.subscribers) {
+            s.onNext(item, alert);
+        }
+    }
 
     /**
      * Ajoute la mesure à la liste des mesures et incrémente le compteur.

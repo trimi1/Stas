@@ -67,7 +67,7 @@ public class Repository implements IRepository {
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
-            throw new SQLException("Dev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
+            throw new SQLException("Utilisateur : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
         }
         return false;
     }
@@ -86,7 +86,7 @@ public class Repository implements IRepository {
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
-            throw new SQLException("Dev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
+            throw new SQLException("Utilisateur : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
         }
         //return -1;
     }

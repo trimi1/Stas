@@ -3,8 +3,11 @@ package stas.thermometer.domains;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-public class AlertManager extends AbstractPublisher<Measurement> implements Subscriber<Measurement> {
+public class AlertManager implements Subscriber<Measurement>, Publisher<Measurement> {
+    private final List<Subscriber<Measurement>> subscribers = new ArrayList<>();
     private static final double GAP_MEASUREMENT_ZERO = 0.0;
     private static final LocalDateTime NULL_DATE_TIME_ZERO = LocalDateTime.of(0, 1, 1, 0, 0, 0);
     private static final int COUNT_REMAINING_AFTER_ALERT = 3;
@@ -15,6 +18,18 @@ public class AlertManager extends AbstractPublisher<Measurement> implements Subs
     private int goodMeasurementCount = 0;
 
     public AlertManager(){
+    }
+
+
+    @Override
+    public void subscribe(Subscriber<Measurement> subscriber) {
+        this.subscribers.add(subscriber);
+    }
+
+    public void notifySubscribers(Measurement item, Alert alert) {
+        for (Subscriber<Measurement> s : this.subscribers) {
+            s.onNext(item, alert);
+        }
     }
 
     @Override

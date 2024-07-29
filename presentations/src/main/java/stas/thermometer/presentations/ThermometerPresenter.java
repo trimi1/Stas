@@ -110,31 +110,21 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
     }
 
     private void displayAndSaveMeasurementWithAlert(Measurement measurement, Alert alert) {
-        try {//TODO: Refactorer cette méthode, car NCSS trop grand (et eviter d'avoir un lackOfCohesion quand je décompose la méthode)
-            //Measurement
-            String measurementFormatted = getMeasurementFormatted(measurement);
-            String typeMeasurement = measurement.typeMeasurement();
-            LocalDateTime dateTimeMeasurement = measurement.dateTime();
-            String expectedMeasurementFormatted = getExpectedMeasurementFormatted(measurement);
-            String ecartMeasurementFormatted = getGapMeasurementFormatted(measurement, alert);
-
-            //Alert
+        try {
             String categoryAlert = getCategoryAlert(measurement, alert);
-            String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();
             String alertMessage = "ALERT " + categoryAlert.toUpperCase(Locale.ROOT);
-            String alert_duration = String.valueOf(alert.duration());
             LocalDateTime start_alert_datetime = alert.dateTimesAlert()[0];
             LocalDateTime last_updated_datetime = alert.dateTimesAlert()[1];
             LocalDateTime end_alert_datetime = alert.dateTimesAlert()[2];
 
             //Affichage de l'alerte
-            displayIfAlert(typeMeasurement, categoryAlert, expectedMeasurementFormatted, ecartMeasurementFormatted);
-            view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, format));
+            displayIfAlert(measurement.typeMeasurement(), categoryAlert, getExpectedMeasurementFormatted(measurement), getGapMeasurementFormatted(measurement, alert));
+            view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat()));
 
             //Tableaux pour la sauvegarde
-            String[] measurementsTab = {typeMeasurement, measurementFormatted};
-            String[] alertsTab = {alertMessage, alert_duration};
-            LocalDateTime[] dateTimeTab = {dateTimeMeasurement, start_alert_datetime, last_updated_datetime, end_alert_datetime};
+            String[] measurementsTab = {measurement.typeMeasurement(), getMeasurementFormatted(measurement)};
+            String[] alertsTab = {alertMessage, String.valueOf(alert.duration())};
+            LocalDateTime[] dateTimeTab = {measurement.dateTime(), start_alert_datetime, last_updated_datetime, end_alert_datetime};
 
             //Sauvegarde
             repository.saveMeasurementWithAlert(measurementsTab, alertsTab, dateTimeTab, alert.isAlertFinished());
