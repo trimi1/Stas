@@ -45,14 +45,6 @@ public class ConnectionDb
         }
     }
 
-    // private void ThrowExceptionWrongConnection()
-    // {
-    //     if (_conn == null || _conn.State == System.Data.ConnectionState.Closed)
-    //     {
-    //         throw new WrongConnectionException();
-    //     }
-    // }
-
     public void CloseConnection()
     {
         try
