@@ -46,7 +46,7 @@ public partial class App : Application
                 string path = SetupApp(desktop.Args ?? Array.Empty<string>());
                 desktop.MainWindow = _mainWindow;
 
-                IniConfigurationReader readConfig = new IniConfigurationReader();
+                IniConfigurationReader readConfig = new IniConfigurationReader(new IniConfigurationParser(), new FileReader(), new ConfigurationLogger());
                 _config = readConfig.ReadIni(path);//**Lire le fichier de configuration et le stocker dans _config
 
                 ConnectionDb connectionDb = new ConnectionDb(_config, "MySql.Data.MySqlClient", MySqlClientFactory.Instance);//**Créer la connexion de la BD

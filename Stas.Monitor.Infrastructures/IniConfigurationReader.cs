@@ -1,93 +1,66 @@
-﻿using System.Text;
-using Serilog;
-using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.my_exceptions;
+﻿namespace Stas.Monitor.Infrastructures;
 
-namespace Stas.Monitor.Infrastructures;
+using Domains;
 
-public class IniConfigurationReader : IConfigurationReader
+public class IniConfigurationReader
 {
-  public IConfiguration ReadIni(string filePath)
-  {
-    if (!File.Exists(filePath))
+    private readonly IIniConfigurationParser _parser;
+    private readonly IFileReader _fileReader;
+    private readonly IConfigurationLogger _logger;
+
+    public IniConfigurationReader(IIniConfigurationParser parser, IFileReader fileReader, IConfigurationLogger logger)
     {
-      throw new FileNotFoundException("monitor: configuration file not found");
+        _parser = parser;
+        _fileReader = fileReader;
+        _logger = logger;
     }
 
-    IConfiguration config = new Configuration();
-    try
+    public IConfiguration ReadIni(string filePath)
     {
-      AddIniToConfiguration(filePath, config);
-    }
-    catch ( IOException e )
-    {
-     Log.Error(e, "Dev : IOException :{ErrorMessage}",e.Message);
-    }
-
-    return config;
-  }
-
-  private void AddIniToConfiguration(string filePath, IConfiguration config)
-  {
-    using (StreamReader sr = new StreamReader(new FileStream(filePath, FileMode.Open, FileAccess.Read), Encoding.UTF8))
-    {
-      string currentSection = string.Empty;
-
-      while (!sr.EndOfStream)
-      {
-        string line = sr.ReadLine().Trim();
-
-        if (line.StartsWith("[") && line.EndsWith("]"))
+        IConfiguration config = new Configuration();
+        try
         {
-          currentSection = ParseSectionName(line);
+            AddIniToConfiguration(filePath, config);
         }
-        else if (currentSection == "names")
+        catch (IOException e)
         {
-          ParseNamesSection(line, config.Thermometers);
+            _logger.LogError(e, "Dev : IOException :{ErrorMessage}", e.Message);
+            throw new FileNotFoundException("monitor: configuration file not found");
         }
-        else if (currentSection == "paths")
+
+        return config;
+    }
+
+    private void AddIniToConfiguration(string filePath, IConfiguration config)
+    {
+        using (StreamReader sr = _fileReader.GetStreamReader(filePath))
         {
-          ParsePathsSection(line, config.Paths);
+            string currentSection = string.Empty;
+
+            while (!sr.EndOfStream)
+            {
+                string line = sr.ReadLine().Trim();
+
+                if (line.StartsWith("[") && line.EndsWith("]"))
+                {
+                    currentSection = _parser.ParseSectionName(line);
+                }
+                else
+                {
+                    switch (currentSection)
+                    {
+                        case "names":
+                            _parser.ParseNamesSection(line, config.Thermometers);
+                            break;
+                        case "paths":
+                            _parser.ParsePathsSection(line, config.Paths);
+                            break;
+                        case "ConnexionDATA":
+                            _parser.ParseDataConnexionSection(line, config.DataConnexion);
+                            break;
+                    }
+                }
+            }
         }
-        else if (currentSection == "ConnexionDATA")
-        {
-          ParseDataConnexionSection(line, config.DataConnexion);
-        }
-      }
     }
-  }
-
-  private string ParseSectionName(string line)
-  {
-    return line.Substring(1, line.Length - 2);
-  }
-
-  private void ParseNamesSection(string line, ISet<string> thermometers)
-  {
-    string[] parts = line.Split('=');
-    if (parts.Length >= 2)
-    {
-      thermometers.Add(parts[1].Trim());
-    }
-  }
-
-  private void ParsePathsSection(string line, IList<string> paths)
-  {
-    if (!line.Contains("=") || !line.Contains("\\") || !line.EndsWith(".csv"))
-    {
-      throw new MissingPathException();
-    }
-
-    paths.Add(line.Split('=')[1].Trim());
-  }
-
-  private void ParseDataConnexionSection(string line, IList<string> dataConnexion)
-  {
-    if (!line.Contains("="))
-    {
-      throw new MissingPathException();
-    }
-
-    dataConnexion.Add(line.Split('=')[1].Trim());
-  }
 }
