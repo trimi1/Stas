@@ -1,0 +1,12 @@
+﻿namespace Stas.Monitor.Domains;
+
+public interface IConfiguration
+{
+    public IList<string> DataConnexion { get; set; }
+
+    public ISet<string> Thermometers { get; set; }
+
+    public IList<string> Paths { get; set; }
+
+    public string GetConnectionString();
+}

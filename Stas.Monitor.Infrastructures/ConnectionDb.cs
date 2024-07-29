@@ -6,16 +6,16 @@ namespace Stas.Monitor.Infrastructures;
 
 public class ConnectionDb
 {
+    private readonly IConfiguration _configuration;
+    private readonly string _identityDb;
     private DbConnection ?_conn;
-    private readonly Configuration _configuration;
-    private readonly string identityDb;
-    private DbProviderFactory factory;
+    private DbProviderFactory _factory;
 
-    public ConnectionDb(Configuration configuration, string identityDb, DbProviderFactory factory)
+    public ConnectionDb(IConfiguration configuration, string identityDb, DbProviderFactory factory)
     {
         _configuration = configuration;
-        this.identityDb = identityDb;
-        this.factory = factory;
+        _identityDb = identityDb;
+        _factory = factory;
 
         ////TODO: A Deplacer pour les tests
         // connectionString = $"Data Source=database.sqlite;Version=3;";//TODO: à changer l'url pour la bd de test SQLLite
@@ -27,11 +27,11 @@ public class ConnectionDb
     {
         try
         {
-            DbProviderFactories.RegisterFactory(identityDb, factory);
+            DbProviderFactories.RegisterFactory(_identityDb, _factory);
             string connectionString = _configuration.GetConnectionString();
-            factory = DbProviderFactories.GetFactory(identityDb);
+            _factory = DbProviderFactories.GetFactory(_identityDb);
 
-            using (_conn = factory.CreateConnection())
+            using (_conn = _factory.CreateConnection() ?? throw new WrongConnectionException())
             {
                 _conn.ConnectionString = connectionString;
                 _conn.Open();
@@ -45,13 +45,13 @@ public class ConnectionDb
         }
     }
 
-    private void ThrowExceptionWrongConnection()
-    {
-        if (_conn == null || _conn.State == System.Data.ConnectionState.Closed)
-        {
-            throw new WrongConnectionException();
-        }
-    }
+    // private void ThrowExceptionWrongConnection()
+    // {
+    //     if (_conn == null || _conn.State == System.Data.ConnectionState.Closed)
+    //     {
+    //         throw new WrongConnectionException();
+    //     }
+    // }
 
     public void CloseConnection()
     {

@@ -1,6 +1,6 @@
 ﻿namespace Stas.Monitor.Domains;
 
-public class Configuration
+public class Configuration : IConfiguration
 {
   private IList<string> _connexions = new List<string>();
   private ISet<string> _thermometers = new SortedSet<string>();

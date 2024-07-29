@@ -1,5 +1,4 @@
 using System;
-using System.Data.Common;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -23,7 +22,7 @@ namespace Stas.Monitor.App;
 public partial class App : Application
 {
     private MainWindow? _mainWindow;
-    private Configuration? _config;
+    private IConfiguration? _config;
     private MainPresenter? _mainPresenter;
 
     public override void Initialize()

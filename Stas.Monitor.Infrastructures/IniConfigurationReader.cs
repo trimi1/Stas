@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using Stas.Monitor.Domains;
 using Serilog;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.my_exceptions;
@@ -8,29 +7,31 @@ namespace Stas.Monitor.Infrastructures;
 
 public class IniConfigurationReader : IConfigurationReader
 {
-  public Configuration ReadIni(String filePath)
+  public IConfiguration ReadIni(string filePath)
   {
     if (!File.Exists(filePath))
     {
       throw new FileNotFoundException("monitor: configuration file not found");
     }
-    Configuration config = new Configuration();
+
+    IConfiguration config = new Configuration();
     try
     {
       AddIniToConfiguration(filePath, config);
     }
     catch ( IOException e )
     {
-     Log.Error(e, "testtt {ErrorMessage}",e.Message);
+     Log.Error(e, "Dev : IOException :{ErrorMessage}",e.Message);
     }
+
     return config;
   }
 
-  private void AddIniToConfiguration(string filePath, Configuration config)
+  private void AddIniToConfiguration(string filePath, IConfiguration config)
   {
     using (StreamReader sr = new StreamReader(new FileStream(filePath, FileMode.Open, FileAccess.Read), Encoding.UTF8))
     {
-      string currentSection = "";
+      string currentSection = string.Empty;
 
       while (!sr.EndOfStream)
       {
@@ -76,6 +77,7 @@ public class IniConfigurationReader : IConfigurationReader
     {
       throw new MissingPathException();
     }
+
     paths.Add(line.Split('=')[1].Trim());
   }
 
@@ -85,6 +87,7 @@ public class IniConfigurationReader : IConfigurationReader
     {
       throw new MissingPathException();
     }
+
     dataConnexion.Add(line.Split('=')[1].Trim());
   }
 }
