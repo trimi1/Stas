@@ -145,14 +145,14 @@ public class Repository implements IRepository {
 
             int rowsAffectedMeasurement = statement.executeUpdate();
             if (rowsAffectedMeasurement <= 0) {
-                throw new SQLException("Dev : Insertion de la mesure échouée, aucune ligne affectée.\n");
+                throw new SQLException("Utilisateur : Insertion de la mesure échouée, aucune ligne affectée.\n");
             }
 
             try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
                     return generatedKeys.getInt(1);
                 } else {
-                    throw new SQLException("Dev : Aucun ID généré pour measurement.\n");
+                    throw new SQLException("Utilisateur : Aucun ID généré pour measurement.\n");
                 }
             }
         }
@@ -169,7 +169,7 @@ public class Repository implements IRepository {
 
             int rowsAffected = statement.executeUpdate();
             if (rowsAffected <= 0) {
-                throw new SQLException("Dev : Insertion de l'alerte échouée, aucune ligne affectée.\n");
+                throw new SQLException("Utilisateur : Insertion de l'alerte échouée, aucune ligne affectée.\n");
             }
         }
     }
@@ -186,7 +186,7 @@ public class Repository implements IRepository {
 
                 int rowsAffected = statement.executeUpdate();
                 if (rowsAffected <= 0) {
-                    throw new SQLException("Dev : Insertion de la mesure échouée, aucune ligne affectée.\n");
+                    throw new SQLException("Utilisateur : Insertion de la mesure échouée, aucune ligne affectée.\n");
                 }
             }
         } catch (SQLException e) {
