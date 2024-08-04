@@ -1,10 +1,10 @@
 ﻿using System.Data.Common;
 using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.my_exceptions;
+using Stas.Monitor.Domains.ModelsInterfaces;
 
 namespace Stas.Monitor.Infrastructures;
 
-public class ConnectionDb
+public class ConnectionDb : IConnectionDb
 {
     private readonly IConfiguration _configuration;
     private readonly string _identityDb;

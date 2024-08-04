@@ -1,4 +1,4 @@
-﻿using Stas.Monitor.Domains.my_exceptions;
+﻿using Stas.Monitor.Domains.Exceptions;
 
 namespace Stas.Monitor.Infrastructures;
 

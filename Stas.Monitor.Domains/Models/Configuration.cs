@@ -1,4 +1,6 @@
-﻿namespace Stas.Monitor.Domains;
+﻿using Stas.Monitor.Domains.ModelsInterfaces;
+
+namespace Stas.Monitor.Domains.Models;
 
 public class Configuration : IConfiguration
 {

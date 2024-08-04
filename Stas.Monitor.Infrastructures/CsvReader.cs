@@ -3,7 +3,8 @@ using System.Globalization;
 using System.Text;
 using Serilog;
 using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.my_exceptions;
+using Stas.Monitor.Domains.Exceptions;
+using Stas.Monitor.Domains.Models;
 
 namespace Stas.Monitor.Infrastructures;
 
@@ -82,6 +83,7 @@ public class CsvReader
   private Alert ParseLineAlert(string line)
   {
     string[] values = line.Split(",");
-    return new Alert(DateTime.Parse(values[0]), double.Parse(values[1], CultureInfo.InvariantCulture));
+    return new Alert(values[0], values[1], bool.Parse(values[2]), new AlertTiming(values[3], DateTime.Parse(values[4]), DateTime.Parse(values[5])));
+    //return new Alert(DateTime.Parse(values[0]), double.Parse(values[1], CultureInfo.InvariantCulture));
   }
 }

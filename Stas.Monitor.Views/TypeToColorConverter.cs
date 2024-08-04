@@ -9,22 +9,22 @@ public class TypeToColorConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        var measurement = value as MeasurementViewModel;
-        if (measurement == null)
-        {
-            return null;
-        }
-
-        if (measurement.GapMeasurement != null)
-        {
-            switch (measurement.TypeMeasurement)
-            {
-                case "temperature":
-                    return "Red";
-                case "humidite":
-                    return "Blue";
-            }
-        }
+        // var measurement = value as MeasurementViewModel;//TODO:AOUT: à revoir/readapter
+        // if (measurement == null)
+        // {
+        //     return null;
+        // }
+        //
+        // if (measurement.GapMeasurement != null)
+        // {
+        //     switch (measurement.TypeMeasurement)
+        //     {
+        //         case "temperature":
+        //             return "Red";
+        //         case "humidite":
+        //             return "Blue";
+        //     }
+        // }
 
         return null;
     }

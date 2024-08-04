@@ -1,0 +1,12 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="Stas.Monitor.Views.ThermometerUserControl"
+             x:DataType="presentations:ThermometerViewModel">
+    <Border Name="ThermometerBorder" BorderBrush="DimGray" BorderThickness="2" Background="#3f3f3f">
+        <TextBlock Text="{Binding Thermometer.Name}"></TextBlock>
+    </Border>
+</UserControl>

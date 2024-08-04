@@ -1,4 +1,4 @@
-﻿namespace Stas.Monitor.Domains.my_exceptions;
+﻿namespace Stas.Monitor.Domains.Exceptions;
 
 public class MissingSectionException : Exception
 {

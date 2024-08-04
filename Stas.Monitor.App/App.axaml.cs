@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -9,7 +10,9 @@ using ClpNet.Extensions;
 using MySql.Data.MySqlClient;
 using Serilog;
 using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.my_exceptions;
+using Stas.Monitor.Domains.Exceptions;
+using Stas.Monitor.Domains.ModelsInterfaces;
+using Stas.Monitor.Domains.RepositoriesInterfaces;
 using Stas.Monitor.Infrastructures;
 using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
@@ -49,42 +52,54 @@ public partial class App : Application
                 IniConfigurationReader readConfig = new IniConfigurationReader(new IniConfigurationParser(), new FileReader(), new ConfigurationLogger());
                 _config = readConfig.ReadIni(path);//**Lire le fichier de configuration et le stocker dans _config
 
-                ConnectionDb connectionDb = new ConnectionDb(_config, "MySql.Data.MySqlClient", MySqlClientFactory.Instance);//**Créer la connexion de la BD
-                IRepository repository = new Repository(connectionDb);//**Créer le repository
+                string connectionString = _config.GetConnectionString();
+                //IRepository repository = new Repository(connectionString, "MySql.Data.MySqlClient");//**Créer le repository
 
-                _mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());
+                //_mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());//TODO:AOUT: à remmettre/readapter
 
-                RefreshData(_mainPresenter);
+                //RefreshData(/*_mainPresenter*/repository);
 
-                DispatcherTimer timer = new DispatcherTimer();
-                timer.Interval = TimeSpan.FromSeconds(5);
-                timer.Tick += (sender, args) =>
-                {
-                    RefreshData(_mainPresenter);
-                };
-                timer.Start();
-
-                connectionDb.CloseConnection();//**Fermer la connexion
+                // DispatcherTimer timer = new DispatcherTimer();
+                // timer.Interval = TimeSpan.FromSeconds(5);
+                // timer.Tick += (sender, args) =>
+                // {
+                //     RefreshData(_mainPresenter);
+                // };
+                // timer.Start();
             }
-            catch (Exception e) when (e is MissingArgumentException || e is WrongConnectionException)
+            catch (Exception e)
             {
-                _mainWindow?.DisplayError(e.Message);
-                Log.Error(e,"MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
-            }
-            catch ( Exception e )
-            {
-                e.StackTrace.ToString();
-                _mainWindow?.DisplayError("UTILISATEUR : Une erreur est survenue\nVeuillez contacter le support technique pour une assistance.");
-                Log.Error(e,"MESSAGE D'ERREUR : {ErrorMessage}\n", e.Message);
+                var errorWindow = new ErrorWindow();
+                errorWindow.SetMessageError("UTILISATEUR : L'erreur suivante est survenue :\n" + e.Message);
+                desktop.MainWindow = errorWindow;
             }
         }
 
         base.OnFrameworkInitializationCompleted();
     }
 
-    private void RefreshData(MainPresenter mainPresenter)
+    private void RefreshData(/*MainPresenter mainPresenter*/IRepository repository)
     {
-        _mainPresenter!.GetAndDisplayMeasurementsForThermometer();
+        // var thermometers = repository.GetThermometers();
+        //
+        // foreach (var thermometer in thermometers)
+        // {
+        //     var measurements = repository.GetMeasurementsByThermometerName(thermometer);
+        //     Console.WriteLine($"Thermometer: {thermometer}");
+        //     foreach (var measurement in measurements)
+        //     {
+        //         Console.WriteLine($"Measurement: {measurement.TypeMeasurement} {measurement.ValueMeasurement}");
+        //
+        //         var measurementId = measurement.Id;
+        //         var alerts = repository.GetAlertsByMeasurementId(measurement.Id);
+        //         foreach (var
+        //         {
+        //
+        //         }
+        //     }
+        // }
+
+        //_mainPresenter!.GetAndDisplayMeasurementsForThermometer();//TODO:AOUT: A READAPTER
     }
 
     private string SetupApp(string[] args)

@@ -1,4 +1,4 @@
-﻿namespace Stas.Monitor.Domains.my_exceptions;
+﻿namespace Stas.Monitor.Infrastructures;
 
 public class WrongConnectionException : Exception
 {

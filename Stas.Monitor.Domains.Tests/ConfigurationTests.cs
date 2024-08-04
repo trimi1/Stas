@@ -1,3 +1,5 @@
+using Stas.Monitor.Domains.Models;
+
 namespace Stas.Monitor.Domains.Tests;
 
 public class Tests
