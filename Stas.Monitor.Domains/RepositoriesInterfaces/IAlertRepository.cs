@@ -2,7 +2,7 @@
 
 namespace Stas.Monitor.Domains.RepositoriesInterfaces;
 
-public interface IAlertRepository : IRepository
+public interface IAlertRepository
 {
     ICollection<Alert> GetAlertsByMeasurementId(int measurementId);
 }

@@ -1,4 +1,5 @@
-﻿using System.Data.Common;
+﻿/*
+using System.Data.Common;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.ModelsInterfaces;
 
@@ -60,3 +61,4 @@ public class ConnectionDb : IConnectionDb
         }
     }
 }
+*/

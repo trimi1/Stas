@@ -15,4 +15,6 @@ public partial class MainWindow : Window, IMainView
         InitializeComponent();
         DataContext = this;
     }
+
+
 }

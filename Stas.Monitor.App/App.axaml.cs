@@ -11,9 +11,11 @@ using MySql.Data.MySqlClient;
 using Serilog;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.Exceptions;
+using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.ModelsInterfaces;
 using Stas.Monitor.Domains.RepositoriesInterfaces;
 using Stas.Monitor.Infrastructures;
+using Stas.Monitor.Infrastructures.Repositories;
 using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
 
@@ -54,6 +56,45 @@ public partial class App : Application
 
                 string connectionString = _config.GetConnectionString();
                 //IRepository repository = new Repository(connectionString, "MySql.Data.MySqlClient");//**Créer le repository
+
+
+                // IMeasurementRepository measurementRepository = new MeasurementRepository(connectionString, "MySql.Data.MySqlClient");
+                // ICollection<Measurement> measurements = measurementRepository.GetLatestMeasurementsByThermometerName("Living Room 1");
+
+
+                IThermometerRepository thermometerRepository = new ThermometerRepository(connectionString, "MySql.Data.MySqlClient");
+
+                ICollection<string> thermometersName = thermometerRepository.GetThermometers();
+
+                Thermometer thermometer1111 = new Thermometer("Living Room 1111", new List<Measurement>(), new List<Alert>());
+                Thermometer thermometer2222 = new Thermometer("Living Room 2222", new List<Measurement>(), new List<Alert>());
+                Thermometer thermometer3333 = new Thermometer("Living Room 3333", new List<Measurement>(), new List<Alert>());
+
+                ICollection<Thermometer> thermometers = new List<Thermometer>();
+
+                thermometers.Add(thermometer1111);
+                thermometers.Add(thermometer2222);
+
+                ThermometerCollectionViewModel viewModel = new ThermometerCollectionViewModel();
+
+                viewModel.Thermometers = thermometersName.Select(thermoName => new Thermometer(thermoName, new List<Measurement>(), new List<Alert>())).ToList();
+
+                _mainWindow.DataContext = viewModel;
+
+                foreach (var thermoName in thermometersName)
+                {
+                    Console.WriteLine(thermoName);
+
+                    // IMeasurementRepository measurementRepository = new MeasurementRepository(connectionString, "MySql.Data.MySqlClient");
+                    // ICollection<Measurement> measurements = measurementRepository.GetLatestMeasurementsByThermometerName(thermoName);
+                    //
+                    // foreach (var measurement in measurements)
+                    // {
+                    //     Console.WriteLine($"Measurement: {measurement.TypeMeasurement} {measurement.ValueMeasurement}");
+                    // }
+                }
+
+
 
                 //_mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());//TODO:AOUT: à remmettre/readapter
 

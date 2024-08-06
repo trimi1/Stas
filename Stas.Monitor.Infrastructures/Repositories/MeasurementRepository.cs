@@ -12,15 +12,17 @@ public class MeasurementRepository : RepositoryBase, IMeasurementRepository
     {
     }
 
-    private DbCommand CreateCommandToSelectMeasurementsByThermometer(DbConnection connection, string thermometerName)
+    private DbCommand CreateCommandToSelectLatestMeasurementsByThermometer(DbConnection connection, string thermometerName)
     {
         var command = connection.CreateCommand();
         command.CommandText = "SELECT * " +
                               "FROM measurements " +
                               "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
-                              "WHERE thermometers.name = @thermometerName" +
-                              "ORDER BY measurements.id desc" +
-                              "LIMIT 1";
+                              "WHERE thermometers.name = @thermometerName" + "AND measurements.timestamp = (" +
+                              "SELECT MAX(timestamp) " +
+                              "FROM measurements " +
+                              "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
+                              "WHERE thermometers.name = @thermometerName)";
         var parameter = command.CreateParameter();
         parameter.ParameterName = "@thermometerName";
         parameter.Value = thermometerName;
@@ -30,18 +32,23 @@ public class MeasurementRepository : RepositoryBase, IMeasurementRepository
         return command;
     }
 
-    public Measurement GetLatestMeasurementByThermometerName(string thermometerName)
+    public ICollection<Measurement> GetLatestMeasurementsByThermometerName(string thermometerName)
     {
+        var measurements = new List<Measurement>();
         try
         {
             using (var connection = OpenConnection())
             {
-                using (var command = CreateCommandToSelectMeasurementsByThermometer(connection, thermometerName))
+                using (var command = CreateCommandToSelectLatestMeasurementsByThermometer(connection, thermometerName))
                 {
                     using (var reader = command.ExecuteReader())
                     {
-                        reader.Read();
-                        return new Measurement(reader.GetString(1), reader.GetString(2));
+                        while (reader.Read())
+                        {
+                            measurements.Add(new Measurement(reader.GetString(1), reader.GetString(2), reader.GetDateTime(3)));
+                        }
+
+                        return measurements;
                     }
                 }
             }
