@@ -15,6 +15,7 @@ using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.ModelsInterfaces;
 using Stas.Monitor.Domains.RepositoriesInterfaces;
 using Stas.Monitor.Infrastructures;
+using Stas.Monitor.Infrastructures.ConfigurationReader;
 using Stas.Monitor.Infrastructures.Repositories;
 using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
@@ -23,6 +24,8 @@ namespace Stas.Monitor.App;
 
 /// <summary>
 /// Ceci est le point d'entrée principal de votre application.
+///
+/// A NOTER !!!! : Le thermometre doit exister dans la BD et les mesures d'un thermometre spécifié dans le fichier de configuration ne doivent pas être vide !
 /// </summary>
 public partial class App : Application
 {
@@ -52,61 +55,37 @@ public partial class App : Application
                 desktop.MainWindow = _mainWindow;
 
                 IniConfigurationReader readConfig = new IniConfigurationReader(new IniConfigurationParser(), new FileReader(), new ConfigurationLogger());
-                _config = readConfig.ReadIni(path);//**Lire le fichier de configuration et le stocker dans _config
+                _config = readConfig.ReadIni(path);
 
                 string connectionString = _config.GetConnectionString();
-                //IRepository repository = new Repository(connectionString, "MySql.Data.MySqlClient");//**Créer le repository
+                string providerName = "MySql.Data.MySqlClient";
 
+                var measurementRepository = new MeasurementRepository(connectionString, providerName);
+                var alertsRepository = new AlertRepository(connectionString, providerName);
+                var commandRepository = new CommandRepository(connectionString, providerName);
 
-                // IMeasurementRepository measurementRepository = new MeasurementRepository(connectionString, "MySql.Data.MySqlClient");
-                // ICollection<Measurement> measurements = measurementRepository.GetLatestMeasurementsByThermometerName("Living Room 1");
+                ICollection<string> thermometersName = _config.Thermometers;
 
+                _mainPresenter = new MainPresenter(_mainWindow, new RepositoryContainer(measurementRepository, alertsRepository, commandRepository), thermometersName);
+                _mainPresenter.RefreshMainViewData();
 
-                IThermometerRepository thermometerRepository = new ThermometerRepository(connectionString, "MySql.Data.MySqlClient");
-
-                ICollection<string> thermometersName = thermometerRepository.GetThermometers();
-
-                Thermometer thermometer1111 = new Thermometer("Living Room 1111", new List<Measurement>(), new List<Alert>());
-                Thermometer thermometer2222 = new Thermometer("Living Room 2222", new List<Measurement>(), new List<Alert>());
-                Thermometer thermometer3333 = new Thermometer("Living Room 3333", new List<Measurement>(), new List<Alert>());
-
-                ICollection<Thermometer> thermometers = new List<Thermometer>();
-
-                thermometers.Add(thermometer1111);
-                thermometers.Add(thermometer2222);
-
-                ThermometerCollectionViewModel viewModel = new ThermometerCollectionViewModel();
-
-                viewModel.Thermometers = thermometersName.Select(thermoName => new Thermometer(thermoName, new List<Measurement>(), new List<Alert>())).ToList();
-
-                _mainWindow.DataContext = viewModel;
-
-                foreach (var thermoName in thermometersName)
+                DispatcherTimer timer = new DispatcherTimer();
+                timer.Interval = TimeSpan.FromSeconds(2);
+                timer.Tick += (sender, args) =>
                 {
-                    Console.WriteLine(thermoName);
-
-                    // IMeasurementRepository measurementRepository = new MeasurementRepository(connectionString, "MySql.Data.MySqlClient");
-                    // ICollection<Measurement> measurements = measurementRepository.GetLatestMeasurementsByThermometerName(thermoName);
-                    //
-                    // foreach (var measurement in measurements)
-                    // {
-                    //     Console.WriteLine($"Measurement: {measurement.TypeMeasurement} {measurement.ValueMeasurement}");
-                    // }
-                }
-
-
-
-                //_mainPresenter = new MainPresenter(new GetAndDisplayManager(repository), _mainWindow, _config.Thermometers, _config.Thermometers.First(), new DisplayMeasurementsManager());//TODO:AOUT: à remmettre/readapter
-
-                //RefreshData(/*_mainPresenter*/repository);
-
-                // DispatcherTimer timer = new DispatcherTimer();
-                // timer.Interval = TimeSpan.FromSeconds(5);
-                // timer.Tick += (sender, args) =>
-                // {
-                //     RefreshData(_mainPresenter);
-                // };
-                // timer.Start();
+                    try
+                    {
+                        _mainPresenter.RefreshMainViewData();
+                    }
+                    catch (Exception e)
+                    {
+                        var errorWindow = new ErrorWindow();
+                        errorWindow.SetMessageError("UTILISATEUR : L'erreur suivante est survenue :\n" + e.Message);
+                        desktop.MainWindow = errorWindow;
+                        Environment.Exit(1);
+                    }
+                };
+                timer.Start();
             }
             catch (Exception e)
             {
@@ -117,30 +96,6 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
-    }
-
-    private void RefreshData(/*MainPresenter mainPresenter*/IRepository repository)
-    {
-        // var thermometers = repository.GetThermometers();
-        //
-        // foreach (var thermometer in thermometers)
-        // {
-        //     var measurements = repository.GetMeasurementsByThermometerName(thermometer);
-        //     Console.WriteLine($"Thermometer: {thermometer}");
-        //     foreach (var measurement in measurements)
-        //     {
-        //         Console.WriteLine($"Measurement: {measurement.TypeMeasurement} {measurement.ValueMeasurement}");
-        //
-        //         var measurementId = measurement.Id;
-        //         var alerts = repository.GetAlertsByMeasurementId(measurement.Id);
-        //         foreach (var
-        //         {
-        //
-        //         }
-        //     }
-        // }
-
-        //_mainPresenter!.GetAndDisplayMeasurementsForThermometer();//TODO:AOUT: A READAPTER
     }
 
     private string SetupApp(string[] args)

@@ -13,8 +13,11 @@ public partial class MainWindow : Window, IMainView
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = this;
     }
 
-
+    public object DataContextProvider
+    {
+        get => DataContext;
+        set => DataContext = value;
+    }
 }

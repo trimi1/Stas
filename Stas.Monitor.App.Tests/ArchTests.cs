@@ -3,6 +3,7 @@ using NetArchTest.Rules;
 using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Infrastructures;
+using Stas.Monitor.Infrastructures.ConfigurationReader;
 using Stas.Monitor.Presentations;
 using Stas.Monitor.Views;
 

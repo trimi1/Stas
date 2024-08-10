@@ -12,14 +12,17 @@ public class AlertRepository : RepositoryBase, IAlertRepository
     {
     }
 
-    private DbCommand CreateCommandToSelectAlertsByThermometer(DbConnection connection, string thermometerName)
+    private DbCommand CreateCommandToSelectLastAlertsByThermometer(DbConnection connection, string thermometerName)
     {
         var command = connection.CreateCommand();
-        command.CommandText = "select * " +
-                              "from alerts " +
-                              "join measurements on alerts.id_measurement = measurements.id " +
-                              "join thermometers on measurements.id_thermometer = thermometers.id " +
-                              "where thermometers.name = @thermometerName";
+        command.CommandText = "SELECT a.* " +
+                              "FROM alerts a " +
+                              "JOIN thermometers ON a.id_thermometer = thermometers.id " +
+                              "WHERE thermometers.name = @thermometerName AND a.id = ( " +
+                              "SELECT MAX(id) " +
+                              "FROM alerts " +
+                              "WHERE alert_type = a.alert_type " +
+                              ")";
         var parameter = command.CreateParameter();
         parameter.ParameterName = "@thermometerName";
         parameter.Value = thermometerName;
@@ -29,14 +32,14 @@ public class AlertRepository : RepositoryBase, IAlertRepository
         return command;
     }
 
-    public ICollection<Alert> GetAlertsByMeasurementId(int measurementId)
+    public ICollection<Alert> GetLastAlertsByThermometerName(string thermometerName)
     {
         try
         {
             var alerts = new List<Alert>();
             using (DbConnection connection = OpenConnection())
             {
-                using (var command = CreateCommandToSelectAlertsByThermometer(connection, measurementId.ToString()))
+                using (var command = CreateCommandToSelectLastAlertsByThermometer(connection, thermometerName))
                 {
                     using (var reader = command.ExecuteReader())
                     {

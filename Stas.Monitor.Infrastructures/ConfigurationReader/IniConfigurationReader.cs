@@ -1,9 +1,7 @@
 ﻿using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.ModelsInterfaces;
 
-namespace Stas.Monitor.Infrastructures;
-
-using Domains;
+namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
 public class IniConfigurationReader
 {

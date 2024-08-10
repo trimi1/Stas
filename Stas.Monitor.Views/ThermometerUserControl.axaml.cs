@@ -1,21 +1,38 @@
 ﻿using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
-using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Presentations;
 
 namespace Stas.Monitor.Views
 {
     public partial class ThermometerUserControl : UserControl
     {
-        private Border _border;
+        private TextBlock _textBlockTemperature;
+        private IMainPresenter _mainPresenter;
 
         public ThermometerUserControl()
         {
-             InitializeComponent();
-            _border = this.FindControl<Border>("ThermometerBorder");
+            Initialized += (sender, e) =>
+            {
+                _textBlockTemperature = this.FindControl<TextBlock>("TemperatureMeasurement");
+                RefreshData();
+            };
+            InitializeComponent();
+        }
+
+        private void RefreshData()
+        {
+            if (IsInitialized)
+            {
+                if (DataContext is ThermometerViewModel thermometerViewModel)
+                {
+                    _textBlockTemperature.Text = thermometerViewModel.Measurements.First(measurementViewModel => measurementViewModel.TypeMeasurement == "temperature").ValueMeasurement.ToString();
+                }
+            }
         }
 
         public ThermometerUserControl(ThermometerViewModel thermometerViewModel)
@@ -26,20 +43,21 @@ namespace Stas.Monitor.Views
 
         protected override void OnDataContextChanged(EventArgs e)
         {
-            // base.OnDataContextChanged(e);//TODO:AOUT: à revoir/readapter --> cette méthode sert à changer la couleur d'une mesure quand une alert (gapMeasuremnt != 0) est déclenchée
-            //
-            // if (DataContext is MeasurementViewModel measurementViewModel && measurementViewModel.GapMeasurement != null)
-            // {
-            //     switch (measurementViewModel.TypeMeasurement)
-            //     {
-            //         case "temperature":
-            //             _border.Background = new SolidColorBrush(Colors.Red);
-            //             break;
-            //         case "humidite":
-            //             _border.Background = new SolidColorBrush(Colors.Blue);
-            //             break;
-            //     }
-            // }
+            base.OnDataContextChanged(e);
+
+            RefreshData();
+        }
+
+        private void IncreaseTemperature(object? sender, RoutedEventArgs e)
+        {
+            if (IsInitialized)
+            {
+                if (DataContext is ThermometerViewModel thermometerViewModel)
+                {
+                    //TODO: le presenter doit avoir une méthode pour augmenter la température et sauvagarder une commande en BD spécifiant le thermo concerné et le type de mesure (temperature/humidite)
+                    _mainPresenter.IncreaseTemperature(thermometerViewModel.Name);
+                }
+            }
         }
     }
 }

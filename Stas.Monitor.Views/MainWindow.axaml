@@ -9,14 +9,15 @@
         Title="Stas.Monitor.Views"
         Width="900"
         Height="550"
-        x:DataType="presentations:ThermometerCollectionViewModel">
-    <Grid Background="AliceBlue" RowDefinitions="Auto, Auto"><!-- Auto" ColumnDefinitions="*,*"-->
-        <ListBox ItemsSource="{Binding Thermometers}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <views:ThermometerUserControl></views:ThermometerUserControl>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-    </Grid>
+        x:DataType="presentations:ThermometerCollectionViewModel"
+        Background="White">
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Thermometers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:ThermometerUserControl></views:ThermometerUserControl>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
 </Window>

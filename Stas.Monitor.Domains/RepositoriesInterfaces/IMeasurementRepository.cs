@@ -4,5 +4,5 @@ namespace Stas.Monitor.Domains.RepositoriesInterfaces;
 
 public interface IMeasurementRepository
 {
-    ICollection<Measurement> GetLatestMeasurementsByThermometerName(string thermometerName);
+    ICollection<Measurement> GetLastMeasurementsByThermometerName(string thermometerName);
 }

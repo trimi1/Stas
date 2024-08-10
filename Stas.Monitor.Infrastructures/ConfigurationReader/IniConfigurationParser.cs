@@ -1,6 +1,6 @@
 ﻿using Stas.Monitor.Domains.Exceptions;
 
-namespace Stas.Monitor.Infrastructures;
+namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
 public class IniConfigurationParser : IIniConfigurationParser
 {

@@ -1,6 +1,6 @@
-﻿namespace Stas.Monitor.Infrastructures;
+﻿using System.Text;
 
-using System.Text;
+namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
 public class FileReader : IFileReader
 {

@@ -1,12 +1,9 @@
-﻿using System.Diagnostics.Metrics;
-using System.Globalization;
-using System.Text;
+﻿using System.Text;
 using Serilog;
-using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.Exceptions;
 using Stas.Monitor.Domains.Models;
 
-namespace Stas.Monitor.Infrastructures;
+namespace Stas.Monitor.Infrastructures.CsvReader;
 
 public class CsvReader
 {

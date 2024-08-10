@@ -1,6 +1,6 @@
 ﻿using Serilog;
 
-namespace Stas.Monitor.Infrastructures;
+namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
 public class ConfigurationLogger : IConfigurationLogger
 {

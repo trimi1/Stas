@@ -2,7 +2,7 @@
 
 namespace Stas.Monitor.Domains.RepositoriesInterfaces;
 
-public interface IThermometerRepository
+public interface ICommandRepository
 {
-    ICollection<string> GetThermometers();
+    void SaveIncreaseTemperatureCommand(Command command);
 }
