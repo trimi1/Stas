@@ -4,15 +4,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations"
         xmlns:views="clr-namespace:Stas.Monitor.Views"
+        xmlns:viewModels="clr-namespace:Stas.Monitor.Presentations.ViewModels;assembly=Stas.Monitor.Presentations"
         mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="550"
         x:Class="Stas.Monitor.Views.MainWindow"
         Title="Stas.Monitor.Views"
         Width="900"
         Height="550"
-        x:DataType="presentations:ThermometerCollectionViewModel"
+        x:DataType="viewModels:ThermometerViewModel"
         Background="White">
         <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding Thermometers}">
+            <ItemsControl ItemsSource="{Binding }">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <views:ThermometerUserControl></views:ThermometerUserControl>

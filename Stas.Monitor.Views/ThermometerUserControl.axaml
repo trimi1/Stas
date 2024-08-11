@@ -3,9 +3,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations"
+             xmlns:viewModels="clr-namespace:Stas.Monitor.Presentations.ViewModels;assembly=Stas.Monitor.Presentations"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:Class="Stas.Monitor.Views.ThermometerUserControl"
-             x:DataType="presentations:ThermometerViewModel">
+             x:DataType="viewModels:ThermometerViewModel">
     
             <!-- <Border Background="White" BorderBrush="Black" BorderThickness="4" Width="426" Height="240" Margin="2,3,2,3"> -->
             <!--     <Grid ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto, Auto" HorizontalAlignment="Center" ShowGridLines="True"> -->

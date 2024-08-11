@@ -1,62 +1,24 @@
-﻿using Stas.Monitor.Domains;
-using Stas.Monitor.Domains.Models;
-using Stas.Monitor.Domains.RepositoriesInterfaces;
+﻿using Stas.Monitor.Domains.RepositoriesInterfaces;
+using Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
 
 namespace Stas.Monitor.Presentations;
 
 public class MainPresenter
 {
-    private IMainView _mainWindow;
-    private IRepositoryContainer _repositoryContainer;
-    private ICollection<string> _thermometersName;
-    public MainPresenter(IMainView view, IRepositoryContainer repositoryContainer, ICollection<string> thermometersName)
+    private readonly IMainView _mainWindow;
+    private readonly ICollection<string> _thermometerNames;
+    private readonly IThermometerViewModelCollection _thermometerViewModelCollection;
+
+    public MainPresenter(IMainView view, ICollection<string> thermometerNames, IThermometerViewModelCollection thermometerViewModelCollection)
     {
         _mainWindow = view;
-        _repositoryContainer = repositoryContainer;
-        _thermometersName = thermometersName;
-    }
-
-    private ThermometerCollectionViewModel GetThermometersViewModelCollection()
-    {
-        ICollection<ThermometerViewModel> viewModelCollection = new List<ThermometerViewModel>();
-
-        foreach (var thermoName in _thermometersName)
-        {
-            ThermometerViewModel thermometerViewModel = new ThermometerViewModel();
-            thermometerViewModel.Name = thermoName;
-            var measurementViewModel = GetMeasurementViewModel(_repositoryContainer.MeasurementRepository.GetLastMeasurementsByThermometerName(thermoName));
-            thermometerViewModel.Measurements = measurementViewModel;
-            thermometerViewModel.Alerts = _repositoryContainer.AlertRepository.GetLastAlertsByThermometerName(thermoName);
-
-            viewModelCollection.Add(thermometerViewModel);
-        }
-
-        ThermometerCollectionViewModel viewModel = new ThermometerCollectionViewModel();
-
-        viewModel.Thermometers = viewModelCollection;
-        return viewModel;
-    }
-
-    public ICollection<MeasurementViewModel> GetMeasurementViewModel(ICollection<Measurement> measurements)
-    {
-        ICollection<MeasurementViewModel> measurementViewModels = new List<MeasurementViewModel>();
-
-        foreach (var measurement in measurements)
-        {
-            MeasurementViewModel measurementViewModel = new MeasurementViewModel();
-            measurementViewModel.TypeMeasurement = measurement.TypeMeasurement;
-            measurementViewModel.ValueMeasurement = measurement.ValueMeasurement;
-            measurementViewModel.MeasurementDateTime = measurement.MeasurementDateTime;
-
-            measurementViewModels.Add(measurementViewModel);
-        }
-
-        return measurementViewModels;
+        _thermometerNames = thermometerNames;
+        _thermometerViewModelCollection = thermometerViewModelCollection;
     }
 
     public void RefreshMainViewData()
     {
-        _mainWindow.DataContextProvider = GetThermometersViewModelCollection();
+        _mainWindow.DataContextProvider = _thermometerViewModelCollection.CreateViewModels(_thermometerNames);
     }
 
     public void IncreaseTemperature(string thermoName)

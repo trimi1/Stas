@@ -1,4 +1,4 @@
-﻿namespace Stas.Monitor.Presentations;
+﻿namespace Stas.Monitor.Presentations.ViewModels;
 
 public class MeasurementViewModel
 {

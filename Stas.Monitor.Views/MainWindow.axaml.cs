@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Stas.Monitor.Presentations;
 
 using Avalonia.Controls;

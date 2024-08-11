@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Stas.Monitor.Presentations;
+using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Views
 {

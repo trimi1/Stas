@@ -26,7 +26,7 @@ public class Configuration : IConfiguration
     }
   }
 
-  public ISet<string> Thermometers
+  public ISet<string> ThermometersName
   {
     get
     {

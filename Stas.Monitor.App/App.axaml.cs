@@ -1,23 +1,17 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using ClpNet;
 using ClpNet.Extensions;
-using MySql.Data.MySqlClient;
 using Serilog;
-using Stas.Monitor.Domains;
 using Stas.Monitor.Domains.Exceptions;
-using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.ModelsInterfaces;
-using Stas.Monitor.Domains.RepositoriesInterfaces;
-using Stas.Monitor.Infrastructures;
 using Stas.Monitor.Infrastructures.ConfigurationReader;
 using Stas.Monitor.Infrastructures.Repositories;
 using Stas.Monitor.Presentations;
+using Stas.Monitor.Presentations.ViewModelsCreation;
 using Stas.Monitor.Views;
 
 namespace Stas.Monitor.App;
@@ -54,21 +48,28 @@ public partial class App : Application
                 string path = SetupApp(desktop.Args ?? Array.Empty<string>());
                 desktop.MainWindow = _mainWindow;
 
+                //CONFIGURATION
                 IniConfigurationReader readConfig = new IniConfigurationReader(new IniConfigurationParser(), new FileReader(), new ConfigurationLogger());
                 _config = readConfig.ReadIni(path);
 
+                //CONNECTION INFO
                 string connectionString = _config.GetConnectionString();
                 string providerName = "MySql.Data.MySqlClient";
 
+                //REPOSITORIES
                 var measurementRepository = new MeasurementRepository(connectionString, providerName);
                 var alertsRepository = new AlertRepository(connectionString, providerName);
                 var commandRepository = new CommandRepository(connectionString, providerName);
 
-                ICollection<string> thermometersName = _config.Thermometers;
+                //VIEW MODELS
+                var thermometersViewModelBuilder = new ThermometerViewModelBuilder(measurementRepository, alertsRepository, new MeasurementViewModelCollection(), new AlertViewModelCollection());
+                var thermometerViewModelCollection = new ThermometerViewModelCollection(thermometersViewModelBuilder);
 
-                _mainPresenter = new MainPresenter(_mainWindow, new RepositoryContainer(measurementRepository, alertsRepository, commandRepository), thermometersName);
+                //MAIN PRESENTER
+                _mainPresenter = new MainPresenter(_mainWindow, _config.ThermometersName, thermometerViewModelCollection);
                 _mainPresenter.RefreshMainViewData();
 
+                //REFRESHING DATA
                 DispatcherTimer timer = new DispatcherTimer();
                 timer.Interval = TimeSpan.FromSeconds(2);
                 timer.Tick += (sender, args) =>

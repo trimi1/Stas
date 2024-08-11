@@ -51,7 +51,7 @@ public class IniConfigurationReader
                     switch (currentSection)
                     {
                         case "names":
-                            _parser.ParseNamesSection(line, config.Thermometers);
+                            _parser.ParseNamesSection(line, config.ThermometersName);
                             break;
                         case "paths":
                             _parser.ParsePathsSection(line, config.Paths);
