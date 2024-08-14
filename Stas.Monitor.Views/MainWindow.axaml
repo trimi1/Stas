@@ -11,14 +11,21 @@
         Width="900"
         Height="550"
         x:DataType="viewModels:ThermometerViewModel"
-        Background="White">
-        <ScrollViewer>
-            <ItemsControl Name="ThermometerItemsControl">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <views:ThermometerUserControl></views:ThermometerUserControl>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+        Background="Wheat">
+    <ScrollViewer>
+        <ItemsControl Name="ThermometerItemsControl" HorizontalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <views:ThermometerUserControl />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+
 </Window>

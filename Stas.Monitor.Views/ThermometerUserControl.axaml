@@ -2,82 +2,71 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:presentations="clr-namespace:Stas.Monitor.Presentations;assembly=Stas.Monitor.Presentations"
              xmlns:viewModels="clr-namespace:Stas.Monitor.Presentations.ViewModels;assembly=Stas.Monitor.Presentations"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
              x:Class="Stas.Monitor.Views.ThermometerUserControl"
              x:DataType="viewModels:ThermometerViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!--====================================================== THERMOMETRE/MEASUREMENT/ALERT ======================================================-->
+    <Border Name="ThermometerBorder" BorderBrush="Black" BorderThickness="4" Width="426" Height="240" Margin="2,3,2,3">
+        <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,*" HorizontalAlignment="Center">
     
-            <!-- <Border Background="White" BorderBrush="Black" BorderThickness="4" Width="426" Height="240" Margin="2,3,2,3"> -->
-            <!--     <Grid ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto, Auto" HorizontalAlignment="Center" ShowGridLines="True"> -->
-            <!--         <Grid Grid.Row="0" Grid.Column="0" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto"> -->
-            <!--             <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Name="TemperatureMeasurement" Background="Aquamarine" FontSize="24" HorizontalAlignment="Center"/> -->
-            <!--             <Button Grid.Row="1" Grid.Column="0" Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="IncreaseTemperature"/> -->
-            <!--             <Button Grid.Row="1" Grid.Column="1" Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center"/> -->
-            <!--         </Grid> -->
-            <!--      -->
-            <!--          -->
-            <!--         <TextBlock Grid.Row="0" Grid.Column="1" Background="Blue" Text="40%" FontSize="24" HorizontalAlignment="Center"/> -->
-            <!--         -->
-            <!--         ~1~NOM DU THERMOMETRE@1@ -->
-            <!--         <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="GreenYellow" Text="{Binding Name}" FontSize="24" HorizontalAlignment="Center"/> -->
-            <!--          -->
-            <!--         <TextBlock Grid.Row="2" Grid.Column="0" Background="Brown" Text="ALERT SURRCHAUFFE" FontSize="24" HorizontalAlignment="Center"/> -->
-            <!--          -->
-            <!--         <TextBlock Grid.Row="2" Grid.Column="1" Background="CadetBlue" Text="ALERT TROP HUMIDE" FontSize="24" HorizontalAlignment="Center"/> -->
-            <!--         -->
-            <!--     </Grid> -->
-            <!-- </Border> -->
+           <!--NOM DU THERMOMETRE-->
+           <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="24" HorizontalAlignment="Center"/>
     
-    
-    
-            <!--====================================================== THERMOMETRE/MEASUREMENT/ALERT ======================================================-->
-            <Border Background="White" Grid.Row="1" Grid.Column="0" Name="ThermometerBorder" BorderBrush="Black" BorderThickness="4" Width="426" Height="240" Margin="2,3,2,3">
-                <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,*" HorizontalAlignment="Center">
-            
-                   <!--NOM DU THERMOMETRE-->
-                   <TextBlock Grid.Row="0" Grid.Column="0" Background="GreenYellow" Text="{Binding Name}" FontSize="24" HorizontalAlignment="Center"/>
-            
-                   <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,*" RowDefinitions="Auto,*">
-                       <!--TYPE TEMPERATURE-->
-                       <Grid Background="Aqua" Grid.Row="1" Grid.Column="0" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="*,*,*" HorizontalAlignment="Center">
-                           <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*">
-                               <TextBlock Background="Orange" Grid.Row="0" Grid.Column="0" Name="TemperatureMeasurement" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
-            
-                               <StackPanel Background="DarkGray" Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
-                                   <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseTemperature"/>
-                                   <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center"/>
-                               </StackPanel>
-                           </Grid>
-            
-                           <StackPanel Background="CornflowerBlue" Grid.Row="2" Grid.Column="0" Margin="0,0,5,0">
-                               <TextBlock Text="ALERTE SURCHAUFFE" FontSize="17" Foreground="Red" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Début : 20/06/2024 à 10:30:05" FontSize="12" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Durée : 20 secondes" FontSize="12" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Mise à jour : 20/06/2024 à 10:30:25" FontSize="12" HorizontalAlignment="Left"/>
-                           </StackPanel>
-                       </Grid>
-            
-                       <!--TYPE HUMIDITE-->
-                       <Grid Background="Aqua" Grid.Row="1" Grid.Column="1" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="*,*,*" HorizontalAlignment="Center">
-                           <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*">
-                               <TextBlock Background="Orange" Grid.Row="0" Grid.Column="0" Text="45 %" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
-            
-                               <StackPanel Background="DarkGray" Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
-                                   <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center"/>
-                                   <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center"/>
-                               </StackPanel>
-                           </Grid>
-            
-                           <StackPanel Background="CornflowerBlue" Grid.Row="2" Grid.Column="0" Margin="5,0,0,0">
-                               <TextBlock Text="ALERTE TROP HUMIDE" FontSize="17" Foreground="Blue" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Début : 20/06/2024 à 10:30:05" FontSize="12" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Durée : 20 secondes" FontSize="12" HorizontalAlignment="Left"/>
-                               <TextBlock Text="Mise à jour : 20/06/2024 à 10:30:25" FontSize="12" HorizontalAlignment="Left"/>
-                           </StackPanel>
-                       </Grid>
+           <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,*" RowDefinitions="Auto,*" HorizontalAlignment="Stretch">
+               <!--TYPE TEMPERATURE-->
+               <Grid Grid.Row="1" Grid.Column="0" Margin="10" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="*,*,*" HorizontalAlignment="Center">
+                   <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*">
+                       <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,5" Name="TemperatureMeasurement" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
+                       
+                       <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+                           <Border BorderBrush="Black" BorderThickness="2" CornerRadius="7">
+                               <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseTemperature"/>
+                           </Border>
+                           <Border BorderBrush="Black" BorderThickness="2" CornerRadius="7">
+                               <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseTemperature"/>
+                           </Border>
+                       </StackPanel>
                    </Grid>
-            
-                </Grid>
-            </Border>
+    
+                   <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,5,0">
+                       <TextBlock Name="TemperatureMessageAlert" FontSize="17" Foreground="Red" HorizontalAlignment="Left"/>
+                       <TextBlock Name="TemperatureStartAlert" FontSize="12" HorizontalAlignment="Left"/>
+                       <TextBlock Name="TemperatureDuration" FontSize="12" HorizontalAlignment="Left"/>
+                       <TextBlock Name="TemperatureLastAlert" FontSize="12" HorizontalAlignment="Left"/>
+                   </StackPanel>
+               </Grid>
+    
+               <!--TYPE HUMIDITE-->
+               <Grid Grid.Row="1" Grid.Column="1" Margin="10" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="*,*,*" HorizontalAlignment="Center">
+                   <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*">
+                       <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,0,5" Name="HumiditeMeasurement" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
+    
+                       <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+                           <Border BorderBrush="Black" BorderThickness="2" CornerRadius="7">
+                               <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseHumidite"/>
+                           </Border>
+                           <Border BorderBrush="Black" BorderThickness="2" CornerRadius="7">
+                               <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseHumidite"/>
+                           </Border>
+                       </StackPanel>
+                   </Grid>
+    
+                   <StackPanel Grid.Row="2" Grid.Column="0" Margin="5,0,0,0">
+                       <TextBlock Name="HumiditeMessageAlert" FontSize="17" Foreground="Blue" HorizontalAlignment="Left"/>
+                       <TextBlock Name="HumiditeStartAlert" FontSize="12" HorizontalAlignment="Left"/>
+                       <TextBlock Name="HumiditeDuration" FontSize="12" HorizontalAlignment="Left"/>
+                       <TextBlock Name="HumiditeLastAlert" FontSize="12" HorizontalAlignment="Left"/>
+                   </StackPanel>
+               </Grid>
+           </Grid>
+    
+        </Grid>
+    </Border>
 </UserControl>
