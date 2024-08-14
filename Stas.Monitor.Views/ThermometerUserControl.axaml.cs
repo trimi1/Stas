@@ -10,10 +10,9 @@ using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Views
 {
-    public partial class ThermometerUserControl : UserControl
+    public partial class ThermometerUserControl : UserControl, IThermometerUserControl
     {
         private TextBlock _textBlockTemperature;
-        private IMainPresenter _mainPresenter;
 
         public ThermometerUserControl()
         {
@@ -24,6 +23,10 @@ namespace Stas.Monitor.Views
             };
             InitializeComponent();
         }
+
+        public event IThermometerUserControl.TemperatureEventHandler? TemperatureChangeRequested;
+
+        public event IThermometerUserControl.HumiditeEventHandler? HumiditeChangeRequested;
 
         private void RefreshData()
         {
@@ -49,14 +52,46 @@ namespace Stas.Monitor.Views
             RefreshData();
         }
 
-        private void IncreaseTemperature(object? sender, RoutedEventArgs e)
+        private void Button_IncreaseTemperature(object? sender, RoutedEventArgs e)
         {
             if (IsInitialized)
             {
                 if (DataContext is ThermometerViewModel thermometerViewModel)
                 {
-                    //TODO: le presenter doit avoir une méthode pour augmenter la température et sauvagarder une commande en BD spécifiant le thermo concerné et le type de mesure (temperature/humidite)
-                    _mainPresenter.IncreaseTemperature(thermometerViewModel.Name);
+                    TemperatureChangeRequested.Invoke(sender, new MeasurementEventArgs(true, thermometerViewModel.Name));
+                }
+            }
+        }
+
+        private void Button_DecreaseTemperature(object? sender, RoutedEventArgs e)
+        {
+            if (IsInitialized)
+            {
+                if (DataContext is ThermometerViewModel thermometerViewModel)
+                {
+                    TemperatureChangeRequested.Invoke(sender, new MeasurementEventArgs(false, thermometerViewModel.Name));
+                }
+            }
+        }
+
+        private void Button_IncreaseHumidite(object? sender, RoutedEventArgs e)
+        {
+            if (IsInitialized)
+            {
+                if (DataContext is ThermometerViewModel thermometerViewModel)
+                {
+                    HumiditeChangeRequested.Invoke(sender, new MeasurementEventArgs(true, thermometerViewModel.Name));
+                }
+            }
+        }
+
+        private void Button_DecreaseHumidite(object? sender, RoutedEventArgs e)
+        {
+            if (IsInitialized)
+            {
+                if (DataContext is ThermometerViewModel thermometerViewModel)
+                {
+                    HumiditeChangeRequested.Invoke(sender, new MeasurementEventArgs(false, thermometerViewModel.Name));
                 }
             }
         }

@@ -15,7 +15,6 @@ public class MeasurementViewModelCollection : IViewModelFactory<MeasurementViewM
             MeasurementViewModel measurementViewModel = new MeasurementViewModel();
             measurementViewModel.TypeMeasurement = measurement.TypeMeasurement;
             measurementViewModel.ValueMeasurement = measurement.ValueMeasurement;
-            measurementViewModel.MeasurementDateTime = measurement.MeasurementDateTime;
 
             measurementViewModels.Add(measurementViewModel);
         }

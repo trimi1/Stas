@@ -1,8 +1,9 @@
 using System;
-using Stas.Monitor.Presentations;
-
+using System.Collections;
+using System.Collections.Generic;
 using Avalonia.Controls;
-using Avalonia.Interactivity;
+using Stas.Monitor.Presentations;
+using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Views;
 
@@ -13,9 +14,19 @@ public partial class MainWindow : Window, IMainView
         InitializeComponent();
     }
 
-    public object DataContextProvider
+    public IThermometerUserControl CreateThermometerUserControl(ThermometerViewModel thermometerViewModel)
     {
-        get => DataContext;
-        set => DataContext = value;
+        var thermometerUserControl = new ThermometerUserControl(thermometerViewModel);
+        return thermometerUserControl;
+    }
+
+    public void AddThermometerUserControl(IThermometerUserControl thermometerUserControl)
+    {
+        ThermometerItemsControl.Items.Add(thermometerUserControl);
+    }
+
+    public void ClearThermometerUserControls()
+    {
+        ThermometerItemsControl.Items.Clear();
     }
 }

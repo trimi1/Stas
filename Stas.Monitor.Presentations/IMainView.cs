@@ -1,8 +1,13 @@
 ﻿using Stas.Monitor.Domains;
+using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Presentations;
 
 public interface IMainView
 {
-    Object DataContextProvider { get; set; }
+    void AddThermometerUserControl(IThermometerUserControl thermometerUserControl);
+
+    IThermometerUserControl CreateThermometerUserControl(ThermometerViewModel thermometerViewModel);
+
+    void ClearThermometerUserControls();
 }

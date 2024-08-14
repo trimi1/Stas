@@ -13,7 +13,7 @@
         x:DataType="viewModels:ThermometerViewModel"
         Background="White">
         <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding }">
+            <ItemsControl Name="ThermometerItemsControl">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <views:ThermometerUserControl></views:ThermometerUserControl>

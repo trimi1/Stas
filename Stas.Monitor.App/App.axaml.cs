@@ -8,6 +8,7 @@ using ClpNet.Extensions;
 using Serilog;
 using Stas.Monitor.Domains.Exceptions;
 using Stas.Monitor.Domains.ModelsInterfaces;
+using Stas.Monitor.Domains.RepositoriesInterfaces;
 using Stas.Monitor.Infrastructures.ConfigurationReader;
 using Stas.Monitor.Infrastructures.Repositories;
 using Stas.Monitor.Presentations;
@@ -57,16 +58,17 @@ public partial class App : Application
                 string providerName = "MySql.Data.MySqlClient";
 
                 //REPOSITORIES
-                var measurementRepository = new MeasurementRepository(connectionString, providerName);
-                var alertsRepository = new AlertRepository(connectionString, providerName);
-                var commandRepository = new CommandRepository(connectionString, providerName);
+                IDataMapper dataMapper = new DataMapper();
+                var measurementRepository = new MeasurementRepository(connectionString, providerName, dataMapper);
+                var alertsRepository = new AlertRepository(connectionString, providerName, dataMapper);
+                var commandRepository = new CommandRepository(connectionString, providerName, dataMapper);
 
                 //VIEW MODELS
                 var thermometersViewModelBuilder = new ThermometerViewModelBuilder(measurementRepository, alertsRepository, new MeasurementViewModelCollection(), new AlertViewModelCollection());
                 var thermometerViewModelCollection = new ThermometerViewModelCollection(thermometersViewModelBuilder);
 
                 //MAIN PRESENTER
-                _mainPresenter = new MainPresenter(_mainWindow, _config.ThermometersName, thermometerViewModelCollection);
+                _mainPresenter = new MainPresenter(_mainWindow, _config.ThermometersName, thermometerViewModelCollection, commandRepository);
                 _mainPresenter.RefreshMainViewData();
 
                 //REFRESHING DATA

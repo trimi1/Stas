@@ -1,5 +1,4 @@
-﻿using System.Data;
-using System.Data.Common;
+﻿using System.Data.Common;
 using Stas.Monitor.Domains.Exceptions;
 using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.RepositoriesInterfaces;
@@ -8,8 +7,11 @@ namespace Stas.Monitor.Infrastructures.Repositories;
 
 public class AlertRepository : RepositoryBase, IAlertRepository
 {
-    public AlertRepository(string connectionString, string providerName) : base(connectionString, providerName)
+    private readonly IDataMapper _dataMapper;
+
+    public AlertRepository(string connectionString, string? providerName, IDataMapper dataMapper) : base(connectionString, providerName)
     {
+        _dataMapper = dataMapper;
     }
 
     private DbCommand CreateCommandToSelectLastAlertsByThermometer(DbConnection connection, string thermometerName)
@@ -23,11 +25,7 @@ public class AlertRepository : RepositoryBase, IAlertRepository
                               "FROM alerts " +
                               "WHERE alert_type = a.alert_type " +
                               ")";
-        var parameter = command.CreateParameter();
-        parameter.ParameterName = "@thermometerName";
-        parameter.Value = thermometerName;
-        parameter.DbType = DbType.String;
-        command.Parameters.Add(parameter);
+        _dataMapper.MapParameters(command, new { thermometerName });
 
         return command;
     }

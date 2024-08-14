@@ -4,5 +4,5 @@ namespace Stas.Monitor.Domains.RepositoriesInterfaces;
 
 public interface ICommandRepository
 {
-    void SaveIncreaseTemperatureCommand(Command command);
+    void SaveChangeCommand(MeasurementChangeCommand measurementChangeCommand);
 }

@@ -2,5 +2,4 @@
 
 public interface IMainPresenter
 {
-    void IncreaseTemperature(string thermoName);
 }

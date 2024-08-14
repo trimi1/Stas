@@ -45,7 +45,7 @@
                                <TextBlock Background="Orange" Grid.Row="0" Grid.Column="0" Name="TemperatureMeasurement" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
             
                                <StackPanel Background="DarkGray" Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
-                                   <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="IncreaseTemperature"/>
+                                   <Button Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseTemperature"/>
                                    <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center"/>
                                </StackPanel>
                            </Grid>

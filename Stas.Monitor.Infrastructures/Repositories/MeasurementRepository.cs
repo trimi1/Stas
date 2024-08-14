@@ -1,5 +1,4 @@
-﻿using System.Data;
-using System.Data.Common;
+﻿using System.Data.Common;
 using Stas.Monitor.Domains.Exceptions;
 using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.RepositoriesInterfaces;
@@ -8,26 +7,24 @@ namespace Stas.Monitor.Infrastructures.Repositories;
 
 public class MeasurementRepository : RepositoryBase, IMeasurementRepository
 {
-    public MeasurementRepository(string connectionString, string providerName) : base(connectionString, providerName)
+    private readonly IDataMapper _dataMapper;
+
+    public MeasurementRepository(string connectionString, string providerName, IDataMapper dataMapper) : base(connectionString, providerName)
     {
+        _dataMapper = dataMapper;
     }
 
     private DbCommand CreateCommandToSelectLastMeasurementsByThermometer(DbConnection connection, string thermometerName)
     {
         var command = connection.CreateCommand();
-        command.CommandText = "SELECT * " +
-                              "FROM measurements " +
+        command.CommandText = "SELECT measurements.measurement_type, measurements.measurement_value FROM measurements " +
                               "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
                               $"WHERE thermometers.name = '{thermometerName}'" + "AND measurements.timestamp = (" +
                               "SELECT MAX(timestamp) " +
                               "FROM measurements " +
                               "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
                               $"WHERE thermometers.name = '{thermometerName}')";
-        var parameter = command.CreateParameter();
-        parameter.ParameterName = "@thermometerName";
-        parameter.Value = thermometerName;
-        parameter.DbType = DbType.String;
-        command.Parameters.Add(parameter);
+        _dataMapper.MapParameters(command, new { thermometerName });
 
         return command;
     }
@@ -45,7 +42,7 @@ public class MeasurementRepository : RepositoryBase, IMeasurementRepository
                     {
                         while (reader.Read())
                         {
-                            measurements.Add(new Measurement(reader.GetString(1), reader.GetString(3), reader.GetDateTime(2)));
+                            measurements.Add(new Measurement(reader.GetString(0), reader.GetString(1)));
                         }
 
                         return measurements;
