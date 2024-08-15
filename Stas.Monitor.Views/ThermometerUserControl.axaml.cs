@@ -15,10 +15,6 @@ namespace Stas.Monitor.Views
     {
         private Dictionary<string, TextBlock>? _textBlocks;
 
-        //private AlertViewModel? _temperatureAlert = new AlertViewModel();
-
-        //private AlertViewModel? _humiditeAlert = new AlertViewModel();
-
         public ThermometerUserControl()
         {
             Initialized += (sender, e) =>
@@ -45,43 +41,9 @@ namespace Stas.Monitor.Views
                 UpdateTextBlock("TextBlockTemperature", temperatureMeasurement.ValueMeasurement);
                 UpdateTextBlock("TextBlockHumidite", humiditeMeasurement.ValueMeasurement);
 
-                if (!temperatureMeasurement.isLinkedAlert)
-                {
-                    UpdateTextBlock("TextBlockAlertMessageTemperature", "Pas d'alerte");
-                }
-                else if (temperatureMeasurement.isLinkedAlert && temperatureAlert.IsAlertFinished)
-                {
-                    UpdateTextBlock("TextBlockAlertMessageTemperature", temperatureAlert.AlertMessage);
-                    UpdateTextBlock("TextBlockStartAlertTemperature", FormatAlertText("Début :", temperatureAlert.StartAlertDateTime));
-                    UpdateTextBlock("TextBlockDurationTemperature", $"Durée : {temperatureAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertTemperature", FormatAlertText("Fin :", temperatureAlert.LastUpdatedDateTime));
-                }
-                else
-                {
-                    UpdateTextBlock("TextBlockAlertMessageTemperature", temperatureAlert.AlertMessage);
-                    UpdateTextBlock("TextBlockStartAlertTemperature", FormatAlertText("Début :", temperatureAlert.StartAlertDateTime));
-                    UpdateTextBlock("TextBlockDurationTemperature", $"Durée : {temperatureAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertTemperature", FormatAlertText("Mise à jour :", temperatureAlert.LastUpdatedDateTime));
-                }
+                UpdateAlertTextBlocks(temperatureMeasurement, temperatureAlert, "TextBlockAlertMessageTemperature", "TextBlockStartAlertTemperature", "TextBlockDurationTemperature", "TextBlockLastAlertTemperature");
 
-                if (!humiditeMeasurement.isLinkedAlert)
-                {
-                    UpdateTextBlock("TextBlockAlertMessageHumidite", "Pas d'alerte");
-                }
-                else if (humiditeMeasurement.isLinkedAlert && humiditeAlert.IsAlertFinished)
-                {
-                    UpdateTextBlock("TextBlockAlertMessageHumidite", humiditeAlert.AlertMessage);
-                    UpdateTextBlock("TextBlockStartAlertHumidite", FormatAlertText("Début :", humiditeAlert.StartAlertDateTime));
-                    UpdateTextBlock("TextBlockDurationHumidite", $"Durée : {humiditeAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertHumidite", FormatAlertText("Fin :", humiditeAlert.LastUpdatedDateTime));
-                }
-                else
-                {
-                    UpdateTextBlock("TextBlockAlertMessageHumidite", humiditeAlert.AlertMessage);
-                    UpdateTextBlock("TextBlockStartAlertHumidite", FormatAlertText("Début :", humiditeAlert.StartAlertDateTime));
-                    UpdateTextBlock("TextBlockDurationHumidite", $"Durée : {humiditeAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertHumidite", FormatAlertText("Mise à jour :", humiditeAlert.LastUpdatedDateTime));
-                }
+                UpdateAlertTextBlocks(humiditeMeasurement, humiditeAlert, "TextBlockAlertMessageHumidite", "TextBlockStartAlertHumidite", "TextBlockDurationHumidite", "TextBlockLastAlertHumidite");
             }
         }
 
@@ -112,13 +74,6 @@ namespace Stas.Monitor.Views
         {
             DataContext = thermometerViewModel;
         }
-
-        // protected override void OnDataContextChanged(EventArgs e)
-        // {
-        //     base.OnDataContextChanged(e);
-        //
-        //     RefreshData();
-        // }
 
         //RETURN VIEWMODEL BY TYPE
         private MeasurementViewModel GetMeasurementViewModelByType(string typeMeasurement)

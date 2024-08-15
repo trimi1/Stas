@@ -56,7 +56,7 @@ public class MeasurementRepository : RepositoryBase, IMeasurementRepository
         }
     }
 
-    //IsLinkedAlert : regarder si l'id de la mesure se trouve dans la table des alertes, si oui, alors true, sinon false
+    //regarder si l'id de la mesure se trouve dans la table des alertes, si oui, alors true, sinon false
     private bool IsLinkedAlert(int idMeasurement)
     {
         try
