@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "K+jkjOtEbjGHV8H5ZveJfC9pcg0J64vJO43y0M/YaX8Nz64X/7rM1QHEHhUzj4gcJQioqxsy3LqYF72iPKVQrA==",
+  "dgSpecHash": "4FBiLb7XUVyfJhRF7vviAYUPoI9S1ztMfOgYTtUUJAR1ER97iEHrQ+rd1LJ8TJPkCWWhokfY5LXHDvlRqMz/VA==",
   "success": true,
   "projectFilePath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Infrastructures.Tests\\Stas.Monitor.Infrastructures.Tests.csproj",
   "expectedPackageFiles": [
@@ -10,6 +10,7 @@
     "C:\\Users\\Darda\\.nuget\\packages\\coverlet.collector\\3.1.2\\coverlet.collector.3.1.2.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\entityframework\\6.4.4\\entityframework.6.4.4.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\google.protobuf\\3.21.9\\google.protobuf.3.21.9.nupkg.sha512",
+    "C:\\Users\\Darda\\.nuget\\packages\\idisposableanalyzers\\4.0.8\\idisposableanalyzers.4.0.8.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.compression.lz4\\1.3.5\\k4os.compression.lz4.1.3.5.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.compression.lz4.streams\\1.3.5\\k4os.compression.lz4.streams.1.3.5.nupkg.sha512",
     "C:\\Users\\Darda\\.nuget\\packages\\k4os.hash.xxhash\\1.0.8\\k4os.hash.xxhash.1.0.8.nupkg.sha512",

@@ -16,7 +16,7 @@ public class MeasurementViewModelCollection : IViewModelFactory<MeasurementViewM
             measurementViewModel.TypeMeasurement = measurement.TypeMeasurement;
             measurementViewModel.ValueMeasurement = measurement.ValueMeasurement;
             measurementViewModel.MeasurementDateTime = measurement.MeasurementDateTime;
-            measurementViewModel.isLinkedAlert = measurement.IsLinkedAlert;
+            measurementViewModel.IsLinkedAlert = measurement.IsLinkedAlert;
 
             measurementViewModels.Add(measurementViewModel);
         }

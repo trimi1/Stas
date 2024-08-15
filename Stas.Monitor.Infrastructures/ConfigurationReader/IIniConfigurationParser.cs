@@ -3,6 +3,7 @@
 public interface IIniConfigurationParser
 {
     string ParseSectionName(string line);
+
     void ParseNamesSection(string line, ISet<string> thermometers);
 
     void ParsePathsSection(string line, IList<string> paths);

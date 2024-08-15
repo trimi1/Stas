@@ -1,5 +1,4 @@
-﻿using Stas.Monitor.Domains;
-using Stas.Monitor.Presentations.ViewModels;
+﻿using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Presentations;
 

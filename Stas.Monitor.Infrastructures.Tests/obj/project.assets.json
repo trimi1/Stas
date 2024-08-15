@@ -92,6 +92,9 @@
           }
         }
       },
+      "IDisposableAnalyzers/4.0.8": {
+        "type": "package"
+      },
       "K4os.Compression.LZ4/1.3.5": {
         "type": "package",
         "compile": {
@@ -2189,6 +2192,21 @@
         "lib/netstandard2.0/Google.Protobuf.dll",
         "lib/netstandard2.0/Google.Protobuf.pdb",
         "lib/netstandard2.0/Google.Protobuf.xml"
+      ]
+    },
+    "IDisposableAnalyzers/4.0.8": {
+      "sha512": "vNi4NMG0CcJyjXxiNDcQ21FwV/whM9o9OEZKD+oP7tuxAqFEzX/x5OhC3OZJqW/w+8GOtCmJPBquYgMWgz0rfQ==",
+      "type": "package",
+      "path": "idisposableanalyzers/4.0.8",
+      "hasTools": true,
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "analyzers/dotnet/cs/IDisposableAnalyzers.dll",
+        "idisposableanalyzers.4.0.8.nupkg.sha512",
+        "idisposableanalyzers.nuspec",
+        "tools/install.ps1",
+        "tools/uninstall.ps1"
       ]
     },
     "K4os.Compression.LZ4/1.3.5": {
@@ -7261,6 +7279,7 @@
   },
   "projectFileDependencyGroups": {
     "net6.0": [
+      "IDisposableAnalyzers >= 4.0.8",
       "Microsoft.CodeAnalysis.CSharp.Scripting >= 4.7.0",
       "Microsoft.NET.Test.Sdk >= 17.1.0",
       "MySql.Data >= 8.2.0",
@@ -7317,6 +7336,12 @@
       "net6.0": {
         "targetAlias": "net6.0",
         "dependencies": {
+          "IDisposableAnalyzers": {
+            "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+            "suppressParent": "All",
+            "target": "Package",
+            "version": "[4.0.8, )"
+          },
           "Microsoft.CodeAnalysis.CSharp.Scripting": {
             "target": "Package",
             "version": "[4.7.0, )"

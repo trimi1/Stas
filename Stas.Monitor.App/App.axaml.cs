@@ -8,7 +8,6 @@ using ClpNet.Extensions;
 using Serilog;
 using Stas.Monitor.Domains.Exceptions;
 using Stas.Monitor.Domains.ModelsInterfaces;
-using Stas.Monitor.Domains.RepositoriesInterfaces;
 using Stas.Monitor.Infrastructures.ConfigurationReader;
 using Stas.Monitor.Infrastructures.Repositories;
 using Stas.Monitor.Presentations;
@@ -67,11 +66,13 @@ public partial class App : Application
                 var thermometersViewModelBuilder = new ThermometerViewModelBuilder(measurementRepository, alertsRepository, new MeasurementViewModelCollection(), new AlertViewModelCollection());
                 var thermometerViewModelCollection = new ThermometerViewModelCollection(thermometersViewModelBuilder);
 
-                //MAIN PRESENTER
-                _mainPresenter = new MainPresenter(_mainWindow, _config.ThermometersName, thermometerViewModelCollection, commandRepository);
-                _mainPresenter.RefreshMainViewData();
+                //PRESENTER
+                IThermometerPresenter thermometerPresenter = new ThermometerPresenter(commandRepository);
+                _mainPresenter = new MainPresenter(_mainWindow, _config.ThermometersName, thermometerViewModelCollection, thermometerPresenter);
 
                 //REFRESHING DATA
+                _mainPresenter.RefreshMainViewData();
+
                 DispatcherTimer timer = new DispatcherTimer();
                 timer.Interval = TimeSpan.FromSeconds(2);
                 timer.Tick += (sender, args) =>

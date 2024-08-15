@@ -3,7 +3,7 @@ using Stas.Monitor.Domains.RepositoriesInterfaces;
 
 namespace Stas.Monitor.Presentations;
 
-public class ThermometerPresenter
+public class ThermometerPresenter : IThermometerPresenter
 {
     private readonly ICommandRepository _commandRepository;
 

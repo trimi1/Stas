@@ -18,7 +18,6 @@ public abstract class RepositoryBase
             _connectionString = connectionString;// Chaîne de connexion MySQL
 
             _factory = DbProviderFactories.GetFactory(providerName);// Récupération d'une instance de la factory
-
         }
         catch (ArgumentException ex)
         {

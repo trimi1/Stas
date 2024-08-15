@@ -45,24 +45,24 @@ namespace Stas.Monitor.Views
             }
         }
 
-        private void UpdateAlertTextBlocks(MeasurementViewModel measurement, AlertViewModel alert, string alertMessageKey, string startAlertKey, string durationKey, string lastAlertKey)
+        private void UpdateAlertTextBlocks(MeasurementViewModel measurement, AlertViewModel? alert, string alertMessageKey, string startAlertKey, string durationKey, string lastAlertKey)
         {
-            if (!measurement.isLinkedAlert)
+            if (!measurement.IsLinkedAlert || alert == null)
             {
                 UpdateTextBlock(alertMessageKey, "Pas d'alerte");
             }
-            else if (measurement.isLinkedAlert && alert.IsAlertFinished)
+            else if (measurement.IsLinkedAlert && alert.IsAlertFinished)
             {
                 UpdateTextBlock(alertMessageKey, alert.AlertMessage);
                 UpdateTextBlock(startAlertKey, FormatAlertText("Début :", alert.StartAlertDateTime));
-                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration}");
-                UpdateTextBlock(lastAlertKey, FormatAlertText("Fin :", alert.LastUpdatedDateTime));
+                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration} secondes");
+                UpdateTextBlock(lastAlertKey, FormatAlertText("*F I N* :", alert.LastUpdatedDateTime));
             }
             else
             {
                 UpdateTextBlock(alertMessageKey, alert.AlertMessage);
                 UpdateTextBlock(startAlertKey, FormatAlertText("Début :", alert.StartAlertDateTime));
-                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration}");
+                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration} secondes");
                 UpdateTextBlock(lastAlertKey, FormatAlertText("Mise à jour :", alert.LastUpdatedDateTime));
             }
         }
@@ -89,7 +89,7 @@ namespace Stas.Monitor.Views
             return new MeasurementViewModel();
         }
 
-        private AlertViewModel GetAlertViewModelByType(string typeAlert)
+        private AlertViewModel? GetAlertViewModelByType(string typeAlert)
         {
             if (DataContext is ThermometerViewModel thermometerViewModel)
             {
@@ -101,7 +101,7 @@ namespace Stas.Monitor.Views
                 }
             }
 
-            return new AlertViewModel {IsAlertFinished = true};
+            return null;
         }
 
         //INITIALIZE TEXTBLOCKS

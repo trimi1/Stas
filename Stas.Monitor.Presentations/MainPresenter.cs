@@ -1,6 +1,4 @@
-﻿using Stas.Monitor.Domains.Models;
-using Stas.Monitor.Domains.RepositoriesInterfaces;
-using Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
+﻿using Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
 
 namespace Stas.Monitor.Presentations;
 
@@ -9,14 +7,14 @@ public class MainPresenter : IMainPresenter
     private readonly IMainView _mainWindow;
     private readonly ICollection<string> _thermometerNames;
     private readonly IThermometerViewModelCollection _thermometerViewModelCollection;
-    private readonly ICommandRepository _commandRepository;
+    private readonly IThermometerPresenter _thermometerPresenter;
 
-    public MainPresenter(IMainView view, ICollection<string> thermometerNames, IThermometerViewModelCollection thermometerViewModelCollection, ICommandRepository commandRepository)
+    public MainPresenter(IMainView view, ICollection<string> thermometerNames, IThermometerViewModelCollection thermometerViewModelCollection, IThermometerPresenter thermometerPresenter)
     {
         _mainWindow = view;
         _thermometerNames = thermometerNames;
         _thermometerViewModelCollection = thermometerViewModelCollection;
-        _commandRepository = commandRepository;
+        _thermometerPresenter = thermometerPresenter;
     }
 
     public void RefreshMainViewData()
@@ -27,9 +25,8 @@ public class MainPresenter : IMainPresenter
         foreach (var thermometerViewModel in thermometerViewmodelsCollection)
         {
             var thermometerUserControl = _mainWindow.CreateThermometerUserControl(thermometerViewModel);
-            var thermoPresenter = new ThermometerPresenter(_commandRepository);
-            thermometerUserControl.TemperatureChangeRequested += thermoPresenter.OnTemperatureChangeRequested;
-            thermometerUserControl.HumiditeChangeRequested += thermoPresenter.OnHumiditeChangeRequested;
+            thermometerUserControl.TemperatureChangeRequested += _thermometerPresenter.OnTemperatureChangeRequested;
+            thermometerUserControl.HumiditeChangeRequested += _thermometerPresenter.OnHumiditeChangeRequested;
             _mainWindow.AddThermometerUserControl(thermometerUserControl);
         }
     }

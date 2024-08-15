@@ -17,14 +17,15 @@ public class AlertRepository : RepositoryBase, IAlertRepository
     private DbCommand CreateCommandToSelectLastAlertsByThermometer(DbConnection connection, string thermometerName)
     {
         var command = connection.CreateCommand();
-        command.CommandText = "SELECT a.* " +
-                              "FROM alerts a " +
-                              "JOIN thermometers ON a.id_thermometer = thermometers.id " +
-                              "WHERE thermometers.name = @thermometerName AND a.id = ( " +
-                              "SELECT MAX(id) " +
-                              "FROM alerts " +
-                              "WHERE alert_type = a.alert_type " +
-                              ")";
+
+        command.CommandText = "SELECT a1.* " +
+                              "FROM alerts a1 " +
+                              "JOIN thermometers ON a1.id_thermometer = thermometers.id " +
+                              $"WHERE thermometers.name = @thermometerName AND a1.id = ( " +
+                              "SELECT MAX(a2.id) " +
+                              "FROM alerts a2 " +
+                              "WHERE a2.alert_type = a1.alert_type AND a2.id_thermometer = a1.id_thermometer " +
+                              ");";
         _dataMapper.MapParameters(command, new { thermometerName });
 
         return command;
@@ -45,6 +46,7 @@ public class AlertRepository : RepositoryBase, IAlertRepository
                         {
                             alerts.Add(new Alert(reader.GetString(1), reader.GetString(2), reader.GetBoolean(4), new AlertTiming(reader.GetString(3), reader.GetDateTime(5), reader.GetDateTime(6))));
                         }
+                        //Console.WriteLine("number of alerts : " + alerts.Count);
                     }
                 }
             }

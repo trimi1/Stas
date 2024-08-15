@@ -11,4 +11,8 @@ public class MeasurementEventArgs : EventArgs
         IsIncreased = isIncreased;
         ThermometerName = thermometerName;
     }
+
+    public bool GetIsIncreased() => IsIncreased;
+
+    public string GetThermometerName() => ThermometerName;
 }

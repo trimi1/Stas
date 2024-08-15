@@ -17,13 +17,14 @@ public class MeasurementRepository : RepositoryBase, IMeasurementRepository
     private DbCommand CreateCommandToSelectLastMeasurementsByThermometer(DbConnection connection, string thermometerName)
     {
         var command = connection.CreateCommand();
-        command.CommandText = "SELECT measurements.measurement_type, measurements.measurement_value, measurements.timestamp, measurements.id FROM measurements " +
-                              "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
-                              $"WHERE thermometers.name = '{thermometerName}'" + "AND measurements.timestamp = (" +
-                              "SELECT MAX(timestamp) " +
-                              "FROM measurements " +
-                              "JOIN thermometers ON measurements.id_thermometer = thermometers.id " +
-                              $"WHERE thermometers.name = '{thermometerName}')";
+        command.CommandText = "SELECT m1.measurement_type, m1.measurement_value, m1.timestamp, m1.id " +
+                              "FROM measurements m1 " +
+                              "JOIN thermometers ON m1.id_thermometer = thermometers.id " +
+                              $"WHERE thermometers.name = @thermometerName AND m1.id = ( " +
+                              "SELECT MAX(m2.id) " +
+                              "FROM measurements m2 " +
+                              "WHERE m2.measurement_type = m1.measurement_type AND m2.id_thermometer = m1.id_thermometer " +
+                              ");";
         _dataMapper.MapParameters(command, new { thermometerName });
 
         return command;

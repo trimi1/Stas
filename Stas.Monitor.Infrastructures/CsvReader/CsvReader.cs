@@ -7,7 +7,7 @@ namespace Stas.Monitor.Infrastructures.CsvReader;
 
 public class CsvReader
 {
-  public Queue<Measurement> ReadMeasurements(string path)
+  /*public Queue<Measurement> ReadMeasurements(string path)
   {
     path = Path.GetFullPath(Path.Combine("../../../","resources",path));
     if (!File.Exists(path))
@@ -82,5 +82,5 @@ public class CsvReader
     string[] values = line.Split(",");
     return new Alert(values[0], values[1], bool.Parse(values[2]), new AlertTiming(values[3], DateTime.Parse(values[4]), DateTime.Parse(values[5])));
     //return new Alert(DateTime.Parse(values[0]), double.Parse(values[1], CultureInfo.InvariantCulture));
-  }
+  }*/
 }

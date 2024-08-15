@@ -1,5 +1,4 @@
-﻿using Stas.Monitor.Domains.Models;
-using Stas.Monitor.Presentations.ViewModels;
+﻿using Stas.Monitor.Presentations.ViewModels;
 
 namespace Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
 
