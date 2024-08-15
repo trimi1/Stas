@@ -12,37 +12,45 @@
         </Style>
     </UserControl.Styles>
     
-    <Border Background="DarkKhaki" BorderBrush="Black" BorderThickness="4" CornerRadius="45" Width="426" Height="240" Margin="2,3,2,3">
-        <Grid Background="Wheat" ShowGridLines="True" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, *, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Border Background="DarkKhaki" BorderBrush="Black" BorderThickness="4" CornerRadius="40" Width="426" Height="240" Margin="2,3,2,3">
+        <Grid ShowGridLines="False" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, *, Auto" HorizontalAlignment="Center" VerticalAlignment="Center">
             
             <!--TEMPERATURE-MEAUSUREMENT-->
-            <Grid Background="Violet" ShowGridLines="True" Grid.Row="0" Grid.Column="0" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto" HorizontalAlignment="Center">
-                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Name="TemperatureMeasurement" Background="Aquamarine" FontSize="24" Margin="0,0,0,5" HorizontalAlignment="Center"/>
-                <Button Grid.Row="1" Grid.Column="0" Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseTemperature"/>
-                <Button Grid.Row="1" Grid.Column="1" Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseTemperature"/>
+            <Grid ShowGridLines="False" Grid.Row="0" Grid.Column="0" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto" HorizontalAlignment="Center">
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Name="TemperatureMeasurement" FontSize="24" FontWeight="ExtraBold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="2" CornerRadius="7" Margin="1,0">
+                    <Button  Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseTemperature"/>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="2" CornerRadius="7" Margin="1,0">
+                    <Button Grid.Row="1" Grid.Column="1" Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseTemperature"/>
+                </Border>
             </Grid>
             
             <!--HUMIDITE-MEAUSUREMENT-->
-            <Grid Background="YellowGreen" ShowGridLines="True" Grid.Row="0" Grid.Column="1" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto" HorizontalAlignment="Center">
-                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Name="HumiditeMeasurement" Background="Blue" FontSize="24" Margin="0,0,0,5" HorizontalAlignment="Center"/>
-                <Button Grid.Row="1" Grid.Column="0" Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseHumidite"/>
-                <Button Grid.Row="1" Grid.Column="1" Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseHumidite"/>
+            <Grid ShowGridLines="False" Grid.Row="0" Grid.Column="1" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto, Auto" HorizontalAlignment="Center">
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Name="HumiditeMeasurement" FontSize="24" FontWeight="ExtraBold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="2" CornerRadius="7" Margin="1,0">
+                    <Button  Content="+" Width="50" Height="25" Background="Green" Foreground="White" HorizontalContentAlignment="Center" Click="Button_IncreaseHumidite"/>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="2" CornerRadius="7" Margin="1,0">
+                    <Button Content="-" Width="50" Height="25" Background="Firebrick" Foreground="White" HorizontalContentAlignment="Center" Click="Button_DecreaseHumidite"/>
+                </Border>
             </Grid>
            
             <!--THERMOMETRE-NAME-->
-            <TextBlock Background="GreenYellow" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Name}" FontSize="24" Margin="0,23" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Name}" FontSize="24" Margin="0,23" HorizontalAlignment="Center"/>
             
             <!--TEMPERATURE-ALERTE-->
-            <StackPanel Background="DarkSalmon" Grid.Row="2" Grid.Column="0" Margin="2,0,2,0" Width="200">
-                <TextBlock Name="TemperatureMessageAlert" FontSize="17" Foreground="Red" HorizontalAlignment="Center"/>
+            <StackPanel Grid.Row="2" Grid.Column="0" Margin="2,0,2,0" Width="200">
+                <TextBlock Name="TemperatureMessageAlert" FontSize="17" Foreground="Red" HorizontalAlignment="Left"/>
                 <TextBlock Name="TemperatureStartAlert" FontSize="12" HorizontalAlignment="Left"/>
                 <TextBlock Name="TemperatureDuration" FontSize="12" HorizontalAlignment="Left"/>
                 <TextBlock Name="TemperatureLastAlert" FontSize="12" HorizontalAlignment="Left"/>
             </StackPanel>
             
             <!--HUMIDITE-ALERTE-->
-            <StackPanel Background="DarkOrange" Grid.Row="2" Grid.Column="1" Margin="2,0,2,0" Width="200">
-                <TextBlock Name="HumiditeMessageAlert" FontSize="17" Foreground="Blue" HorizontalAlignment="Center"/>
+            <StackPanel Grid.Row="2" Grid.Column="1" Margin="2,0,2,0" Width="200">
+                <TextBlock Name="HumiditeMessageAlert" FontSize="17" Foreground="Blue" HorizontalAlignment="Left"/>
                 <TextBlock Name="HumiditeStartAlert" FontSize="12" HorizontalAlignment="Left"/>
                 <TextBlock Name="HumiditeDuration" FontSize="12" HorizontalAlignment="Left"/>
                 <TextBlock Name="HumiditeLastAlert" FontSize="12" HorizontalAlignment="Left"/>
