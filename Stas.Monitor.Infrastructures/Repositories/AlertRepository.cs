@@ -43,6 +43,13 @@ public class AlertRepository : RepositoryBase, IAlertRepository
                     {
                         while (reader.Read())
                         {
+                            Console.WriteLine("\n-----\n");
+                            // Console.WriteLine(reader.GetString(1));
+                            // Console.WriteLine(reader.GetString(2));
+                            // Console.WriteLine(reader.GetBoolean(4));
+                            // Console.WriteLine(reader.GetString(3));
+                            // Console.WriteLine(reader.GetDateTime(5));
+                            // Console.WriteLine(reader.GetDateTime(6));
                             alerts.Add(new Alert(reader.GetString(1), reader.GetString(2), reader.GetBoolean(4), new AlertTiming(reader.GetString(3), reader.GetDateTime(5), reader.GetDateTime(6))));
                         }
                     }

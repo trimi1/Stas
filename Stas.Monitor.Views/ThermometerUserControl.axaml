@@ -13,13 +13,13 @@
     </UserControl.Styles>
 
     <!--====================================================== THERMOMETRE/MEASUREMENT/ALERT ======================================================-->
-    <Border Name="ThermometerBorder" BorderBrush="Black" BorderThickness="4" Width="426" Height="240" Margin="2,3,2,3">
+    <Border Name="ThermometerBorder" BorderBrush="Black" BorderThickness="4" CornerRadius="50" Width="426" Height="240" Margin="2,3,2,3">
         <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,*" HorizontalAlignment="Center">
     
            <!--NOM DU THERMOMETRE-->
-           <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="24" HorizontalAlignment="Center"/>
+           <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="24" TextElement.FontWeight="ExtraBold" TextDecorations="Underline" HorizontalAlignment="Center"/>
     
-           <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,*" RowDefinitions="Auto,*" HorizontalAlignment="Stretch">
+           <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,*" HorizontalAlignment="Stretch">
                <!--TYPE TEMPERATURE-->
                <Grid Grid.Row="1" Grid.Column="0" Margin="10" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="*,*,*" HorizontalAlignment="Center">
                    <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*">

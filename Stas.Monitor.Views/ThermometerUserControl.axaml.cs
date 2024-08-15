@@ -13,7 +13,11 @@ namespace Stas.Monitor.Views
 {
     public partial class ThermometerUserControl : UserControl, IThermometerUserControl
     {
-        private Dictionary<string, TextBlock> _textBlocks;
+        private Dictionary<string, TextBlock>? _textBlocks;
+
+        //private AlertViewModel? _temperatureAlert = new AlertViewModel();
+
+        //private AlertViewModel? _humiditeAlert = new AlertViewModel();
 
         public ThermometerUserControl()
         {
@@ -41,29 +45,65 @@ namespace Stas.Monitor.Views
                 UpdateTextBlock("TextBlockTemperature", temperatureMeasurement.ValueMeasurement);
                 UpdateTextBlock("TextBlockHumidite", humiditeMeasurement.ValueMeasurement);
 
-                if (!temperatureAlert.IsAlertFinished)
+                if (!temperatureMeasurement.isLinkedAlert)
+                {
+                    UpdateTextBlock("TextBlockAlertMessageTemperature", "Pas d'alerte");
+                }
+                else if (temperatureMeasurement.isLinkedAlert && temperatureAlert.IsAlertFinished)
                 {
                     UpdateTextBlock("TextBlockAlertMessageTemperature", temperatureAlert.AlertMessage);
                     UpdateTextBlock("TextBlockStartAlertTemperature", FormatAlertText("Début :", temperatureAlert.StartAlertDateTime));
                     UpdateTextBlock("TextBlockDurationTemperature", $"Durée : {temperatureAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertTemperature", FormatAlertText(temperatureAlert.IsAlertFinished ? "Fin :" : "Mise à jour :", temperatureAlert.LastUpdatedDateTime));
+                    UpdateTextBlock("TextBlockLastAlertTemperature", FormatAlertText("Fin :", temperatureAlert.LastUpdatedDateTime));
                 }
                 else
                 {
-                    UpdateTextBlock("TextBlockAlertMessageTemperature", "Pas d'alerte");
+                    UpdateTextBlock("TextBlockAlertMessageTemperature", temperatureAlert.AlertMessage);
+                    UpdateTextBlock("TextBlockStartAlertTemperature", FormatAlertText("Début :", temperatureAlert.StartAlertDateTime));
+                    UpdateTextBlock("TextBlockDurationTemperature", $"Durée : {temperatureAlert.AlertDuration}");
+                    UpdateTextBlock("TextBlockLastAlertTemperature", FormatAlertText("Mise à jour :", temperatureAlert.LastUpdatedDateTime));
                 }
 
-                if(!humiditeAlert.IsAlertFinished)
+                if (!humiditeMeasurement.isLinkedAlert)
+                {
+                    UpdateTextBlock("TextBlockAlertMessageHumidite", "Pas d'alerte");
+                }
+                else if (humiditeMeasurement.isLinkedAlert && humiditeAlert.IsAlertFinished)
                 {
                     UpdateTextBlock("TextBlockAlertMessageHumidite", humiditeAlert.AlertMessage);
                     UpdateTextBlock("TextBlockStartAlertHumidite", FormatAlertText("Début :", humiditeAlert.StartAlertDateTime));
                     UpdateTextBlock("TextBlockDurationHumidite", $"Durée : {humiditeAlert.AlertDuration}");
-                    UpdateTextBlock("TextBlockLastAlertHumidite", FormatAlertText(humiditeAlert.IsAlertFinished ? "Fin :" : "Mise à jour :", humiditeAlert.LastUpdatedDateTime));
+                    UpdateTextBlock("TextBlockLastAlertHumidite", FormatAlertText("Fin :", humiditeAlert.LastUpdatedDateTime));
                 }
                 else
                 {
-                    UpdateTextBlock("TextBlockAlertMessageHumidite", "Pas d'alerte");
+                    UpdateTextBlock("TextBlockAlertMessageHumidite", humiditeAlert.AlertMessage);
+                    UpdateTextBlock("TextBlockStartAlertHumidite", FormatAlertText("Début :", humiditeAlert.StartAlertDateTime));
+                    UpdateTextBlock("TextBlockDurationHumidite", $"Durée : {humiditeAlert.AlertDuration}");
+                    UpdateTextBlock("TextBlockLastAlertHumidite", FormatAlertText("Mise à jour :", humiditeAlert.LastUpdatedDateTime));
                 }
+            }
+        }
+
+        private void UpdateAlertTextBlocks(MeasurementViewModel measurement, AlertViewModel alert, string alertMessageKey, string startAlertKey, string durationKey, string lastAlertKey)
+        {
+            if (!measurement.isLinkedAlert)
+            {
+                UpdateTextBlock(alertMessageKey, "Pas d'alerte");
+            }
+            else if (measurement.isLinkedAlert && alert.IsAlertFinished)
+            {
+                UpdateTextBlock(alertMessageKey, alert.AlertMessage);
+                UpdateTextBlock(startAlertKey, FormatAlertText("Début :", alert.StartAlertDateTime));
+                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration}");
+                UpdateTextBlock(lastAlertKey, FormatAlertText("Fin :", alert.LastUpdatedDateTime));
+            }
+            else
+            {
+                UpdateTextBlock(alertMessageKey, alert.AlertMessage);
+                UpdateTextBlock(startAlertKey, FormatAlertText("Début :", alert.StartAlertDateTime));
+                UpdateTextBlock(durationKey, $"Durée : {alert.AlertDuration}");
+                UpdateTextBlock(lastAlertKey, FormatAlertText("Mise à jour :", alert.LastUpdatedDateTime));
             }
         }
 
@@ -73,12 +113,12 @@ namespace Stas.Monitor.Views
             DataContext = thermometerViewModel;
         }
 
-        protected override void OnDataContextChanged(EventArgs e)
-        {
-            base.OnDataContextChanged(e);
-
-            RefreshData();
-        }
+        // protected override void OnDataContextChanged(EventArgs e)
+        // {
+        //     base.OnDataContextChanged(e);
+        //
+        //     RefreshData();
+        // }
 
         //RETURN VIEWMODEL BY TYPE
         private MeasurementViewModel GetMeasurementViewModelByType(string typeMeasurement)
