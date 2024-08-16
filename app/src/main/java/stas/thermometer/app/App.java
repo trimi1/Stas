@@ -9,6 +9,7 @@ import stas.thermometer.domains.*;
 import stas.thermometer.presentations.*;
 import stas.thermometer.views.*;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Properties;
 
@@ -43,7 +44,7 @@ public class App {
             ThermometerPresenter presenter = new ThermometerPresenter(view, formater, repository, List.of(probeTemperature, probeHumidity));
             subscribeObjects(probeTemperature, probeHumidity, aggregatorTemperature, aggregatorHumidity, alertManagerTemperature, alertManagerHumidity, presenter);//**Pattern Observer : Souscrire les objets
 
-            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity);//**Rafraichir les sondes toutes les 100ms
+            ScheduledExecutorService scheduledExecutor = setupThread(probeTemperature, probeHumidity, repository, LOG);//**Rafraichir les sondes toutes les 100ms
 
             presenter.displayAndSaveThermometer();//**Afficher le nom du thermomètre et le sauvegarder dans la BD
             presenter.runMainLoop();//**Lancer le menu
@@ -121,8 +122,8 @@ public class App {
         alertManagerHumidity.subscribe(presenter);
     }
 
-    private static ScheduledExecutorService setupThread(Probe probeTemperature, Probe probeHumidity) {
-        var task = new RefreshProbeTask(probeTemperature, probeHumidity);
+    private static ScheduledExecutorService setupThread(Probe probeTemperature, Probe probeHumidity, IRepository repository, Logger LOG) {
+        var task = new RefreshProbeTask(probeTemperature, probeHumidity, repository, LOG);
         var scheduledExecutor = Executors.newSingleThreadScheduledExecutor();
         scheduledExecutor.scheduleAtFixedRate(task, 0, 100, TimeUnit.MILLISECONDS);
         return scheduledExecutor;
@@ -131,13 +132,36 @@ public class App {
 class RefreshProbeTask implements Runnable {
     private final Probe probeTemperature;
     private final Probe probeHumidity;
-    public RefreshProbeTask(Probe probeTemperature, Probe probeHumidity) {
+    private final IRepository repository;
+    private final Logger LOG;
+
+    public RefreshProbeTask(Probe probeTemperature, Probe probeHumidity, IRepository repository, Logger LOG) {
         this.probeTemperature = probeTemperature;
         this.probeHumidity = probeHumidity;
+        this.repository = repository;
+        this.LOG = LOG;
     }
+
+    private void executeMeasurementChangeCommand(){
+        try{
+            MeasurementChangeCommand command = repository.getLatestMeasurementChangeCommand();
+            if (command != null) {
+                if (command.ProbeType().equals("temperature")) {
+                    probeTemperature.changeMeasurement(command.IsIncrease() ? '+' : '-');
+                } else {
+                    probeHumidity.changeMeasurement(command.IsIncrease() ? '+' : '-');
+                }
+                repository.deleteLatestMeasurementChangeCommand();
+            }
+        } catch (UnableToReadDataException | UnableToDeleteDataException e) {
+            LOG.error("UTILISATEUR : Error while executing MeasurementChangeCommand :\n"+e.getMessage());
+        }
+    }
+
     @Override
     public void run() {
         probeTemperature.refresh();
         probeHumidity.refresh();
+        executeMeasurementChangeCommand();
     }
 }

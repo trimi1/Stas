@@ -74,6 +74,8 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
         try {
             if (!repository.isThermometerInDB()){
                 repository.saveThermometer();
+            } else {
+                repository.setThermometerOff(repository.getThermometerName(), true);
             }
         } catch (UnableToInsertDataException e) {
             view.displayOutput(e.getMessage());
@@ -123,7 +125,7 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
 
             //Tableaux pour la sauvegarde
             String[] measurementsTab = {measurement.typeMeasurement(), getMeasurementFormatted(measurement)};
-            String[] alertsTab = {alertMessage, String.valueOf(alert.duration())};
+            String[] alertsTab = {measurement.typeMeasurement(), alertMessage, String.valueOf(alert.duration())};
             LocalDateTime[] dateTimeTab = {measurement.dateTime(), start_alert_datetime, last_updated_datetime, end_alert_datetime};
 
             //Sauvegarde
@@ -153,7 +155,10 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
                 displayHelp();
                 yield false;
             }
-            case "q" -> true;
+            case "q" -> {
+                setThermometerOffInDb();
+                yield true;
+            }
             case "r" -> {
                 raiseMeasurement();
                 yield false;
@@ -168,6 +173,14 @@ public class ThermometerPresenter implements Subscriber<Measurement>{
             }
             default -> false;
         };
+    }
+
+    private void setThermometerOffInDb(){
+        try {
+            repository.setThermometerOff(repository.getThermometerName(), false);
+        } catch (UnableToInsertDataException | SQLException e) {
+            view.displayOutput(e.getMessage());
+        }
     }
 
     private void displayHelp() {

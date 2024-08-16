@@ -61,6 +61,7 @@ public class AlertManager implements Subscriber<Measurement>, Publisher<Measurem
      * @param averageMeasurement : la moyenne des mesures
      */
     private void alertCreation(boolean isFinishedAlert, double gapMeasurement, int duration, Measurement averageMeasurement) {
+        //LocalDateTime endAlertDatetime = isFinishedAlert ? startAlertDatetime.plusSeconds(duration-1) : startAlertDatetime.plusSeconds(duration);
         LocalDateTime endAlertDatetime = startAlertDatetime.plusSeconds(duration);
         LocalDateTime[] dateTimesAlert = {startAlertDatetime, averageMeasurement.dateTime(), endAlertDatetime};
         Alert alert = new Alert(gapMeasurement, isAlertPositive(), isFinishedAlert, duration, dateTimesAlert);
@@ -72,17 +73,6 @@ public class AlertManager implements Subscriber<Measurement>, Publisher<Measurem
      * @param averageMeasurement : la moyenne des mesures
      * @param gapMeasurement : la différence de température
      * @param alert : l'alerte
-     * ///////////////////////////////////// Explication du fonctionnement \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ :
-     * 1. On additionne les alertes positives et négatives dans alertCount et on multiplie par 2 alertCount pour obtenir la durée de l'alerte en secondes.
-     * 2. Si gapMeasurement est égal à 0 -> pas d'alerte. Celà signifie que l'on rentre dans la règle des 6 secondes avec de bonnes mesures (voir pdf).
-     *    2.1. Si alertCount est supérieur à 0, celà signifie qu'il y a eu des alertes précédentes, on incrémente goodMeasurementCount.
-     *    2.2. //TODO:AOUT: a finir
-     *    2.3.
-     *   2.4.
-     * 3. Si gapMeasurement est différent de 0, on a une alerte.
-     *    3.1. Si startAlertDatetime est null, celà signifie que c'est la première alerte, on initialise startAlertDatetime.
-     *    3.2. On incrémente alertPositiveCount si gapMeasurement est positif, alertNegativeCount sinon.
-     *    3.3. On crée l'alerte et on notifie les abonnés.
      */
     private void handleMeasurementAndAlert(Measurement averageMeasurement, double gapMeasurement, Alert alert) {
         //System.out.println("|--------------------------------DEBUG-MOD---------------------------|");
