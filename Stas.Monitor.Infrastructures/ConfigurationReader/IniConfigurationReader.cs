@@ -14,6 +14,12 @@ public class IniConfigurationReader
         _logger = logger;
     }
 
+    /**
+     * Lit le fichier de configuration et le transforme en objet de configuration
+     * @param filePath le chemin du fichier de configuration
+     * @return l'objet de configuration
+     * @throws FileNotFoundException si le fichier de configuration n'est pas trouvé
+     */
     public IConfiguration ReadIni(string filePath)
     {
         IConfiguration config = new Configuration();

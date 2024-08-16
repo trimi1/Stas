@@ -1,4 +1,5 @@
-﻿using Stas.Monitor.Domains.ModelsInterfaces;
+﻿using Stas.Monitor.Domains.Exceptions;
+using Stas.Monitor.Domains.ModelsInterfaces;
 
 namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
@@ -13,36 +14,49 @@ public class IniFileProcessor : IIniFileProcessor
         _fileReader = fileReader;
     }
 
+    /**
+     * La méthode AddIniToConfiguration permet de lire un fichier de configuration au format .ini et d'ajouter les informations
+     * contenues dans ce fichier à un objet de configuration.
+     *  @param filePath : le chemin du fichier de configuration
+     * @param config : l'objet de configuration à remplir
+     */
     public void AddIniToConfiguration(string filePath, IConfiguration config)
     {
-        using (StreamReader sr = _fileReader.GetStreamReader(filePath))
+        try
         {
-            string currentSection = string.Empty;
-
-            while (!sr.EndOfStream)
+            using (StreamReader sr = _fileReader.GetStreamReader(filePath))
             {
-                string line = sr.ReadLine().Trim();
+                string currentSection = string.Empty;
 
-                if (line.StartsWith("[") && line.EndsWith("]"))
+                while (!sr.EndOfStream)
                 {
-                    currentSection = _parser.ParseSectionName(line);
-                }
-                else
-                {
-                    switch (currentSection)
+                    string line = sr.ReadLine().Trim();
+
+                    if (line.StartsWith("[") && line.EndsWith("]"))
                     {
-                        case "names":
-                            _parser.ParseNamesSection(line, config.ThermometersName);
-                            break;
-                        case "paths":
-                            _parser.ParsePathsSection(line, config.Paths);
-                            break;
-                        case "ConnexionDATA":
-                            _parser.ParseDataConnexionSection(line, config.DataConnexion);
-                            break;
+                        currentSection = _parser.ParseSectionName(line);
+                    }
+                    else
+                    {
+                        switch (currentSection)
+                        {
+                            case "names":
+                                _parser.ParseNamesSection(line, config.ThermometersName);
+                                break;
+                            case "paths":
+                                _parser.ParsePathsSection(line, config.Paths);
+                                break;
+                            case "ConnexionDATA":
+                                _parser.ParseDataConnexionSection(line, config.DataConnexion);
+                                break;
+                        }
                     }
                 }
             }
+        }
+        catch (FileNotFoundException e)
+        {
+            throw new ConfigFileNotFoundException();
         }
     }
 }

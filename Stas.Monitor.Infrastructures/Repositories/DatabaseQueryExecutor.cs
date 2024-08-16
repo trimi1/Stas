@@ -14,6 +14,15 @@ public class DatabaseQueryExecutor : IDatabaseQueryExecutor
         _commandParameterMapper = commandParameterMapper;
     }
 
+    /**
+    * ExecuteQuery permet d'executer une requete SQL et de retourner une liste d'objet
+    *
+    * @param commandText : la requete SQL
+    * @param parameters : les parametres de la requete
+    * @param mapFunction : la fonction de mapping
+    *
+    * @return ICollection<T> : la liste d'objet
+    */
     public ICollection<T> ExecuteQuery<T>(string commandText, object parameters, Func<DbDataReader, T> mapFunction)
     {
         try
@@ -44,6 +53,14 @@ public class DatabaseQueryExecutor : IDatabaseQueryExecutor
         }
     }
 
+    /**
+     * ExecuteScalarQuery permet d'executer une requete SQL et de retourner un objet
+     *
+     * @param commandText : la requete SQL
+     * @param parameters : les parametres de la requete
+     *
+     * @return T : l'objet
+     */
     public T ExecuteScalarQuery<T>(string commandText, object parameters)
     {
         try
@@ -70,6 +87,12 @@ public class DatabaseQueryExecutor : IDatabaseQueryExecutor
         }
     }
 
+    /**
+     * ExecuteDataModification permet d'executer une requete SQL de modification de donnees
+     *
+     * @param commandText : la requete SQL
+     * @param parameters : les parametres de la requete
+     */
     public void ExecuteDataModification(string commandText, object parameters)
     {
         try

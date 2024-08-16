@@ -3,6 +3,11 @@ using Stas.Monitor.Domains.RepositoriesInterfaces;
 
 namespace Stas.Monitor.Presentations.ViewModelsCreation;
 
+/**
+ * <summary>
+ *  Cette classe est responsable de la récupération des données de mesure et d'alerte d'un thermomètre.
+ * </summary>
+ */
 public class ThermometerDataService : IThermometerDataService
 {
     private readonly IMeasurementRepository _measurementRepository;

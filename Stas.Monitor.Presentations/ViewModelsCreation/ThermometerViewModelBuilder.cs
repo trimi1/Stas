@@ -3,6 +3,11 @@ using Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
 
 namespace Stas.Monitor.Presentations.ViewModelsCreation;
 
+/**
+ * <summary>
+ *  Cette classe permet de construire un ThermometerViewModel à partir d'un nom de thermomètre.
+ * </summary>
+ */
 public class ThermometerViewModelBuilder : IThermometerViewModelBuilder
 {
     private readonly IThermometerDataService _thermometerDataService;

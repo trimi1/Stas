@@ -2,7 +2,7 @@ using Stas.Monitor.Domains.Models;
 
 namespace Stas.Monitor.Domains.Tests;
 
-public class Tests
+public class ConfigurationTests
 {
     [Test]
     public void Should_Throw_ArgumentException_When_Thermometers_Is_Null()
