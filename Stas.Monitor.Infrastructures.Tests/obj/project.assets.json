@@ -7289,6 +7289,7 @@
       "Stas.Monitor.Domains >= 1.0.0",
       "Stas.Monitor.Infrastructures >= 1.0.0",
       "StyleCop.Analyzers >= 1.2.0-beta.507",
+      "System.Data.SQLite >= 1.0.118",
       "coverlet.collector >= 3.1.2"
     ]
   },
@@ -7371,6 +7372,10 @@
             "suppressParent": "All",
             "target": "Package",
             "version": "[1.2.0-beta.507, )"
+          },
+          "System.Data.SQLite": {
+            "target": "Package",
+            "version": "[1.0.118, )"
           },
           "coverlet.collector": {
             "target": "Package",

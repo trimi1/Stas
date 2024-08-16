@@ -5,14 +5,12 @@ namespace Stas.Monitor.Infrastructures.ConfigurationReader;
 
 public class IniConfigurationReader
 {
-    private readonly IIniConfigurationParser _parser;
-    private readonly IFileReader _fileReader;
+    private readonly IIniFileProcessor _iniFileProcessor;
     private readonly IConfigurationLogger _logger;
 
-    public IniConfigurationReader(IIniConfigurationParser parser, IFileReader fileReader, IConfigurationLogger logger)
+    public IniConfigurationReader(IIniFileProcessor iniFileProcessor, IConfigurationLogger logger)
     {
-        _parser = parser;
-        _fileReader = fileReader;
+        _iniFileProcessor = iniFileProcessor;
         _logger = logger;
     }
 
@@ -21,7 +19,7 @@ public class IniConfigurationReader
         IConfiguration config = new Configuration();
         try
         {
-            AddIniToConfiguration(filePath, config);
+            _iniFileProcessor.AddIniToConfiguration(filePath, config);
         }
         catch (IOException e)
         {
@@ -30,38 +28,5 @@ public class IniConfigurationReader
         }
 
         return config;
-    }
-
-    private void AddIniToConfiguration(string filePath, IConfiguration config)
-    {
-        using (StreamReader sr = _fileReader.GetStreamReader(filePath))
-        {
-            string currentSection = string.Empty;
-
-            while (!sr.EndOfStream)
-            {
-                string line = sr.ReadLine().Trim();
-
-                if (line.StartsWith("[") && line.EndsWith("]"))
-                {
-                    currentSection = _parser.ParseSectionName(line);
-                }
-                else
-                {
-                    switch (currentSection)
-                    {
-                        case "names":
-                            _parser.ParseNamesSection(line, config.ThermometersName);
-                            break;
-                        case "paths":
-                            _parser.ParsePathsSection(line, config.Paths);
-                            break;
-                        case "ConnexionDATA":
-                            _parser.ParseDataConnexionSection(line, config.DataConnexion);
-                            break;
-                    }
-                }
-            }
-        }
     }
 }

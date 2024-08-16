@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v6.0": {
       "Stas.Monitor.Infrastructures.Tests/1.0.0": {
         "dependencies": {
+          "IDisposableAnalyzers": "4.0.8",
           "Microsoft.CodeAnalysis.CSharp.Scripting": "4.7.0",
           "Microsoft.NET.Test.Sdk": "17.1.0",
           "MySql.Data": "8.2.0",
@@ -81,6 +82,7 @@
           }
         }
       },
+      "IDisposableAnalyzers/4.0.8": {},
       "K4os.Compression.LZ4/1.3.5": {
         "runtime": {
           "lib/net6.0/K4os.Compression.LZ4.dll": {
@@ -1448,6 +1450,13 @@
       "sha512": "sha512-OTpFujTgkmqMLbg3KT7F/iuKi1rg6s5FCS2M9XcVLDn40zL8wgXm37CY/F6MeOEXKjdcnXGCN/h7oyMkVydVsg==",
       "path": "google.protobuf/3.21.9",
       "hashPath": "google.protobuf.3.21.9.nupkg.sha512"
+    },
+    "IDisposableAnalyzers/4.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vNi4NMG0CcJyjXxiNDcQ21FwV/whM9o9OEZKD+oP7tuxAqFEzX/x5OhC3OZJqW/w+8GOtCmJPBquYgMWgz0rfQ==",
+      "path": "idisposableanalyzers/4.0.8",
+      "hashPath": "idisposableanalyzers.4.0.8.nupkg.sha512"
     },
     "K4os.Compression.LZ4/1.3.5": {
       "type": "package",

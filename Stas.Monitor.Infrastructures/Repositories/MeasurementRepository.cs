@@ -1,81 +1,41 @@
-﻿using System.Data.Common;
-using Stas.Monitor.Domains.Exceptions;
-using Stas.Monitor.Domains.Models;
+﻿using Stas.Monitor.Domains.Models;
 using Stas.Monitor.Domains.RepositoriesInterfaces;
 
 namespace Stas.Monitor.Infrastructures.Repositories;
 
-public class MeasurementRepository : RepositoryBase, IMeasurementRepository
+public class MeasurementRepository : IMeasurementRepository
 {
-    private readonly IDataMapper _dataMapper;
+    private readonly IDatabaseQueryExecutor _databaseQueryExecutor;
+    private static readonly string SelectLastMeasurementsByThermometerQuery = "SELECT m1.measurement_type, m1.measurement_value, m1.timestamp, m1.id " +
+                                                                              "FROM measurements m1 " +
+                                                                              "JOIN thermometers ON m1.id_thermometer = thermometers.id " +
+                                                                              $"WHERE thermometers.name = @thermometerName AND m1.id = ( " +
+                                                                              "SELECT MAX(m2.id) " +
+                                                                              "FROM measurements m2 " +
+                                                                              "WHERE m2.measurement_type = m1.measurement_type AND m2.id_thermometer = m1.id_thermometer " +
+                                                                              ");";
 
-    public MeasurementRepository(string connectionString, string providerName, IDataMapper dataMapper) : base(connectionString, providerName)
+    public MeasurementRepository(IDatabaseQueryExecutor databaseQueryExecutor)
     {
-        _dataMapper = dataMapper;
-    }
-
-    private DbCommand CreateCommandToSelectLastMeasurementsByThermometer(DbConnection connection, string thermometerName)
-    {
-        var command = connection.CreateCommand();
-        command.CommandText = "SELECT m1.measurement_type, m1.measurement_value, m1.timestamp, m1.id " +
-                              "FROM measurements m1 " +
-                              "JOIN thermometers ON m1.id_thermometer = thermometers.id " +
-                              $"WHERE thermometers.name = @thermometerName AND m1.id = ( " +
-                              "SELECT MAX(m2.id) " +
-                              "FROM measurements m2 " +
-                              "WHERE m2.measurement_type = m1.measurement_type AND m2.id_thermometer = m1.id_thermometer " +
-                              ");";
-        _dataMapper.MapParameters(command, new { thermometerName });
-
-        return command;
+        _databaseQueryExecutor = databaseQueryExecutor;
     }
 
     public ICollection<Measurement> GetLastMeasurementsByThermometerName(string thermometerName)
     {
-        var measurements = new List<Measurement>();
-        try
-        {
-            using (var connection = OpenConnection())
-            {
-                using (var command = CreateCommandToSelectLastMeasurementsByThermometer(connection, thermometerName))
-                {
-                    using (var reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            measurements.Add(new Measurement(reader.GetString(0), reader.GetString(1), reader.GetDateTime(2), IsLinkedAlert(reader.GetInt32(3))));
-                        }
-
-                        return measurements;
-                    }
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            throw new UnableToReadDataException("\nUTILISATEUR : stas monitor : unable to read data", e);
-        }
+        return _databaseQueryExecutor.ExecuteQuery(
+            SelectLastMeasurementsByThermometerQuery,
+            new { thermometerName },
+            reader => new Measurement(
+                reader.GetString(0),
+                reader.GetString(1),
+                reader.GetDateTime(2),
+                IsLinkedAlert(reader.GetInt32(3))));
     }
 
     //regarder si l'id de la mesure se trouve dans la table des alertes, si oui, alors true, sinon false
     private bool IsLinkedAlert(int idMeasurement)
     {
-        try
-        {
-            using (var connection = OpenConnection())
-            {
-                using (var command = connection.CreateCommand())
-                {
-                    command.CommandText = "SELECT COUNT(*) FROM alerts a WHERE a.id_measurement = @idMeasurement";
-                    _dataMapper.MapParameters(command, new { idMeasurement });
-
-                    return (long)command.ExecuteScalar() > 0;
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            throw new UnableToReadDataException("\nUTILISATEUR : stas monitor : unable to read data", e);
-        }
+        string commandText = "SELECT COUNT(*) FROM alerts a WHERE a.id_measurement = @idMeasurement";
+        return _databaseQueryExecutor.ExecuteScalarQuery<int>(commandText, new { idMeasurement }) > 0;
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Stas.Monitor.Infrastructures.Repositories;
 
-public class DataMapper : IDataMapper
+public class CommandParameterMapper : ICommandParameterMapper
 {
     public void MapParameters(DbCommand command, object entity)
     {

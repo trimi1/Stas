@@ -10,7 +10,7 @@ public class MeasurementViewModel
 
     public bool IsLinkedAlert { get; set; }
 
-    public string GetEverything()
+    public string ToString()
     {
         return $"{TypeMeasurement} {ValueMeasurement} {MeasurementDateTime} {IsLinkedAlert}";
     }

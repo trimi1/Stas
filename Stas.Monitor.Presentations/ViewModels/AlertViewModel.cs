@@ -14,7 +14,7 @@ public class AlertViewModel
 
     public DateTime LastUpdatedDateTime { get; set; }
 
-    public string GetEverything()
+    public string ToString()
     {
         return $"{TypeAlert} {AlertMessage} {IsAlertFinished} {AlertDuration} {StartAlertDateTime} {LastUpdatedDateTime}";
     }

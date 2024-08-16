@@ -1,15 +1,16 @@
 ﻿using System.Data.Common;
 using MySql.Data.MySqlClient;
 using Stas.Monitor.Domains.Exceptions;
+using Stas.Monitor.Infrastructures.Exceptions;
 
 namespace Stas.Monitor.Infrastructures.Repositories;
 
-public abstract class RepositoryBase
+public class ConnectionProviderManager : IConnectionProviderManager
 {
     private readonly string _connectionString;
     private DbProviderFactory _factory;
 
-    public RepositoryBase(string connectionString, string providerName)
+    public ConnectionProviderManager(string connectionString, string providerName)
     {
         try
         {
@@ -25,11 +26,18 @@ public abstract class RepositoryBase
         }
     }
 
-    protected DbConnection OpenConnection()
+    public DbConnection OpenConnection()
     {
-        var connection = _factory.CreateConnection();
-        connection.ConnectionString = _connectionString;
-        connection.Open();
-        return connection;
+        try
+        {
+            var connection = _factory.CreateConnection();
+            connection.ConnectionString = _connectionString;
+            connection.Open();
+            return connection;
+        }
+        catch (Exception e)
+        {
+            throw new WrongConnectionException("UTILISATEUR : stas monitor : unable to connect to the database", e);
+        }
     }
 }

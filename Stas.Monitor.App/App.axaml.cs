@@ -18,8 +18,6 @@ namespace Stas.Monitor.App;
 
 /// <summary>
 /// Ceci est le point d'entrée principal de votre application.
-///
-/// A NOTER !!!! : Le thermometre doit exister dans la BD et les mesures d'un thermometre spécifié dans le fichier de configuration ne doivent pas être vide !
 /// </summary>
 public partial class App : Application
 {
@@ -49,7 +47,8 @@ public partial class App : Application
                 desktop.MainWindow = _mainWindow;
 
                 //CONFIGURATION
-                IniConfigurationReader readConfig = new IniConfigurationReader(new IniConfigurationParser(), new FileReader(), new ConfigurationLogger());
+                IIniFileProcessor iniFileProcessor = new IniFileProcessor(new IniConfigurationParser(), new FileReader());
+                IniConfigurationReader readConfig = new IniConfigurationReader(iniFileProcessor, new ConfigurationLogger());
                 _config = readConfig.ReadIni(path);
 
                 //CONNECTION INFO
@@ -57,13 +56,17 @@ public partial class App : Application
                 string providerName = "MySql.Data.MySqlClient";
 
                 //REPOSITORIES
-                IDataMapper dataMapper = new DataMapper();
-                var measurementRepository = new MeasurementRepository(connectionString, providerName, dataMapper);
-                var alertsRepository = new AlertRepository(connectionString, providerName, dataMapper);
-                var commandRepository = new CommandRepository(connectionString, providerName, dataMapper);
+                IConnectionProviderManager connectionProviderManager = new ConnectionProviderManager(connectionString, providerName);
+                ICommandParameterMapper commandParameterMapper = new CommandParameterMapper();
+                IDatabaseQueryExecutor databaseQueryExecutor = new DatabaseQueryExecutor(connectionProviderManager, commandParameterMapper);
+                var measurementRepository = new MeasurementRepository(databaseQueryExecutor);
+                var alertsRepository = new AlertRepository(databaseQueryExecutor);
+                var commandRepository = new CommandRepository(databaseQueryExecutor);
 
                 //VIEW MODELS
-                var thermometersViewModelBuilder = new ThermometerViewModelBuilder(measurementRepository, alertsRepository, new MeasurementViewModelCollection(), new AlertViewModelCollection());
+                var thermometerDataService = new ThermometerDataService(measurementRepository, alertsRepository);
+                var thermometersViewModelBuilderProvider = new ThermometerViewModelBuilderProvider(new MeasurementViewModelCollection(), new AlertViewModelCollection());
+                var thermometersViewModelBuilder = new ThermometerViewModelBuilder(thermometerDataService, thermometersViewModelBuilderProvider);
                 var thermometerViewModelCollection = new ThermometerViewModelCollection(thermometersViewModelBuilder);
 
                 //PRESENTER
@@ -86,7 +89,6 @@ public partial class App : Application
                         var errorWindow = new ErrorWindow();
                         errorWindow.SetMessageError("UTILISATEUR : L'erreur suivante est survenue :\n" + e.Message);
                         desktop.MainWindow = errorWindow;
-                        Environment.Exit(1);
                     }
                 };
                 timer.Start();

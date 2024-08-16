@@ -1,28 +1,26 @@
-﻿using Stas.Monitor.Domains.RepositoriesInterfaces;
-using Stas.Monitor.Presentations.ViewModels;
+﻿using Stas.Monitor.Presentations.ViewModels;
 using Stas.Monitor.Presentations.VIewModelsCreationInterfaces;
 
 namespace Stas.Monitor.Presentations.ViewModelsCreation;
 
 public class ThermometerViewModelBuilder : IThermometerViewModelBuilder
 {
-    private readonly IMeasurementRepository _measurementRepository;
-    private readonly IAlertRepository _alertRepository;
-    private readonly IMeasurementViewModelCollection _measurementViewModelCollection;
-    private readonly IAlertViewModelCollection _alertViewModelCollection;
+    private readonly IThermometerDataService _thermometerDataService;
+    private readonly IThermometerViewModelBuilderProvider _thermometerViewModelBuilderProvider;
 
-    public ThermometerViewModelBuilder(IMeasurementRepository measurementRepository, IAlertRepository alertRepository, IMeasurementViewModelCollection measurementViewModelCollection, IAlertViewModelCollection alertViewModelCollection)
+    public ThermometerViewModelBuilder(IThermometerDataService thermometerDataService, IThermometerViewModelBuilderProvider thermometerViewModelBuilderProvider)
     {
-        _measurementRepository = measurementRepository;
-        _alertRepository = alertRepository;
-        _measurementViewModelCollection = measurementViewModelCollection;
-        _alertViewModelCollection = alertViewModelCollection;
+        _thermometerDataService = thermometerDataService;
+        _thermometerViewModelBuilderProvider = thermometerViewModelBuilderProvider;
     }
 
     public ThermometerViewModel CreateThermometerViewModel(string thermometerName)
     {
-        var measurementsViewModels = _measurementViewModelCollection.CreateViewModels(_measurementRepository.GetLastMeasurementsByThermometerName(thermometerName));
-        var alertsViewModels = _alertViewModelCollection.CreateViewModels(_alertRepository.GetLastAlertsByThermometerName(thermometerName));
+        var measurements = _thermometerDataService.GetMeasurements(thermometerName);
+        var alerts = _thermometerDataService.GetAlerts(thermometerName);
+
+        var measurementsViewModels = _thermometerViewModelBuilderProvider.CreateMeasurementViewModels(measurements);
+        var alertsViewModels = _thermometerViewModelBuilderProvider.CreateAlertViewModels(alerts);
         var thermometerViewModel = new ThermometerViewModel
         {
             Name = thermometerName,

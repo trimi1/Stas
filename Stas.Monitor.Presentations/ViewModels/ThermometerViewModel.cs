@@ -8,7 +8,7 @@ public class ThermometerViewModel
 
     public ICollection<AlertViewModel> Alerts { get; set; }
 
-    public string GetEverything()
+    public string ToString()
     {
         return $"{Name} {Measurements.Count} {Alerts.Count}";
     }
