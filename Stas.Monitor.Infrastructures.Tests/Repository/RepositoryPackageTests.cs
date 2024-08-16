@@ -117,6 +117,16 @@ public class RepositoryPackageTests
         }
     }
 
+    //Class AlertRepository :
+    [Test]
+    public void Should_Return_Alerts_When_GetLastAlertsByThermometerName_Is_Called()
+    {
+        IDatabaseQueryExecutor databaseQueryExecutor = Substitute.For<IDatabaseQueryExecutor>();
+        AlertRepository alertRepository = new AlertRepository(databaseQueryExecutor);
+        alertRepository.GetLastAlertsByThermometerName("Living Room 1");
+        databaseQueryExecutor.Received(1).ExecuteQuery(Arg.Any<string>(), Arg.Any<object>(), Arg.Any<Func<DbDataReader, Alert>>());
+    }
+
     //Class MeasurementRepository :
     [Test]
     public void Should_Return_Measurements_When_GetLastMeasurementsByThermometerName_Is_Called()

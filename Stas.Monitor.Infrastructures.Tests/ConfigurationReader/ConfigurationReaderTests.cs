@@ -32,7 +32,7 @@ public class ConfigurationReaderTests
     }
 
     [Test]
-    public void Should_Throw_FileNotFoundException_When_File_Is_Missing()
+    public void Should_Throw_ConfigFileNotFoundException_When_File_Is_Missing()
     {
         // Arrange
         var parser = new IniConfigurationParser();
@@ -42,7 +42,7 @@ public class ConfigurationReaderTests
         var reader = new IniConfigurationReader(iniFileProcessor, logger);
 
         // Act & Assert
-        Assert.Throws<FileNotFoundException>(() => reader.ReadIni("nonexistent.ini"));
+        Assert.Throws<ConfigFileNotFoundException>(() => reader.ReadIni("nonexistent.ini"));
     }
 
 
