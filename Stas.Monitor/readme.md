@@ -7,6 +7,8 @@ Application de supervision graphique du système **STAS**, développée en **C# 
 - **Contrôle à distance** : Boutons d'incrémentation et de décrémentation envoyant des commandes en base de données aux instances `stas.thermometer`.
 
 ## Structure de la solution
+
+(Les mesures et alertes sont enregistré dans des fichiers CSV.)
 <img width="1463" height="746" alt="image" src="https://github.com/user-attachments/assets/bd2c70dc-df93-4024-9123-09c85c5af107" />
 <img width="1487" height="498" alt="image" src="https://github.com/user-attachments/assets/73849271-7051-4993-a054-ddd93922b828" />
 
