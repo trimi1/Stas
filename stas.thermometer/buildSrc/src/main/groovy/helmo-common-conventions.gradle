@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'pmd'
+    id 'jacoco'
+}
+
+repositories {
+    mavenCentral()
+}
+testing {
+    suites {
+        test {
+            useJUnitJupiter('5.9.3')
+        }
+    }
+}
+
+dependencies {
+}
+
+pmd {
+    maxFailures = 10
+    ruleSets = []
+    ruleSetFiles = files('configs/pmd/ue36-ruleset.xml')
+}

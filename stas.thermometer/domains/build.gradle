@@ -1,0 +1,9 @@
+plugins {
+    id 'java-library'
+    id 'helmo-common-conventions'
+}
+
+//ajouté par moi, leutrim
+dependencies {
+    testImplementation 'org.mockito:mockito-core:5.5.0'
+}

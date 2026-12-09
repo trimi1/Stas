@@ -1,0 +1,1406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9e946491-7157-4384-a961-e50dbb9bb62a" name="Changes" comment="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)">
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9700.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9711.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9721.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9730.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9741.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9751.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9760.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9771.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c9781.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/MeasurementChangeCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/my_exceptions/UnableToDeleteDataException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/my_exceptions/UnableToReadDataException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/MeasurementChangeCommandDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.3/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.3/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/App.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/RefreshProbeTask.class" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/classes/java/main/stas/thermometer/app/RefreshProbeTask.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/jacoco/test.exec" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/jacoco/test.exec" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/jacoco-sessions.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/jacoco-sessions.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/App.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/App.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/App.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/App.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/RefreshProbeTask.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/RefreshProbeTask.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.app/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.domains/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/ConnectionDB.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/Repository.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.infrastructures/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/ThermometerPresenter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/html/stas.thermometer.presentations/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/tests/test/classes/stas.thermometer.ArchTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/tests/test/classes/stas.thermometer.ArchTest.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/tests/test/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/reports/tests/test/packages/stas.thermometer.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/reports/tests/test/packages/stas.thermometer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/test-results/test/TEST-stas.thermometer.ArchTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/test-results/test/TEST-stas.thermometer.ArchTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/test-results/test/binary/results.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/app/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/stas/thermometer/app/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/stas/thermometer/app/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/8.3/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/build/libs/buildSrc.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/db.lck" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/db.lck" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/log/log.ctrl" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/log/log.ctrl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/log/log19.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/log/log19.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/log/logmirror.ctrl" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/log/logmirror.ctrl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c101.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c101.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c111.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c111.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c121.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c121.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c130.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c130.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c141.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c141.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c150.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c150.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c161.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c161.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c171.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c171.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c20.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c20.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c200.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c200.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c211.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c211.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c221.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c221.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c31.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c31.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c400.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c400.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c41.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c41.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c411.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c411.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c421.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c421.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c51.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c51.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c60.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c60.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c71.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c71.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c81.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c81.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c90.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/c90.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c95b0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c95c1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c95d1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c95e0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c95f1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c9601.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c9610.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c9621.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/c9631.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/ca1.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/ca1.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/cb1.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/cb1.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/cf0.dat" beforeDir="false" afterPath="$PROJECT_DIR$/derbyStasTest/seg0/cf0.dat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9370.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9381.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9391.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93a0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93b1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93c1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93d0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93e1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d93f1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9400.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9411.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9421.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9430.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9441.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9451.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9460.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9471.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9481.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9490.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94a1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94b1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94c0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94d1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94e1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d94f0.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9501.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9511.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9520.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9531.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9541.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9550.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9561.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9571.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9580.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d9591.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/derbyStasTest/seg0/d95a1.dat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/IRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/classes/java/main/stas/thermometer/domains/IRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/build/libs/domains.jar" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/libs/domains.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/reports/pmd/main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/reports/pmd/test.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/domains/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AlertManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/AlertManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/IRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/IRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/Repository.class" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/classes/java/main/stas/thermometer/infrastructures/Repository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/jacoco/test.exec" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/jacoco/test.exec" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/libs/infrastructures.jar" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/libs/infrastructures.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/pmd/main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/pmd/test.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/reports/tests/test/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/output.bin" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/output.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/output.bin.idx" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/output.bin.idx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/test-results/test/binary/results.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/derby.log" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/derby.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/AlertDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/dto/AlertDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infrastructures/src/test/java/stas/thermometer/RepositoryTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/infrastructures/src/test/java/stas/thermometer/RepositoryTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerPresenter.class" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/classes/java/main/stas/thermometer/presentations/ThermometerPresenter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/build/libs/presentations.jar" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/libs/presentations.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/reports/pmd/main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/build/reports/pmd/test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/reports/pmd/test.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/build/libs/views.jar" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/libs/views.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/build/reports/pmd/main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/views/build/reports/pmd/main.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/app">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/domains">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/infrastructures">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/views">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="stas.thermometer" type="f1a62948:ProjectNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="stas.thermometer" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="stas.thermometer" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="stas.thermometer" type="f1a62948:ProjectNode" />
+                <item name="app" type="2d1252cf:ModuleNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="verification" type="c8890929:TasksNode$1" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Record" />
+        <option value="Class" />
+        <option value="Enum" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="2WG6a29AG4wH84zHDboCzMDXClK" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Gradle.AggregatorTest.Should_CalculateAverageCorrectly_When_CalculateAverageIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_CallOnNextWithCorrectAverage_When_TwentyMeasurementsAdded.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnAverage_When_OnNextIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_OnNextIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedAverageOfTwentyMeasurementsAndSendItToSubscriber_When_calculateAverageIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedAverage_When_TwentyMeasurementsAreAdded.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedHumidity_When_OneJalonIsProvided.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedHumidity_When_SixJalonsAreProvided.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedTemperature_When_FourJalonsAreProvided.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnExpectedTemperature_When_OneJalonIsProvided.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnGapMeasurement_When_GapMeasurementIsCalledAndGapMeasurementIsGreaterThanTenPercentOfExpectedMeasurement.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnZeroGap_When_MeasurementIsEqualToExpected.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_ReturnZero_When_GapMeasurementIsCalledAndGapMeasurementIsLessThanTenPercentOfExpectedMeasurement.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.Should_SubscribeSubscriberAndSendAverageMeasurementThenResetMeasurements_When_OnNextIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AggregatorTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ConfigurationTest.testCreateConfiguration.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ConnectionDBTests.ShouldCloseConnection_When_ConnectionIsCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ConnectionDBTests.ShouldGetConnection_When_ConnectionIsCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ConnectionDBTests.ShouldThrowException_When_ConnectionIsIncorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IniConfigurationReaderTests.ShouldReadConfigFile_When_FileExists.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IniConfigurationReaderTests.ShouldThrowConfigurationFileNotFoundException_When_FileDoesNotExist.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IniConfigurationReaderTests.ShouldThrowMissingPropertyException_When_FileDoesNotContainRequiredProperties.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.JalonsManagerTests.ShouldReadJalonsAddToList_When_PropertiesAreCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenHumidityProbe_WhenChangeMeasurementPlusMinus_ThenValeurAjoutTempIncreased.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementMinus_ThenMeasurementDecreased.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenProbe_WhenGetThermometerData_ThenThermometerDataReturned.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenProbe_WhenRefresh_ThenSubscribersNotified.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenTemperatureProbe_WhenChangeMeasurementPlus_ThenMeasurementIncreased.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.GivenTemperatureProbe_WhenChangeMeasurementPlus_ThenValeurAjoutTempIncreased.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ProbeTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.PropertiesManipTests.ShouldLoadPropertiesFromFile_When_FileExists.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.PropertiesManipTests.ShouldThrowIOException_When_FileDoesNotExist.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.Given_ThermometerNull_When_SaveMeasurementWithAlert_Then_ThrowUnableToInsertDataException.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.Given_ThermometerNull_When_SaveMeasurement_Then_ThrowUnableToInsertDataException.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldConnectToDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldConnectToDerbyDB_When_ConnectionIsCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldNotSaveMeasurement_When_ConnectionIsClosed.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldNotSaveMeasurement_When_ThermometerIsNotInDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldReturnTrue_When_ThermometerIsAlreadyInDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldSaveMeasurementWithAlert_When_MeasurementIsCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldSaveMeasurement_When_MeasurementIsCorrect.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldSaveThermometer_When_ThermometerIsNotAlreadyInDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.ShouldThrowUnableToInsertDataException_When_ThermometerIsNotInDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.RepositoryTests.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.GivenMeasurementAndAlert_WhenFormattersMethodsCalled_Then_CorrectFormatReturned.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCallChangeMeasurementWithPlus_When_RaiseMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCallDisplayAndSaveMeasurement_When_OnNextIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCallDisplayProbeName_When_SwitchProbeIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCallMitigateMeasurementWithMinus_When_MitigateMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCallSaveMeasurement_When_OnNextIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCatchUnableToInsertDataException_When_DisplayAndSaveThermometerIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldCatchUnableToInsertDataException_When_SaveMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldDisplayConfigNameAndSaveConfigInDB_When_ThermometerIsNotInDB.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldDisplayMeasurement_When_DisplayMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnCurrentProbeForMeasurement_When_GetCurrentProbeForMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnCurrentProbe_When_GetCurrentProbeIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnDateTimeFormatted_When_GetDateTimeFormattedIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnExpectedMeasurementFormatted_When_GetExpectedMeasurementFormattedIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnGapMeasurementFormatted_When_GetGapMeasurementFormattedIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnMeasurementFormatted_When_GetMeasurementFormattedIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldReturnTrue_When_ProcessCommandIsCalledWithValidCommand.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldSaveMeasurementInDB_When_SaveMeasurementIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldSaveMeasurementWithAlertInDBAndDisplayAlert_When_SaveMeasurementWithAlertIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldSaveMeasurementWithAlertInDB_When_SaveMeasurementWithAlertIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldSaveMeasurementWithAlert_When_GapMeasurementIsNotZero.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.ShouldThrowIOException_When_RunMainLoopIsCalled.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testDisplayAndSaveThermometer.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testGetMeasurementFormatted.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testMitigateMeasurement.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testRaiseMeasurement.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testSaveMeasurement.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ThermometerPresenterTests.testSwitchProbe.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.checkerPropertiesTests.ShouldThrowMissingPropertyException_When_FileDoesNotContainRequiredProperties.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer CONFIG.INI.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer DININGROOM.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer DINNINGROOM.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer SALON.INI.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [aggregatePmdReports].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [check].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [jacocoTestCoverageVerification].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [pmdTest].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer [test].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:app [check].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:app [jacocoTestCoverageVerification].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:app [jacocoTestReport].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:app [testCodeCoverageReport].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:app [test].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:domains [check].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:domains [jacocoTestCoverageVerification].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:domains [jacocoTestReport].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.stas.thermometer:domains [pmdTest].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/PROJET_AI_2023/stas.thermometer/infrastructures/src/test&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
+    ],
+    &quot;com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect&quot;: [
+      &quot;Derby&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src\test" />
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\views\src" />
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\presentations\src" />
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src" />
+      <recent name="C:\PROJET_AI_2023\stas.thermometer\infrastructures\src\main" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\src\test\java\stas\thermometer" />
+      <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\src\main\java\stas\thermometer\app" />
+      <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\configs\log4j" />
+      <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\src\main\java\stas\thermometer" />
+      <recent name="C:\Java2\PROJET_AI_2023\stas.thermometer\app\src\main\java\stas\thermometer\" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Gradle.stas.thermometer SALON.INI">
+    <configuration name="RepositoryTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":infrastructures:test" />
+            <option value="--tests" />
+            <option value="&quot;stas.thermometer.RepositoryTests&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer CONFIG.INI" type="GradleRunConfiguration" factoryName="Gradle">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="run" />
+            <option value="--args=&quot;--config-file src/main/resources/config.ini&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" value="-Dfile.encoding=UTF8" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer DININGROOM" type="GradleRunConfiguration" factoryName="Gradle">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="run" />
+            <option value="--args=&quot;--config-file src/main/resources/diningroom.ini&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" value="-Dfile.encoding=UTF8" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer SALON.INI" type="GradleRunConfiguration" factoryName="Gradle">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="run" />
+            <option value="--args=&quot;--config-file src/main/resources/salon.ini&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" value="-Dfile.encoding=UTF8" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer [check]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="check" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer [pmdTest]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="pmdTest" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="stas.thermometer:app [check]" type="GradleRunConfiguration" factoryName="Gradle">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/app" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="check" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Gradle.stas.thermometer:app [check]" />
+      <item itemvalue="Gradle.stas.thermometer CONFIG.INI" />
+      <item itemvalue="Gradle.stas.thermometer SALON.INI" />
+      <item itemvalue="Gradle.stas.thermometer DININGROOM" />
+      <item itemvalue="Gradle.RepositoryTests" />
+      <item itemvalue="Gradle.stas.thermometer [pmdTest]" />
+      <item itemvalue="Gradle.stas.thermometer [check]" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Gradle.RepositoryTests" />
+        <item itemvalue="Gradle.stas.thermometer [check]" />
+        <item itemvalue="Gradle.stas.thermometer [pmdTest]" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9e946491-7157-4384-a961-e50dbb9bb62a" name="Changes" comment="" />
+      <created>1696346634112</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1696346634112</updated>
+      <workItem from="1696346635025" duration="1189000" />
+      <workItem from="1696359105316" duration="2417000" />
+      <workItem from="1696362403990" duration="1209000" />
+      <workItem from="1696399882411" duration="4166000" />
+      <workItem from="1696414872485" duration="132000" />
+      <workItem from="1696422705575" duration="1955000" />
+      <workItem from="1696574563510" duration="8212000" />
+      <workItem from="1696600226874" duration="5192000" />
+      <workItem from="1696618755497" duration="5545000" />
+      <workItem from="1696667781432" duration="6940000" />
+      <workItem from="1696696951631" duration="6280000" />
+      <workItem from="1696703787049" duration="3450000" />
+      <workItem from="1696763895147" duration="121000" />
+      <workItem from="1696764027732" duration="378000" />
+      <workItem from="1696764465145" duration="188000" />
+      <workItem from="1696764682218" duration="4670000" />
+      <workItem from="1696785068066" duration="2221000" />
+      <workItem from="1696788393897" duration="765000" />
+      <workItem from="1696854866797" duration="445000" />
+      <workItem from="1696873845717" duration="8394000" />
+      <workItem from="1696927752557" duration="380000" />
+      <workItem from="1696931602922" duration="9356000" />
+      <workItem from="1696963479671" duration="8780000" />
+      <workItem from="1697005958692" duration="10229000" />
+      <workItem from="1697027431448" duration="7785000" />
+      <workItem from="1697103212668" duration="66000" />
+      <workItem from="1697103378834" duration="57000" />
+      <workItem from="1697113043004" duration="27454000" />
+      <workItem from="1697178171499" duration="13110000" />
+      <workItem from="1697196951454" duration="220000" />
+      <workItem from="1697198190645" duration="3329000" />
+      <workItem from="1697213726118" duration="17350000" />
+      <workItem from="1697272627712" duration="33790000" />
+      <workItem from="1697364209915" duration="12582000" />
+      <workItem from="1697452683287" duration="1471000" />
+      <workItem from="1697456049554" duration="5795000" />
+      <workItem from="1697463671896" duration="2048000" />
+      <workItem from="1697547818788" duration="382000" />
+      <workItem from="1697548462502" duration="210000" />
+      <workItem from="1697553030343" duration="737000" />
+      <workItem from="1697738871953" duration="27000" />
+      <workItem from="1697740218213" duration="1518000" />
+      <workItem from="1697792647435" duration="104000" />
+      <workItem from="1697989306588" duration="32000" />
+      <workItem from="1698064261087" duration="4762000" />
+      <workItem from="1699439108530" duration="3949000" />
+      <workItem from="1699543087462" duration="993000" />
+      <workItem from="1699551827522" duration="2093000" />
+      <workItem from="1699601592327" duration="11509000" />
+      <workItem from="1699620859036" duration="3581000" />
+      <workItem from="1699645657496" duration="7611000" />
+      <workItem from="1699693392748" duration="3333000" />
+      <workItem from="1699697129886" duration="304000" />
+      <workItem from="1699697444372" duration="2295000" />
+      <workItem from="1699699779866" duration="5886000" />
+      <workItem from="1699713315073" duration="4634000" />
+      <workItem from="1699730098396" duration="1992000" />
+      <workItem from="1699788959383" duration="18501000" />
+      <workItem from="1699860299965" duration="674000" />
+      <workItem from="1699872383972" duration="788000" />
+      <workItem from="1699971088925" duration="121000" />
+      <workItem from="1699974273402" duration="8496000" />
+      <workItem from="1700032765235" duration="12300000" />
+      <workItem from="1700120070742" duration="21264000" />
+      <workItem from="1700146897425" duration="2279000" />
+      <workItem from="1700149363691" duration="848000" />
+      <workItem from="1700159984858" duration="213000" />
+      <workItem from="1700160217492" duration="6336000" />
+      <workItem from="1700205335677" duration="14845000" />
+      <workItem from="1700234385684" duration="18909000" />
+      <workItem from="1700305244069" duration="20651000" />
+      <workItem from="1700393031997" duration="4361000" />
+      <workItem from="1700473537766" duration="13398000" />
+      <workItem from="1700503170806" duration="51000" />
+      <workItem from="1700503693229" duration="2120000" />
+      <workItem from="1700560480652" duration="24942000" />
+      <workItem from="1700598348996" duration="66000" />
+      <workItem from="1700638715594" duration="20895000" />
+      <workItem from="1700668384276" duration="2656000" />
+      <workItem from="1700686180185" duration="57000" />
+      <workItem from="1700686264169" duration="8370000" />
+      <workItem from="1700732704203" duration="5777000" />
+      <workItem from="1700742109977" duration="12216000" />
+      <workItem from="1700767190094" duration="8059000" />
+      <workItem from="1700780692002" duration="689000" />
+      <workItem from="1700810124056" duration="11701000" />
+      <workItem from="1700829663832" duration="6404000" />
+      <workItem from="1700905540606" duration="18010000" />
+      <workItem from="1700942160982" duration="10089000" />
+      <workItem from="1700994721111" duration="1740000" />
+      <workItem from="1700996490359" duration="13663000" />
+      <workItem from="1701016111344" duration="10451000" />
+      <workItem from="1701029539560" duration="9762000" />
+      <workItem from="1701071791215" duration="335000" />
+      <workItem from="1701072183928" duration="829000" />
+      <workItem from="1701073142636" duration="1693000" />
+      <workItem from="1701077624117" duration="13651000" />
+      <workItem from="1701167946275" duration="1553000" />
+      <workItem from="1701169512706" duration="110000" />
+      <workItem from="1701248492554" duration="1679000" />
+      <workItem from="1701254348083" duration="637000" />
+      <workItem from="1701378051117" duration="130000" />
+      <workItem from="1701424585358" duration="526000" />
+      <workItem from="1701427351158" duration="621000" />
+      <workItem from="1701540527001" duration="1133000" />
+      <workItem from="1701541741593" duration="596000" />
+      <workItem from="1701607489773" duration="632000" />
+      <workItem from="1701619804152" duration="2449000" />
+      <workItem from="1701681150998" duration="18149000" />
+      <workItem from="1701764126523" duration="4630000" />
+      <workItem from="1701855347149" duration="6482000" />
+      <workItem from="1701946253170" duration="684000" />
+      <workItem from="1701959381963" duration="895000" />
+      <workItem from="1701969989726" duration="2708000" />
+      <workItem from="1702020632974" duration="17921000" />
+      <workItem from="1702117657872" duration="672000" />
+      <workItem from="1702118783271" duration="6885000" />
+      <workItem from="1702132293966" duration="176000" />
+      <workItem from="1702132538635" duration="93000" />
+      <workItem from="1702132726641" duration="89000" />
+      <workItem from="1702136824552" duration="19911000" />
+      <workItem from="1702211401849" duration="8840000" />
+      <workItem from="1702398593346" duration="9596000" />
+      <workItem from="1702451423472" duration="10095000" />
+      <workItem from="1702470395454" duration="1274000" />
+      <workItem from="1702471748204" duration="820000" />
+      <workItem from="1702538707156" duration="2394000" />
+      <workItem from="1702567436365" duration="130000" />
+      <workItem from="1702569627278" duration="1600000" />
+      <workItem from="1702625105628" duration="36214000" />
+      <workItem from="1702719326482" duration="547000" />
+      <workItem from="1702727573706" duration="16210000" />
+      <workItem from="1702759443025" duration="1466000" />
+      <workItem from="1702760937170" duration="849000" />
+      <workItem from="1703065263606" duration="6327000" />
+      <workItem from="1703094133178" duration="1536000" />
+      <workItem from="1703154938355" duration="15301000" />
+      <workItem from="1703229656397" duration="23350000" />
+      <workItem from="1703273221282" duration="8287000" />
+      <workItem from="1703329332887" duration="9968000" />
+      <workItem from="1703356423889" duration="3411000" />
+      <workItem from="1703368114168" duration="55000" />
+      <workItem from="1703368190032" duration="499000" />
+      <workItem from="1703368710125" duration="7184000" />
+      <workItem from="1703418263301" duration="20386000" />
+      <workItem from="1703504823640" duration="35784000" />
+      <workItem from="1703599521306" duration="106000" />
+      <workItem from="1703600008003" duration="29299000" />
+      <workItem from="1703674392011" duration="8684000" />
+      <workItem from="1703684866099" duration="14074000" />
+      <workItem from="1703718162325" duration="985000" />
+      <workItem from="1703759900451" duration="390000" />
+      <workItem from="1703770786353" duration="1706000" />
+      <workItem from="1703791928941" duration="4281000" />
+      <workItem from="1703811114020" duration="237000" />
+      <workItem from="1703879266994" duration="111000" />
+      <workItem from="1706773042500" duration="168000" />
+      <workItem from="1706773248337" duration="240000" />
+      <workItem from="1706775121611" duration="1979000" />
+      <workItem from="1706777685546" duration="125000" />
+      <workItem from="1706882861249" duration="640000" />
+      <workItem from="1708091045647" duration="630000" />
+      <workItem from="1709666439532" duration="1387000" />
+      <workItem from="1721067808310" duration="3733000" />
+      <workItem from="1721121388794" duration="1808000" />
+      <workItem from="1721140243117" duration="594000" />
+      <workItem from="1721202946850" duration="15631000" />
+      <workItem from="1721302782167" duration="994000" />
+      <workItem from="1721406232743" duration="3191000" />
+      <workItem from="1721471297957" duration="4006000" />
+      <workItem from="1721578294801" duration="14702000" />
+      <workItem from="1721641369379" duration="17197000" />
+      <workItem from="1721728043407" duration="20932000" />
+      <workItem from="1721814323516" duration="13788000" />
+      <workItem from="1721900078964" duration="25045000" />
+      <workItem from="1721987687973" duration="16020000" />
+      <workItem from="1722071554985" duration="26297000" />
+      <workItem from="1722154669061" duration="145000" />
+      <workItem from="1722156025138" duration="21000" />
+      <workItem from="1722156064420" duration="88000" />
+      <workItem from="1722156173956" duration="11889000" />
+      <workItem from="1722182393583" duration="3073000" />
+      <workItem from="1722248075408" duration="252000" />
+      <workItem from="1722285365565" duration="1064000" />
+      <workItem from="1722356882435" duration="2847000" />
+      <workItem from="1722411303559" duration="614000" />
+      <workItem from="1722441978252" duration="4241000" />
+      <workItem from="1722672948097" duration="3790000" />
+      <workItem from="1722879516583" duration="936000" />
+      <workItem from="1722883192652" duration="3014000" />
+      <workItem from="1723108258476" duration="1472000" />
+      <workItem from="1723137959563" duration="1565000" />
+      <workItem from="1723214328295" duration="2182000" />
+      <workItem from="1723302559655" duration="1234000" />
+      <workItem from="1723314490750" duration="798000" />
+      <workItem from="1723372248918" duration="50000" />
+      <workItem from="1723373543541" duration="10923000" />
+      <workItem from="1723449263066" duration="133000" />
+      <workItem from="1723449425941" duration="9775000" />
+      <workItem from="1723530221174" duration="1185000" />
+      <workItem from="1723569326746" duration="1689000" />
+      <workItem from="1723633445175" duration="8444000" />
+      <workItem from="1723709779493" duration="26149000" />
+    </task>
+    <task id="LOCAL-00013" summary="US4">
+      <option name="closed" value="true" />
+      <created>1700236906953</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1700236906953</updated>
+    </task>
+    <task id="LOCAL-00014" summary="US4">
+      <option name="closed" value="true" />
+      <created>1700237764611</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1700237764611</updated>
+    </task>
+    <task id="LOCAL-00015" summary="US4">
+      <option name="closed" value="true" />
+      <created>1700237917224</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1700237917224</updated>
+    </task>
+    <task id="LOCAL-00016" summary="US4">
+      <option name="closed" value="true" />
+      <created>1700249504009</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1700249504009</updated>
+    </task>
+    <task id="LOCAL-00017" summary="US4.2">
+      <option name="closed" value="true" />
+      <created>1700325623960</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1700325623960</updated>
+    </task>
+    <task id="LOCAL-00018" summary="US4.2">
+      <option name="closed" value="true" />
+      <created>1700332709518</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1700332709518</updated>
+    </task>
+    <task id="LOCAL-00019" summary="US4.3">
+      <option name="closed" value="true" />
+      <created>1700648301743</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1700648301743</updated>
+    </task>
+    <task id="LOCAL-00020" summary="US4.3">
+      <option name="closed" value="true" />
+      <created>1700648411911</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1700648411911</updated>
+    </task>
+    <task id="LOCAL-00021" summary="US4.3">
+      <option name="closed" value="true" />
+      <created>1700745320236</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1700745320236</updated>
+    </task>
+    <task id="LOCAL-00022" summary="it3-us7">
+      <option name="closed" value="true" />
+      <created>1700849943986</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1700849943986</updated>
+    </task>
+    <task id="LOCAL-00023" summary="it3-us7">
+      <option name="closed" value="true" />
+      <created>1700849950983</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1700849950983</updated>
+    </task>
+    <task id="LOCAL-00024" summary="it3-us7">
+      <option name="closed" value="true" />
+      <created>1701016218068</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1701016218068</updated>
+    </task>
+    <task id="LOCAL-00025" summary="it3-us7-final">
+      <option name="closed" value="true" />
+      <created>1701025327071</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1701025327071</updated>
+    </task>
+    <task id="LOCAL-00026" summary="it3-final">
+      <option name="closed" value="true" />
+      <created>1701039289409</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1701039289409</updated>
+    </task>
+    <task id="LOCAL-00027" summary="it3_correction_V1">
+      <option name="closed" value="true" />
+      <created>1702127627976</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1702127627976</updated>
+    </task>
+    <task id="LOCAL-00028" summary="it3_correction_V1 (2)">
+      <option name="closed" value="true" />
+      <created>1702137269597</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1702137269597</updated>
+    </task>
+    <task id="LOCAL-00029" summary="it3_correction_V1">
+      <option name="closed" value="true" />
+      <created>1702155586492</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1702155586492</updated>
+    </task>
+    <task id="LOCAL-00030" summary="it3_final_v1_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702719412252</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1702719412252</updated>
+    </task>
+    <task id="LOCAL-00031" summary="it3_final_v1_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702719836634</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1702719836634</updated>
+    </task>
+    <task id="LOCAL-00032" summary="it3_final_v2_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702755683346</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1702755683346</updated>
+    </task>
+    <task id="LOCAL-00033" summary="it3_final_v2_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702760731878</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1702760731878</updated>
+    </task>
+    <task id="LOCAL-00034" summary="it3_final_v2_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702760781971</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1702760781971</updated>
+    </task>
+    <task id="LOCAL-00035" summary="it3_final_v2_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1702761770472</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1702761770472</updated>
+    </task>
+    <task id="LOCAL-00036" summary="it3_final_no_unit_tests">
+      <option name="closed" value="true" />
+      <created>1703372638203</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1703372638203</updated>
+    </task>
+    <task id="LOCAL-00037" summary="it3_final_aggregator_unit_test">
+      <option name="closed" value="true" />
+      <created>1703535433422</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1703535433422</updated>
+    </task>
+    <task id="LOCAL-00038" summary="it3_final_domainsAndPresentations_unit_test_ONLY_BD_are_missing">
+      <option name="closed" value="true" />
+      <created>1703620186424</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1703620186424</updated>
+    </task>
+    <task id="LOCAL-00039" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703687837118</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1703687837118</updated>
+    </task>
+    <task id="LOCAL-00040" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703693977045</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1703693977045</updated>
+    </task>
+    <task id="LOCAL-00041" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703694095773</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1703694095773</updated>
+    </task>
+    <task id="LOCAL-00042" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703695014893</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1703695014893</updated>
+    </task>
+    <task id="LOCAL-00043" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703696059461</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1703696059461</updated>
+    </task>
+    <task id="LOCAL-00044" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703698377867</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1703698377867</updated>
+    </task>
+    <task id="LOCAL-00045" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703698803036</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1703698803036</updated>
+    </task>
+    <task id="LOCAL-00046" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703698859230</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1703698859230</updated>
+    </task>
+    <task id="LOCAL-00047" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703699347715</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1703699347715</updated>
+    </task>
+    <task id="LOCAL-00048" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703700503407</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1703700503407</updated>
+    </task>
+    <task id="LOCAL-00049" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703704035785</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1703704035785</updated>
+    </task>
+    <task id="LOCAL-00050" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1703760187830</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1703760187830</updated>
+    </task>
+    <task id="LOCAL-00051" summary="it3_FINAL_V1">
+      <option name="closed" value="true" />
+      <created>1706777734995</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1706777734995</updated>
+    </task>
+    <task id="LOCAL-00052" summary="Aggregator - IT5_Ai-8 : agréger les alertes">
+      <option name="closed" value="true" />
+      <created>1721823715842</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1721823715842</updated>
+    </task>
+    <task id="LOCAL-00053" summary="IT5_Ai-8 : agréger les alertes">
+      <option name="closed" value="true" />
+      <created>1721823812257</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1721823812257</updated>
+    </task>
+    <task id="LOCAL-00054" summary="IT5_Ai-8 : agréger les alertes">
+      <option name="closed" value="true" />
+      <created>1721823842588</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1721823842588</updated>
+    </task>
+    <task id="LOCAL-00055" summary="IT5_Ai-8 : agréger les alertes">
+      <option name="closed" value="true" />
+      <created>1721934663932</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1721934663932</updated>
+    </task>
+    <task id="LOCAL-00056" summary="IT5_Ai-8 : agréger les alertes__V1">
+      <option name="closed" value="true" />
+      <created>1722075272969</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1722075272969</updated>
+    </task>
+    <task id="LOCAL-00057" summary="IT5_Ai-8 : agréger les alertes__V1">
+      <option name="closed" value="true" />
+      <created>1722076003689</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1722076003689</updated>
+    </task>
+    <task id="LOCAL-00058" summary="IT5_Ai-8 : agréger les alertes__V2__(avant la création de la bd)">
+      <option name="closed" value="true" />
+      <created>1722110876078</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1722110876078</updated>
+    </task>
+    <task id="LOCAL-00059" summary="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)">
+      <option name="closed" value="true" />
+      <created>1722182909137</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1722182909137</updated>
+    </task>
+    <task id="LOCAL-00060" summary="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)">
+      <option name="closed" value="true" />
+      <created>1722248200808</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1722248200808</updated>
+    </task>
+    <task id="LOCAL-00061" summary="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)">
+      <option name="closed" value="true" />
+      <created>1722248319891</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1722248319891</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <MESSAGE value="YEAAAAAAH !!!!!" />
+    <MESSAGE value="US2" />
+    <MESSAGE value="US3" />
+    <MESSAGE value="US4" />
+    <MESSAGE value="US4.2" />
+    <MESSAGE value="US4.3" />
+    <MESSAGE value="it3-us7" />
+    <MESSAGE value="it3-us7-final" />
+    <MESSAGE value="it3-final" />
+    <MESSAGE value="it3_correction_V1 (2)" />
+    <MESSAGE value="it3_correction_V1" />
+    <MESSAGE value="it3_final_v1_no_unit_tests" />
+    <MESSAGE value="it3_final_v2_no_unit_tests" />
+    <MESSAGE value="it3_final_no_unit_tests" />
+    <MESSAGE value="it3_final_aggregator_unit_test" />
+    <MESSAGE value="it3_final_domainsAndPresentations_unit_test_ONLY_BD_are_missing" />
+    <MESSAGE value="it3_FINAL_V1" />
+    <MESSAGE value="Aggregator - IT5_Ai-8 : agréger les alertes" />
+    <MESSAGE value="IT5_Ai-8 : agréger les alertes" />
+    <MESSAGE value="IT5_Ai-8 : agréger les alertes__V1" />
+    <MESSAGE value="IT5_Ai-8 : agréger les alertes__V2__(avant la création de la bd)" />
+    <MESSAGE value="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)" />
+    <option name="LAST_COMMIT_MESSAGE" value="IT5_Ai-8 : agréger les alertes__V3__(quasi fini, reste les testes)" />
+  </component>
+  <component name="XDebuggerManager">
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="stas.thermometer.infrastructures.ConnectionDB" memberName="conn" />
+        <PinnedItemInfo parentTag="stas.thermometer.domains.Probe" memberName="measurement" />
+        <PinnedItemInfo parentTag="java.lang.Double" memberName="value" />
+        <PinnedItemInfo parentTag="stas.thermometer.domains.Probe" memberName="profile" />
+      </pinned-members>
+    </pin-to-top-manager>
+    <watches-manager>
+      <configuration name="GradleRunConfiguration">
+        <watch expression="thermometerName" />
+        <watch expression="compute" />
+        <watch expression="compute" />
+        <watch expression="compute" />
+        <watch expression="compute" />
+        <watch expression="this" />
+      </configuration>
+    </watches-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.github.evgenys91.machinet.common.dslhistory.DslHistoryState">
+    <option name="memoryInstruction" value="utilise uniquement ce type de nommage de testes et évite le mot &quot;test&quot; dasn le nommage : &#10;-nommage 1 :Should_ExpectedBehavior_When_StateUnderTest&#10;-nommage 2 :Given_Preconditions_When_StateUnderTest_Then_ExpectedBehavior" />
+    <option name="historyDtoById">
+      <map>
+        <entry key="316ffc">
+          <value>
+            <ChatHistoryModel>
+              <option name="contextFilesPaths">
+                <list>
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Publisher.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Subscriber.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Measurement.java" />
+                </list>
+              </option>
+              <option name="id" value="316ffc" />
+              <option name="initiateTms" value="1700329872804" />
+              <option name="request" value="essayez de faire 1 seul teste et pas plus de : // this.aggregatorSubscribers.forEach(subscriber -&gt; subscriber.onNext(calculateAverage(), expectedTemperature)); // resetMeasurement(); de Aggregator.java.&#10;Ne pas oublier que je n'ai aucune methode pour vérifier la taille de ma list." />
+              <option name="response" value="package stas.thermometer.domains;&#10;&#10;import org.junit.jupiter.api.BeforeEach;&#10;import org.junit.jupiter.api.Test;&#10;import org.mockito.Mockito;&#10;&#10;import java.time.LocalDateTime;&#10;&#10;import static org.junit.jupiter.api.Assertions.assertEquals;&#10;import static org.junit.jupiter.api.Assertions.assertTrue;&#10;&#10;public class AggregatorTest {&#10;    private Aggregator aggregator;&#10;    private Subscriber mockSubscriber;&#10;&#10;    @BeforeEach&#10;    public void setup() {&#10;        aggregator = new Aggregator();&#10;        mockSubscriber = Mockito.mock(Subscriber.class);&#10;        aggregator.subscribe(mockSubscriber);&#10;    }&#10;&#10;    @Test&#10;    public void Should_CalculateAverageAndNotifySubscribers_When_MeasurementsReachMax() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        for (int i = 0; i &lt; 20; i++) {&#10;            aggregator.onNext(measurement, 25.0);&#10;        }&#10;        Mockito.verify(mockSubscriber, Mockito.times(1)).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertEquals(0, aggregator.getMeasurements().size());&#10;    }&#10;&#10;    @Test&#10;    public void Given_MeasurementsNotReachMax_When_OnNext_Then_NotCalculateAverageAndNotifySubscribers() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        aggregator.onNext(measurement, 25.0);&#10;        Mockito.verify(mockSubscriber, Mockito.never()).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertEquals(1, aggregator.getMeasurements().size());&#10;    }&#10;&#10;    @Test&#10;    public void Should_ResetMeasurementsAndNotifySubscribers_When_MeasurementsReachMax() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        for (int i = 0; i &lt; 20; i++) {&#10;            aggregator.onNext(measurement, 25.0);&#10;        }&#10;        Mockito.verify(mockSubscriber, Mockito.times(1)).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertTrue(aggregator.getMeasurements().isEmpty());&#10;    }&#10;}&#10;" />
+              <option name="responseDescription" value="&lt;em&gt;Unit Test Agent: generating unit tests for onNext.&lt;br/&gt;&lt;/em&gt;&lt;em&gt;&lt;br/&gt;Let's test the following cases for you:&lt;br/&gt;testOnNextWhenMeasurementsReachMaxThenCalculateAverageAndNotifySubscribers - Test the onNext method when the number of measurements reaches the maximum&lt;br/&gt;testOnNextWhenMeasurementsNotReachMaxThenNotCalculateAverageAndNotifySubscribers - Test the onNext method when the number of measurements does not reach the maximum&lt;br/&gt;testOnNextWhenMeasurementsReachMaxThenResetMeasurementsAndNotifySubscribers - Test the onNext method when the number of measurements reaches the maximum and the measurements are reset&lt;br/&gt;&lt;br/&gt;&lt;/em&gt;&lt;em&gt;I have figured out how to test it.&lt;br/&gt;&lt;br/&gt;&lt;/em&gt;Here is the test class for the Aggregator class:&#10;&#10;```java&#10;package stas.thermometer.domains;&#10;&#10;import org.junit.jupiter.api.BeforeEach;&#10;import org.junit.jupiter.api.Test;&#10;import org.mockito.Mockito;&#10;&#10;import java.time.LocalDateTime;&#10;&#10;import static org.junit.jupiter.api.Assertions.assertEquals;&#10;import static org.junit.jupiter.api.Assertions.assertTrue;&#10;&#10;public class AggregatorTest {&#10;    private Aggregator aggregator;&#10;    private Subscriber mockSubscriber;&#10;&#10;    @BeforeEach&#10;    public void setup() {&#10;        aggregator = new Aggregator();&#10;        mockSubscriber = Mockito.mock(Subscriber.class);&#10;        aggregator.subscribe(mockSubscriber);&#10;    }&#10;&#10;    @Test&#10;    public void Should_CalculateAverageAndNotifySubscribers_When_MeasurementsReachMax() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        for (int i = 0; i &lt; 20; i++) {&#10;            aggregator.onNext(measurement, 25.0);&#10;        }&#10;        Mockito.verify(mockSubscriber, Mockito.times(1)).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertEquals(0, aggregator.getMeasurements().size());&#10;    }&#10;&#10;    @Test&#10;    public void Given_MeasurementsNotReachMax_When_OnNext_Then_NotCalculateAverageAndNotifySubscribers() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        aggregator.onNext(measurement, 25.0);&#10;        Mockito.verify(mockSubscriber, Mockito.never()).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertEquals(1, aggregator.getMeasurements().size());&#10;    }&#10;&#10;    @Test&#10;    public void Should_ResetMeasurementsAndNotifySubscribers_When_MeasurementsReachMax() {&#10;        Measurement measurement = new Measurement(25.0, LocalDateTime.now());&#10;        for (int i = 0; i &lt; 20; i++) {&#10;            aggregator.onNext(measurement, 25.0);&#10;        }&#10;        Mockito.verify(mockSubscriber, Mockito.times(1)).onNext(Mockito.any(Measurement.class), Mockito.eq(25.0));&#10;        assertTrue(aggregator.getMeasurements().isEmpty());&#10;    }&#10;}&#10;```&#10;&#10;Please note that the `getMeasurements()` method is not present in the original `Aggregator` class. You need to add this method to the `Aggregator` class to make the test class compile and run successfully. The `getMeasurements()` method should return the `measurements` list.&lt;em&gt;&lt;br/&gt;&lt;br/&gt;Here are the generated unit tests. Do you want to make changes to the code?&lt;br/&gt;&lt;/em&gt; ```file was provided```" />
+              <option name="responseFileName" value="AggregatorTest.java" />
+              <option name="responseFilePath" value="src/test/java/stas/thermometer/domains/" />
+              <option name="responseTms" value="1700329912208" />
+              <option name="usedLocalFilePaths">
+                <list>
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Subscriber.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Aggregator.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Measurement.java" />
+                  <option value="$PROJECT_DIR$/domains/src/main/java/stas/thermometer/domains/Publisher.java" />
+                </list>
+              </option>
+            </ChatHistoryModel>
+          </value>
+        </entry>
+        <entry key="9a9d3a">
+          <value>
+            <ChatHistoryModel>
+              <option name="contextFilesPaths">
+                <list>
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" />
+                </list>
+              </option>
+              <option name="id" value="9a9d3a" />
+              <option name="initiateTms" value="1700956471838" />
+              <option name="request" value="i'm blocked" />
+              <option name="response" value="" />
+              <option name="responseDescription" value="I apologize for the inconvenience. If you're still facing issues with importing Log4j and you're unable to proceed, I recommend the following steps to troubleshoot the problem:&#10;&#10;1. Verify Log4j version: Ensure that you have the correct version of Log4j specified in your project's dependencies. Double-check the version number in your build configuration file (e.g., `pom.xml` or `build.gradle`) and make sure it matches the version you intend to use.&#10;&#10;2. Clean and rebuild: Sometimes, IDEs can have caching issues. Try cleaning your project and rebuilding it to ensure that all dependencies are resolved correctly. In IntelliJ IDEA, you can go to &quot;Build&quot; -&gt; &quot;Clean Project&quot; and then &quot;Build&quot; -&gt; &quot;Rebuild Project&quot;.&#10;&#10;3. Check for conflicting dependencies: It's possible that there might be conflicting dependencies in your project. Use your build tool's dependency tree command (e.g., `mvn dependency:tree` for Maven) to check for any conflicts or duplicates. Resolve any conflicts by excluding or aligning the versions of conflicting dependencies.&#10;&#10;4. Verify project structure: Ensure that your project structure is set up correctly. Make sure that the Log4j JAR file is present in your project's classpath. You can check this by inspecting the project's build path or classpath settings.&#10;&#10;5. Restart IDE: If none of the above steps work, try restarting your IDE. Sometimes, IDEs can have internal issues that can be resolved by restarting the application.&#10;&#10;If you have tried these steps and are still unable to resolve the issue, please provide more details about the error message or any specific error logs you are encountering. This will help in further diagnosing the problem and providing a more accurate solution." />
+              <option name="responseFileName" value="" />
+              <option name="responseFilePath" value="" />
+              <option name="responseTms" value="1700956478264" />
+              <option name="usedLocalFilePaths">
+                <list>
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" />
+                </list>
+              </option>
+            </ChatHistoryModel>
+          </value>
+        </entry>
+        <entry key="b07bd7">
+          <value>
+            <ChatHistoryModel>
+              <option name="contextFilesPaths">
+                <list>
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" />
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/ConnectionDB.java" />
+                </list>
+              </option>
+              <option name="id" value="b07bd7" />
+              <option name="initiateTms" value="1700929490940" />
+              <option name="request" value="it's already done, it doesn't work..." />
+              <option name="response" value="" />
+              <option name="responseDescription" value="I apologize for the confusion. If the import statements for `org.apache.logging.log4j.Logger` and `org.apache.logging.log4j.LogManager` are already present in the `Repository` class, but the `Logger` is still not recognized, it could be due to a missing dependency in your project.&#10;&#10;Please make sure that you have the necessary dependencies for Log4j in your project's build configuration (e.g., Maven `pom.xml` or Gradle `build.gradle` file). You will need to add the Log4j dependency to your project's dependencies section.&#10;&#10;For Maven, you can add the following dependency to your `pom.xml` file:&#10;&#10;```xml&#10;&lt;dependency&gt;&#10;    &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;&#10;    &lt;artifactId&gt;log4j-core&lt;/artifactId&gt;&#10;    &lt;version&gt;2.14.1&lt;/version&gt;&#10;&lt;/dependency&gt;&#10;```&#10;&#10;For Gradle, you can add the following dependency to your `build.gradle` file:&#10;&#10;```groovy&#10;implementation 'org.apache.logging.log4j:log4j-core:2.14.1'&#10;```&#10;&#10;After adding the Log4j dependency, rebuild your project to ensure that the necessary classes are available for import." />
+              <option name="responseFileName" value="" />
+              <option name="responseFilePath" value="" />
+              <option name="responseTms" value="1700929494752" />
+              <option name="usedLocalFilePaths">
+                <list>
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/ConnectionDB.java" />
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" />
+                </list>
+              </option>
+            </ChatHistoryModel>
+          </value>
+        </entry>
+        <entry key="b111db">
+          <value>
+            <ChatHistoryModel>
+              <option name="contextFilesPaths">
+                <list>
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" />
+                </list>
+              </option>
+              <option name="id" value="b111db" />
+              <option name="initiateTms" value="1700929422429" />
+              <option name="request" value="why isn't log4j importing?" />
+              <option name="response" value="" />
+              <option name="responseDescription" value="It seems that the import statement for the `org.apache.logging.log4j.Logger` class is missing in the `Repository` class. To fix this, you can add the import statement at the top of the file:&#10;&#10;```java&#10;import org.apache.logging.log4j.Logger;&#10;import org.apache.logging.log4j.LogManager;&#10;```&#10;&#10;After adding these import statements, the `Logger` class should be recognized and the `LOG` variable can be used without any issues." />
+              <option name="responseFileName" value="" />
+              <option name="responseFilePath" value="" />
+              <option name="responseTms" value="1700929426292" />
+              <option name="usedLocalFilePaths">
+                <list>
+                  <option value="$PROJECT_DIR$/infrastructures/src/main/java/stas/thermometer/infrastructures/Repository.java" />
+                </list>
+              </option>
+            </ChatHistoryModel>
+          </value>
+        </entry>
+        <entry key="d7a031">
+          <value>
+            <ChatHistoryModel>
+              <option name="contextFilesPaths">
+                <list>
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" />
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerView.java" />
+                </list>
+              </option>
+              <option name="id" value="d7a031" />
+              <option name="initiateTms" value="1700956494397" />
+              <option name="request" value="i'm blocked with what i'm doing : DTO &lt;MeasurementAlertDTO&gt; measurementAlertDTO = new MeasurementAlertDTO(measurement, thermometerId, alert);" />
+              <option name="response" value="" />
+              <option name="responseDescription" value="It appears that you are encountering an issue with the line of code:&#10;&#10;```java&#10;DTO&lt;MeasurementAlertDTO&gt; measurementAlertDTO = new MeasurementAlertDTO(measurement, thermometerId, alert);&#10;```&#10;&#10;Without the specific error message or context, it is difficult to determine the exact cause of the problem. However, I can provide some general guidance to help you troubleshoot the issue:&#10;&#10;1. Check the `MeasurementAlertDTO` constructor: Ensure that the `MeasurementAlertDTO` class has a constructor that accepts the `measurement`, `thermometerId`, and `alert` parameters. Verify that the constructor is defined correctly and that the parameter types match the arguments you are passing.&#10;&#10;2. Verify the types of the arguments: Double-check the types of the `measurement`, `thermometerId`, and `alert` variables. Ensure that they match the expected types in the `MeasurementAlertDTO` constructor. If necessary, cast the variables to the correct types before passing them as arguments.&#10;&#10;3. Check for null values: Make sure that none of the variables (`measurement`, `thermometerId`, or `alert`) are null. If any of them are null, it could cause a NullPointerException when creating the `MeasurementAlertDTO` object. Ensure that these variables are properly initialized before using them.&#10;&#10;4. Review the imports: Confirm that the necessary imports are present for the `DTO` and `MeasurementAlertDTO` classes. Check that the correct import statements are included at the top of the file:&#10;&#10;   ```java&#10;   import your.package.name.DTO;&#10;   import your.package.name.MeasurementAlertDTO;&#10;   ```&#10;&#10;5. Examine the error message: If you are receiving an error message, carefully review the message to identify any specific details or stack trace that can help pinpoint the issue. The error message can provide valuable information about the cause of the problem.&#10;&#10;If you can provide more information about the error message or any additional context, I can assist you further in resolving the issue." />
+              <option name="responseFileName" value="" />
+              <option name="responseFilePath" value="" />
+              <option name="responseTms" value="1700956499860" />
+              <option name="usedLocalFilePaths">
+                <list>
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerView.java" />
+                  <option value="$PROJECT_DIR$/presentations/src/main/java/stas/thermometer/presentations/ThermometerPresenter.java" />
+                </list>
+              </option>
+            </ChatHistoryModel>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComputeMeasurement.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.domains</a> &gt; <span class="el_source">ComputeMeasurement.java</span></div><h1>ComputeMeasurement.java</h1><pre class="source lang-java linenums">package stas.thermometer.domains;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Random;
+
+public class ComputeMeasurement {
+    private final ThermometerData thermometerData;
+<span class="nc" id="L9">    public ComputeMeasurement(ThermometerData thermometerData) {</span>
+<span class="nc" id="L10">        this.thermometerData = thermometerData;</span>
+<span class="nc" id="L11">    }</span>
+    /**
+     * @param timeNow : heure actuelle
+     * @return : une mesure alÃ©atoire
+     */
+    public double computeRandomMeasurement(LocalDateTime timeNow) {
+<span class="nc" id="L17">        double error; Random random = new Random();</span>
+<span class="nc" id="L18">        error = (random.nextDouble() - 0.5) * 2 * thermometerData.getErrorValue();</span>
+<span class="nc" id="L19">        return computeExpectedMeasurement(timeNow) + error;</span>
+    }
+    /**
+     * @param t : heure actuelle
+     * @return : une mesure attendue Ã  l'heure actuelle (t) en fonction des jalons
+     */
+    public double computeExpectedMeasurement(LocalDateTime t) {
+<span class="nc" id="L26">        List&lt;Double&gt; jalons = thermometerData.jalons();</span>
+<span class="nc" id="L27">        int N = jalons.size();</span>
+<span class="nc" id="L28">        double intervalle = 24.0 / N;</span>
+<span class="nc" id="L29">        double heureActuelle = t.getHour() + t.getMinute() / 60.0 + t.getSecond() / 3600.0;</span>
+<span class="nc" id="L30">        int indiceJalon = (int) Math.floor(heureActuelle / intervalle);</span>
+<span class="nc" id="L31">        double jalonDebut = jalons.get(indiceJalon % N);</span>
+<span class="nc" id="L32">        double jalonFin = jalons.get((indiceJalon + 1) % N);</span>
+<span class="nc" id="L33">        double positionRelative = (heureActuelle % intervalle) / intervalle;</span>
+<span class="nc" id="L34">        double pente = jalonFin - jalonDebut;</span>
+<span class="nc" id="L35">        return jalonDebut + pente * positionRelative;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,2 @@
+f12:33:59.717 [Test worker] ERROR stas.thermometer.infrastructures.ConnectionDB - Dev : SQLException: 
+'Database '../WrongUrlTest' not found.

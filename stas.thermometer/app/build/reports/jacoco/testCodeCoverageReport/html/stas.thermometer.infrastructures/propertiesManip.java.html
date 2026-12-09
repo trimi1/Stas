@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>propertiesManip.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.infrastructures</a> &gt; <span class="el_source">propertiesManip.java</span></div><h1>propertiesManip.java</h1><pre class="source lang-java linenums">package stas.thermometer.infrastructures;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Properties;
+
+<span class="nc" id="L8">public class propertiesManip {</span>
+    /**
+     * loadPropertiesFromFile() permet de charger les propriÃ©tÃ©s du fichier de configuration
+     * @return properties : propriÃ©tÃ©s du fichier de configuration
+     */
+    public Properties loadPropertiesFromFile(File filePath) throws IOException {
+<span class="nc" id="L14">        Properties properties = new Properties();</span>
+<span class="nc" id="L15">        try (FileReader fileReader = new FileReader(filePath)) {</span>
+<span class="nc" id="L16">            properties.load(fileReader);</span>
+<span class="nc" id="L17">        } catch (IOException e) {</span>
+<span class="nc" id="L18">            throw new IOException(&quot;Dev : readConfig Ã  rencontrÃ© un souci : &quot; + e.getMessage());</span>
+<span class="nc" id="L19">        }</span>
+<span class="nc" id="L20">        return properties;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

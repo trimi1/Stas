@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ThermometerPresenter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">stas.thermometer.presentations</a> &gt; <span class="el_source">ThermometerPresenter.java</span></div><h1>ThermometerPresenter.java</h1><pre class="source lang-java linenums">package stas.thermometer.presentations;
+
+import stas.thermometer.domains.*;
+import stas.thermometer.domains.my_exceptions.UnableToInsertDataException;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Locale;
+
+public class ThermometerPresenter implements Subscriber&lt;Measurement&gt;{
+    private final ThermometerView view;
+    private final Formater formater;
+    private final List&lt;Probe&gt; probes;
+    private final IRepository repository;
+<span class="nc" id="L19">    private int currentProbeIndex = 0;</span>
+
+<span class="nc" id="L21">    public ThermometerPresenter(ThermometerView view, Formater formater, IRepository repository, List&lt;Probe&gt; probes) {</span>
+<span class="nc" id="L22">        this.view = view;</span>
+<span class="nc" id="L23">        this.formater = formater;</span>
+<span class="nc" id="L24">        this.repository = repository;</span>
+<span class="nc" id="L25">        this.probes = probes;</span>
+<span class="nc" id="L26">    }</span>
+
+    @Override
+    public void onNext(Measurement measurement, Alert alert) {
+<span class="nc" id="L30">        displayMeasurement(measurement, alert);</span>
+
+<span class="nc bnc" id="L32" title="All 2 branches missed.">        if (alert == null) {</span>
+<span class="nc" id="L33">            saveMeasurement(measurement);</span>
+        } else {
+<span class="nc" id="L35">            displayAndSaveMeasurementWithAlert(measurement, alert);</span>
+        }
+<span class="nc" id="L37">    }</span>
+
+    //-----------------METHODES DE RECUPERATION DES DONNEES-----------------\\
+    private Probe getCurrentProbeFromIndex() {
+<span class="nc" id="L41">        return probes.get(currentProbeIndex);</span>
+    }
+
+    private Probe getProbeByMeasurementType(Measurement measurement){
+<span class="nc" id="L45">        return probes.stream().filter(probe -&gt; probe.getThermometerData().typeMeasurement().equals(measurement.typeMeasurement())).findFirst().get();</span>
+    }
+
+    private String getCategoryAlert(Measurement measurement, Alert alert) {
+<span class="nc" id="L49">        String[] alertsString = getProbeByMeasurementType(measurement).getThermometerData().alertsString();</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        return alert.isAlertPositive() ? alertsString[1] : alertsString[0];</span>
+    }
+
+    //-----------------METHODES DE FORMATTAGE DES DONNEES-----------------\\
+    public String getMeasurementFormatted(Measurement measurement){
+<span class="nc" id="L55">        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();</span>
+<span class="nc" id="L56">        return formater.getFormatter(Double.class).format(format, measurement.measurementValue());</span>
+    }
+    public String getDateTimeFormatted(Measurement measurement){
+<span class="nc" id="L59">        String format = getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat();</span>
+<span class="nc" id="L60">        return formater.getFormatter(LocalDateTime.class).format(format, measurement.dateTime());</span>
+    }
+    public String getExpectedMeasurementFormatted(Measurement measurement){
+<span class="nc" id="L63">        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();</span>
+<span class="nc" id="L64">        return formater.getFormatter(Double.class).format(format, measurement.expectedMeasurement());</span>
+    }
+    public String getGapMeasurementFormatted(Measurement measurement, Alert alert){
+<span class="nc" id="L67">        String format = getProbeByMeasurementType(measurement).getThermometerData().getMeasurementFormat();</span>
+<span class="nc" id="L68">        return formater.getFormatter(Double.class).format(format, alert.gapMeasurement());</span>
+    }
+
+    //-----------------METHODES DE SAUVEGARDE/AFFICHAGE DES DONNEES-----------------\\
+    public void displayAndSaveThermometer() throws SQLException {
+<span class="nc" id="L73">        view.displayConfigName(repository.getThermometerName());</span>
+        try {
+<span class="nc bnc" id="L75" title="All 2 branches missed.">            if (!repository.isThermometerInDB()){</span>
+<span class="nc" id="L76">                repository.saveThermometer();</span>
+            } else {
+<span class="nc" id="L78">                repository.setThermometerOff(repository.getThermometerName(), true);</span>
+            }
+<span class="nc" id="L80">        } catch (UnableToInsertDataException e) {</span>
+<span class="nc" id="L81">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L82">        }</span>
+<span class="nc" id="L83">    }</span>
+
+    public void displayMeasurement(Measurement measurement, Alert alert) {
+<span class="nc" id="L86">        String measurementFormatted = getMeasurementFormatted(measurement);</span>
+<span class="nc" id="L87">        String dateTimeFormatted = getDateTimeFormatted(measurement);</span>
+<span class="nc" id="L88">        String typeMeasurement = measurement.typeMeasurement();</span>
+
+<span class="nc" id="L90">        MeasurementViewModel measurementViewModel = new MeasurementViewModel(dateTimeFormatted, measurementFormatted, typeMeasurement);</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        if (getProbeByMeasurementType(measurement).equals(probes.get(0))) {view.displayOutput(&quot;\n|-------------------------------------------------------------------|&quot;);}</span>
+<span class="nc" id="L92">        view.displayAverageMeasurement(measurementViewModel);</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        if (alert == null) {</span>
+<span class="nc" id="L94">            view.showNoAlert();</span>
+        }
+<span class="nc" id="L96">    }</span>
+
+    public void saveMeasurement(Measurement measurement) {
+        try {
+<span class="nc" id="L100">            String measurementFormatted = getMeasurementFormatted(measurement);</span>
+<span class="nc" id="L101">            String typeMeasurement = measurement.typeMeasurement();</span>
+<span class="nc" id="L102">            LocalDateTime dateTime = measurement.dateTime();</span>
+<span class="nc" id="L103">            repository.saveMeasurement(typeMeasurement, measurementFormatted, dateTime);</span>
+<span class="nc" id="L104">        } catch (UnableToInsertDataException e) {</span>
+<span class="nc" id="L105">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L106">        }</span>
+<span class="nc" id="L107">    }</span>
+
+    private void displayIfAlert(String typeMeasurement, String categoryAlert,String expectedMeasurementFormatted, String ecartMeasurementFormatted){
+<span class="nc" id="L110">        AlertViewModel alertViewModel = new AlertViewModel(typeMeasurement, categoryAlert, ecartMeasurementFormatted, expectedMeasurementFormatted);</span>
+<span class="nc" id="L111">        view.showAlert(alertViewModel);</span>
+<span class="nc" id="L112">    }</span>
+
+    private void displayAndSaveMeasurementWithAlert(Measurement measurement, Alert alert) {
+        try {
+<span class="nc" id="L116">            String categoryAlert = getCategoryAlert(measurement, alert);</span>
+<span class="nc" id="L117">            String alertMessage = &quot;ALERT &quot; + categoryAlert.toUpperCase(Locale.ROOT);</span>
+<span class="nc" id="L118">            LocalDateTime start_alert_datetime = alert.dateTimesAlert()[0];</span>
+<span class="nc" id="L119">            LocalDateTime last_updated_datetime = alert.dateTimesAlert()[1];</span>
+<span class="nc" id="L120">            LocalDateTime end_alert_datetime = alert.dateTimesAlert()[2];</span>
+
+            //Affichage de l'alerte
+<span class="nc" id="L123">            displayIfAlert(measurement.typeMeasurement(), categoryAlert, getExpectedMeasurementFormatted(measurement), getGapMeasurementFormatted(measurement, alert));</span>
+<span class="nc" id="L124">            view.showAlertPeriod(formater.alertFormat(alert, categoryAlert, getProbeByMeasurementType(measurement).getThermometerData().getDateTimeFormat()));</span>
+
+            //Tableaux pour la sauvegarde
+<span class="nc" id="L127">            String[] measurementsTab = {measurement.typeMeasurement(), getMeasurementFormatted(measurement)};</span>
+<span class="nc" id="L128">            String[] alertsTab = {measurement.typeMeasurement(), alertMessage, String.valueOf(alert.duration())};</span>
+<span class="nc" id="L129">            LocalDateTime[] dateTimeTab = {measurement.dateTime(), start_alert_datetime, last_updated_datetime, end_alert_datetime};</span>
+
+            //Sauvegarde
+<span class="nc" id="L132">            repository.saveMeasurementWithAlert(measurementsTab, alertsTab, dateTimeTab, alert.isAlertFinished());</span>
+<span class="nc" id="L133">        } catch (UnableToInsertDataException e) {</span>
+<span class="nc" id="L134">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L135">        }</span>
+<span class="nc" id="L136">    }</span>
+
+    //-----------------MENU DE L'APPLICATION-----------------\\
+    public void runMainLoop() throws IOException {
+<span class="nc" id="L140">        try (var input = new BufferedReader(new InputStreamReader(System.in))) {</span>
+            boolean quitRequested;
+            do {
+<span class="nc" id="L143">                view.displayOutput(&quot;&gt; &quot;);</span>
+<span class="nc" id="L144">                String cmd = input.readLine();</span>
+<span class="nc" id="L145">                quitRequested = processCommand(cmd.strip());</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">            } while (!quitRequested);</span>
+<span class="nc" id="L147">        } catch (IOException e) {</span>
+<span class="nc" id="L148">            throw new IOException(&quot;Error while getting the standard input stream&quot;);</span>
+<span class="nc" id="L149">        }</span>
+<span class="nc" id="L150">    }</span>
+
+    private boolean processCommand(String cmd) {
+<span class="nc bnc" id="L153" title="All 6 branches missed.">        return switch (cmd) {</span>
+            case &quot;h&quot; -&gt; {
+<span class="nc" id="L155">                displayHelp();</span>
+<span class="nc" id="L156">                yield false;</span>
+            }
+            case &quot;q&quot; -&gt; {
+<span class="nc" id="L159">                setThermometerOffInDb();</span>
+<span class="nc" id="L160">                yield true;</span>
+            }
+            case &quot;r&quot; -&gt; {
+<span class="nc" id="L163">                raiseMeasurement();</span>
+<span class="nc" id="L164">                yield false;</span>
+            }
+            case &quot;m&quot; -&gt; {
+<span class="nc" id="L167">                mitigateMeasurement();</span>
+<span class="nc" id="L168">                yield false;</span>
+            }
+            case &quot;s&quot; -&gt; {
+<span class="nc" id="L171">                switchProbe();</span>
+<span class="nc" id="L172">                yield false;</span>
+            }
+<span class="nc" id="L174">            default -&gt; false;</span>
+        };
+    }
+
+    private void setThermometerOffInDb(){
+        try {
+<span class="nc" id="L180">            repository.setThermometerOff(repository.getThermometerName(), false);</span>
+<span class="nc" id="L181">        } catch (UnableToInsertDataException | SQLException e) {</span>
+<span class="nc" id="L182">            view.displayOutput(e.getMessage());</span>
+<span class="nc" id="L183">        }</span>
+<span class="nc" id="L184">    }</span>
+
+    private void displayHelp() {
+<span class="nc" id="L187">        view.displayOutput(&quot;h - List the commands&quot;);</span>
+<span class="nc" id="L188">        view.displayOutput(&quot;m - Mitigate the generated measurementValue&quot;);</span>
+<span class="nc" id="L189">        view.displayOutput(&quot;r - Raise the generated measurementValue&quot;);</span>
+<span class="nc" id="L190">        view.displayOutput(&quot;s - Switch the probe&quot;);</span>
+<span class="nc" id="L191">        view.displayOutput(&quot;q - quit the application&quot;);</span>
+<span class="nc" id="L192">    }</span>
+
+    private void raiseMeasurement() {
+<span class="nc" id="L195">        getCurrentProbeFromIndex().changeMeasurement('+');</span>
+<span class="nc" id="L196">    }</span>
+
+    private void mitigateMeasurement() {
+<span class="nc" id="L199">        getCurrentProbeFromIndex().changeMeasurement('-');</span>
+<span class="nc" id="L200">    }</span>
+
+    private void switchProbe() {
+<span class="nc" id="L203">        currentProbeIndex = (currentProbeIndex + 1) % probes.size();</span>
+<span class="nc" id="L204">        view.displayProbeName(probes.get(currentProbeIndex).getThermometerData().typeMeasurement());</span>
+<span class="nc" id="L205">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
