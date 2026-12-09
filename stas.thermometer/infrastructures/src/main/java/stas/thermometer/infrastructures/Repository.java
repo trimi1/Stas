@@ -59,7 +59,7 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public boolean isThermometerInDB() throws SQLException, IllegalArgumentException{
+    public boolean isThermometerInDB() throws UnableToInsertDataException{
         if (thermometerName.isBlank()) {
             throw new IllegalArgumentException("Dev : Le nom du thermomètre ne peut pas être null.\n");
         }
@@ -75,13 +75,13 @@ public class Repository implements IRepository {
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
-            throw new SQLException("Utilisateur : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
+            throw new UnableToInsertDataException();
         }
         return false;
     }
 
 
-    private int getThermometerId(Connection connection) throws SQLException{
+    private int getThermometerId(Connection connection) throws UnableToInsertDataException{
         try (PreparedStatement statement = connection.prepareStatement(SELECT_THERMOMETER)) {
             statement.setString(1, thermometerName);
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -94,7 +94,8 @@ public class Repository implements IRepository {
             }
         } catch (SQLException e) {
             LOG.error("\nDev : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n", e.getMessage());
-            throw new SQLException("Utilisateur : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
+            //throw new SQLException("Utilisateur : Erreur lors de la recherche du nom du thermomètre dans la table thermometers.\n");
+            throw new UnableToInsertDataException();
         }
         //return -1;
     }
@@ -146,7 +147,7 @@ public class Repository implements IRepository {
         }
     }
 
-    private int insertMeasurement(Connection connection, MeasurementDTO measurementDTO) throws SQLException{
+    private int insertMeasurement(Connection connection, MeasurementDTO measurementDTO) throws UnableToInsertDataException{
         try (PreparedStatement statement = connection.prepareStatement(INSERT_MEASUREMENT, Statement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, measurementDTO.typeMeasurement());
             statement.setTimestamp(2, measurementDTO.dateTime());
@@ -165,10 +166,12 @@ public class Repository implements IRepository {
                     throw new SQLException("Utilisateur : Aucun ID généré pour measurement.\n");
                 }
             }
+        } catch (SQLException e) {
+            throw new UnableToInsertDataException();
         }
     }
 
-    private void insertAlert(Connection connection, AlertDTO alert, int measurementId) throws SQLException{
+    private void insertAlert(Connection connection, AlertDTO alert, int measurementId) throws SQLException, UnableToInsertDataException {
         try (PreparedStatement statement = connection.prepareStatement(INSERT_ALERT)) {
             statement.setString(1, alert.alert_type());
             statement.setString(2, alert.alert_message());
