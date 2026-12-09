@@ -39,3 +39,19 @@ dotnet test
 dotnet run --project Stas.Monitor.App -- --config-file <chemin/vers/config.ini>
 
 ```
+
+### Exemple de configuration (`.ini`)
+
+```ini
+[ConnexionDATA]
+Server=192.168.132.200
+Port=13306
+User=E200231
+Password=0231
+[names]
+thermometre1 = Living Room 1
+thermometre2 = Salon
+thermometre3 = Salle à manger
+[paths]
+mesures = CSVfile\mesures.csv
+alertes = CSVfile\alertes.csv
