@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Stas.Monitor.Views"
+        xmlns:viewModels="clr-namespace:Stas.Monitor.Presentations.ViewModels;assembly=Stas.Monitor.Presentations"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="550"
+        x:Class="Stas.Monitor.Views.MainWindow"
+        Title="Stas.Monitor.Views"
+        Width="900"
+        Height="550"
+        x:DataType="viewModels:ThermometerViewModel"
+        Background="Wheat">
+    <ScrollViewer>
+        <ItemsControl Name="ThermometerItemsControl" HorizontalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <views:ThermometerUserControl />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+
+</Window>

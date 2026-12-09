@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations.Tests\\Stas.Monitor.Presentations.Tests.csproj": {}
+  },
+  "projects": {
+    "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj",
+        "projectName": "Stas.Monitor.Domains",
+        "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj",
+        "packagesPath": "C:\\Users\\Darda\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Darda\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Be.HenNi.Analyzers": {
+              "target": "Package",
+              "version": "[1.0.3, )"
+            },
+            "IDisposableAnalyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.0.7, )"
+            },
+            "Microsoft.CodeAnalysis.CSharp.Scripting": {
+              "target": "Package",
+              "version": "[4.7.0, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
+            },
+            "NSubstitute": {
+              "target": "Package",
+              "version": "[5.1.0, )"
+            },
+            "Roslynator.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.6.4, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.425\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations.Tests\\Stas.Monitor.Presentations.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations.Tests\\Stas.Monitor.Presentations.Tests.csproj",
+        "projectName": "Stas.Monitor.Presentations.Tests",
+        "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations.Tests\\Stas.Monitor.Presentations.Tests.csproj",
+        "packagesPath": "C:\\Users\\Darda\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Darda\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj": {
+                "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj"
+              },
+              "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\Stas.Monitor.Presentations.csproj": {
+                "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\Stas.Monitor.Presentations.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Microsoft.CodeAnalysis.CSharp.Scripting": {
+              "target": "Package",
+              "version": "[4.7.0, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.1.0, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[3.13.3, )"
+            },
+            "NUnit.Analyzers": {
+              "target": "Package",
+              "version": "[3.3.0, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.2.1, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[3.1.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.425\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\Stas.Monitor.Presentations.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\Stas.Monitor.Presentations.csproj",
+        "projectName": "Stas.Monitor.Presentations",
+        "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\Stas.Monitor.Presentations.csproj",
+        "packagesPath": "C:\\Users\\Darda\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Presentations\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Darda\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj": {
+                "projectPath": "C:\\PROJET_AI_2023\\Stas.Monitor\\Stas.Monitor.Domains\\Stas.Monitor.Domains.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Be.HenNi.Analyzers": {
+              "target": "Package",
+              "version": "[1.0.3, )"
+            },
+            "IDisposableAnalyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.0.7, )"
+            },
+            "Microsoft.CodeAnalysis.CSharp.Scripting": {
+              "target": "Package",
+              "version": "[4.7.0, )"
+            },
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.2.0, )"
+            },
+            "NSubstitute": {
+              "target": "Package",
+              "version": "[5.1.0, )"
+            },
+            "Roslynator.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[4.6.4, )"
+            },
+            "StyleCop.Analyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.2.0-beta.507, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.425\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
