@@ -14,8 +14,6 @@ Simulateur de thermomètre intelligent en ligne de commande (CLI) du système **
 
 ## Structure du projet
 <img width="1353" height="729" alt="image" src="https://github.com/user-attachments/assets/bd2f7b22-577f-4af8-9a1a-66ab98340528" />
-(Les mesures et alertes sont enregistré dans des fichiers CSV.)
-
 <img width="1487" height="498" alt="image" src="https://github.com/user-attachments/assets/73849271-7051-4993-a054-ddd93922b828" />
 
 ```
