@@ -11,13 +11,7 @@ Le dépôt contient deux applications synchronisées via une base de données **
 
 ## Architecture globale
 
-```
-+-----------------------+          +-------------------+          +-----------------------+
-|   stas.thermometer    |  JDBC    |                   | ADO.NET  |     Stas.Monitor      |
-|  (Instances CLI Java) | <------> |   Base de données | <------> |  (Interface GUI .NET) |
-+-----------------------+          |       MySQL       |          +-----------------------+
-                                   +-------------------+              
-```
+<img width="1723" height="1060" alt="image" src="https://github.com/user-attachments/assets/1fad5ab1-bf21-4846-acc0-693a0ffdb33c" />
 
 1. **Simulation & persistance** : Chaque instance `stas.thermometer` génère des mesures à partir d'un profil journalier, calcule des moyennes régulières et les enregistre en base de données via une transaction.
 2. **Gestion des alertes** : Un écart anormal par rapport au profil déclenche une alerte persistée en base jusqu'au retour à la normale.
