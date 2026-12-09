@@ -43,7 +43,7 @@ dotnet run --project Stas.Monitor.App -- --config-file <chemin/vers/config.ini>
 ### Exemple de configuration (`.ini`)
 
 ```ini
-[ConnexionDATA]
+[ConnexionDATA] (NOTE : Mes identifiants de connexion ne sont évidemment plus fonctionnels.)
 Server=192.168.132.200
 Port=13306
 User=E200231
